@@ -3,2046 +3,1156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MK Nail Salon &amp; Beauty Lounge — Caloocan Branches</title>
-
-  <!-- Fonts: Cormorant Garamond (editorial serif display) + Plus Jakarta Sans (clean UI/body) -->
+  <title>MK Nail Salon &amp; Beauty Lounge — Caloocan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            blush: '#FDF8F6',
-            petal: '#F7ECE8',
-            rosewood: '#7A3548',
-            berry: '#5A2333',
-            gold: '#B5894C',
-            goldlight: '#E6D2B5',
-            ink: '#24191D',
-            muted: '#66555C',
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Base editorial styling & smooth transitions */
     :root {
-      --bg-blush: #fdf8f6;
-      --bg-petal: #f7ece8;
-      --accent-rose: #7a3548;
-      --accent-berry: #5a2333;
-      --accent-gold: #b5894c;
-      --text-ink: #24191d;
-      --text-muted: #66555c;
-      --hairline: rgba(122, 53, 72, 0.14);
+      --bg: #fbf7f4;
+      --surface: #f4ece5;
+      --ink: #22181c;
+      --muted: #6c5a60;
+      --rose: #9f465b;
+      --rose-dark: #7d3244;
+      --gold: #b88a44;
+      --line: rgba(34, 24, 28, 0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-blush);
-      color: var(--text-ink);
     }
 
     body {
-      background-color: var(--bg-blush);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Strictly circular logo frame on top-left */
-    .logo-circle-frame {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(181, 137, 76, 0.65);
-      box-shadow: 0 4px 14px rgba(122, 53, 72, 0.12);
-      background-color: #f7ece8;
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: min(1240px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Announcement Strip */
+    .announcement-bar {
+      background: var(--ink);
+      color: #fdf9f6;
+      font-size: 0.85rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .announcement-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .logo-circle-frame img {
+    .announcement-badge {
+      color: #e6c280;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    /* Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: 0.15rem;
+    }
+
+    nav.primary-nav {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav.primary-nav a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.45rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-dark);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+    }
+
+    /* Hero Editorial Band */
+    .hero {
+      padding: 3.5rem 0 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.04;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 52ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Cover Highlights Strip */
+    .cover-highlights {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--gold);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Visual Stage */
+    .stage {
+      position: relative;
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 3px solid var(--rose);
+    }
+
+    .stage img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
       object-fit: cover;
       display: block;
     }
 
-    /* Hairline dividers for non-boxed editorial flow */
-    .editorial-rule {
-      border-top: 1px solid var(--hairline);
+    .stage-placeholder {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      background: linear-gradient(135deg, #efe2d8 0%, #e4cfc4 100%);
     }
 
-    /* Dropdown menus */
-    .nav-dropdown-panel {
-      display: none;
+    .stage-caption {
       position: absolute;
-      top: calc(100% + 10px);
       left: 0;
-      min-width: 245px;
-      background: #fffdfb;
-      border: 1px solid rgba(122, 53, 72, 0.16);
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(36, 25, 29, 0.11);
-      padding: 8px;
-      z-index: 60;
+      right: 0;
+      bottom: 0;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(to top, rgba(24, 16, 20, 0.78), rgba(24, 16, 20, 0));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
     }
 
-    .nav-dropdown.open .nav-dropdown-panel {
-      display: block;
-      animation: fadeSlideDown 0.18s ease-out;
+    .stage-controls {
+      display: flex;
+      gap: 0.4rem;
     }
 
-    @keyframes fadeSlideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .stage-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.3rem 0.65rem;
+      cursor: pointer;
+      font-size: 0.8rem;
     }
 
-    /* Staff page 1/4 viewport slideshow with white bottom feather */
-    .staff-hero-slideshow {
-      position: relative;
-      width: 100%;
-      height: 25vh;
-      min-height: 220px;
-      max-height: 265px;
-      overflow: hidden;
-      background-color: #f4e8e4;
+    .stage-btn:hover {
+      background: var(--rose);
+      border-color: var(--rose);
     }
 
-    .staff-hero-feather {
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 68%;
-      background: linear-gradient(
-        to bottom,
-        rgba(253, 248, 246, 0) 0%,
-        rgba(253, 248, 246, 0.65) 55%,
-        rgba(253, 248, 246, 1) 100%
-      );
-      pointer-events: none;
-      z-index: 10;
+    /* Section Headers */
+    section.band {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    /* Interactive text service row (no checkboxes, no selection box) */
-    .service-text-row {
-      border-bottom: 1px solid rgba(122, 53, 72, 0.14);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+    .band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
     }
 
-    .service-text-row:hover {
-      background-color: rgba(247, 236, 232, 0.55);
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.1;
     }
 
-    .service-detail-drawer {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.28s ease;
-    }
-
-    .service-text-row.expanded .service-detail-drawer {
-      max-height: 900px;
-      opacity: 1;
-    }
-
-    /* Subtle slide crossfade */
-    .slide-fade {
-      animation: slideFadeIn 0.45s ease;
-    }
-
-    @keyframes slideFadeIn {
-      from {
-        opacity: 0.35;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Clean form inputs without heavy dark borders */
-    .editorial-input {
-      width: 100%;
-      background: rgba(255, 253, 251, 0.9);
-      border: 1px solid rgba(122, 53, 72, 0.22);
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      color: var(--text-ink);
+    .band-sub {
+      color: var(--muted);
+      max-width: 48ch;
       font-size: 0.95rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .editorial-input:focus {
+    /* Branch Switcher */
+    .branch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.85rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: var(--rose);
+      border-bottom-color: var(--rose);
+    }
+
+    .branch-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .branch-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-tile {
+      background: var(--surface);
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-tile-label {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .photo-empty {
+      padding: 1.5rem;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .branch-details {
+      padding-left: 0.5rem;
+    }
+
+    .branch-details h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .branch-meta {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .branch-meta li {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .branch-meta strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Services Menu */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .service-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
+      color: var(--rose-dark);
+    }
+
+    .service-list {
+      list-style: none;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .service-name {
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .service-price {
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .service-book-link {
+      font-size: 0.76rem;
+      color: var(--rose);
+      font-weight: 600;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-decoration: underline;
+    }
+
+    /* Booking Flow */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .booking-note p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .selected-summary {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .selected-summary h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    form.booking-form {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
-      border-color: var(--accent-rose);
-      box-shadow: 0 0 0 3px rgba(122, 53, 72, 0.1);
+      border-color: var(--rose);
+    }
+
+    .status-msg {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #eef6f0;
+      border-left: 3px solid #2b7a4b;
+      color: #1c5332;
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fdf0f2;
+      border-left: 3px solid var(--rose);
+      color: var(--rose-dark);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 2.5rem 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .branch-layout,
+      .booking-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      nav.primary-nav {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-rosewood/15 selection:text-berry">
-
-  <!-- =====================================================================
-       TOP NAVIGATION HEADER
-       - Top-left: Circular MK Beauty Lounge logo beside "MK Nail Salon"
-       - Directly below title: Currently selected location name (never
-         "COVER • SERVICES & BOOKING • INFO")
-       - Navigation controls: "Cover page", "Services" dropdown,
-         "Locations" dropdown, "FAQ" dropdown (with "See Staff"), and
-         "Book/Inquire Now" (clean JS navigation without # hash URLs)
-  ====================================================================== -->
-  <header id="site-header" class="sticky top-0 z-50 bg-blush/95 backdrop-blur-md border-b border-rosewood/15">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-
-        <!-- Top-Left Brand Identity: Circular Logo + Business Name + Active Location -->
-        <div class="flex items-center gap-3.5 min-w-0">
-          <button
-            type="button"
-            onclick="navigateToView('cover')"
-            class="logo-circle-frame shrink-0 focus:outline-none focus:ring-2 focus:ring-gold"
-            aria-label="MK Nail Salon & Beauty Lounge Cover Page"
-          >
-            <img
-              id="header-logo-img"
-              src="https://placehold.co/240x240/e91e8c/ffd56b?text=MK"
-              alt="MK Nail Salon & Beauty Lounge Circular Emblem"
-              onerror="this.onerror=null;this.src='https://placehold.co/240x240/f7ece8/7a3548?text=MK';"
-            />
-          </button>
-
-          <div class="min-w-0">
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <button
-                type="button"
-                onclick="navigateToView('cover')"
-                class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-ink hover:text-rosewood transition-colors text-left"
-              >
-                MK Nail Salon
-              </button>
-              <span class="font-editorial italic text-sm sm:text-base text-muted hidden sm:inline">
-                &amp; Beauty Lounge
-              </span>
-            </div>
-            <!-- Dynamic location indicator directly under business name -->
-            <p
-              id="header-active-location"
-              class="text-xs sm:text-[13px] font-semibold tracking-wide text-rosewood truncate mt-0.5"
-            >
-              All Branches
-            </p>
-          </div>
-        </div>
-
-        <!-- Top Navigation Controls -->
-        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-
-          <!-- 1. Cover page button -->
-          <button
-            type="button"
-            onclick="navigateToView('cover')"
-            class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors"
-          >
-            Cover page
-          </button>
-
-          <!-- 2. Services dropdown menu -->
-          <div id="dropdown-services" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-services', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>Services</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="services-dropdown-list" class="nav-dropdown-panel" role="menu">
-              <!-- Populated dynamically from CONFIG.serviceCategories -->
-            </div>
-          </div>
-
-          <!-- 3. Locations dropdown menu -->
-          <div id="dropdown-locations" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-locations', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>Locations</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="locations-dropdown-list" class="nav-dropdown-panel" role="menu">
-              <!-- Populated dynamically from CONFIG.branches -->
-            </div>
-          </div>
-
-          <!-- 4. FAQ dropdown menu (includes "See Staff" opening dedicated Staff page) -->
-          <div id="dropdown-faq" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-faq', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>FAQ</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div class="nav-dropdown-panel" role="menu">
-              <button
-                type="button"
-                onclick="navigateToView('faq')"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
-              >
-                Frequently Asked Questions
-              </button>
-              <button
-                type="button"
-                onclick="navigateToView('staff')"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-rosewood hover:bg-petal transition-colors font-semibold flex items-center justify-between"
-              >
-                <span>See Staff</span>
-                <span class="text-xs text-gold">→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 5. Book/Inquire Now CTA button (no # hash anchor) -->
-          <button
-            type="button"
-            onclick="navigateToView('booking')"
-            class="px-4 py-2 rounded-full font-semibold bg-rosewood text-white hover:bg-berry transition-colors shadow-sm"
-          >
-            Book/Inquire Now
-          </button>
-
-        </nav>
+<body>
+  <div class="announcement-bar" id="announcementBar">
+    <div class="wrap announcement-inner">
+      <div>
+        <span class="announcement-badge" id="announcementTag">Salon Update</span>
+        <span id="announcementText">Welcome to MK Nail Salon Portal — Explore our services across Kiko, Main, and Main (Taas) branches in Caloocan.</span>
       </div>
+      <a href="#booking" style="text-decoration: underline; font-weight: 600;">Book Appointment</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        MK Nail Salon
+        <span>&amp; Beauty Lounge</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#branches">Branches</a>
+        <a href="#services">Services &amp; Prices</a>
+        <a href="#booking">Book Now</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary">Reserve Slot</a>
     </div>
   </header>
 
-  <!-- =====================================================================
-       MAIN CONTENT CONTAINER
-       Each view always has a clear directory title at the top so visitors
-       always know where they are in the navigation directory.
-  ====================================================================== -->
-  <main id="main-content" class="flex-1">
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Caloocan Beauty &amp; Wellness</p>
+          <h1>Refined nails, lashes, skin &amp; salon care across three branches.</h1>
+          <p class="hero-copy">
+            Visit MK Nail Salon &amp; Beauty Lounge in Kiko Branch, Main Branch, or Main (Taas) Branch. Browse live gallery photos, check service pricing, and submit your booking request directly.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book an Appointment</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+          <div class="cover-highlights" id="coverHighlights">
+            <span class="cover-pill">Manicure • ₱150</span>
+            <span class="cover-pill">Footspa w/ Massage • ₱399</span>
+            <span class="cover-pill">Gel Manicure • ₱499</span>
+            <span class="cover-pill">Classic Lashes • ₱599</span>
+            <span class="cover-pill">Wispy Lashes • ₱799</span>
+            <span class="cover-pill">Balayage • ₱1,999</span>
+            <span class="cover-pill">Glow Facial • ₱799</span>
+          </div>
+        </div>
 
-    <!-- -------------------------------------------------------------------
-         VIEW 1: COVER PAGE
-    -------------------------------------------------------------------- -->
-    <section id="view-cover" class="page-view py-10 sm:py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Directory Title Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 editorial-rule">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              Directory · Cover Page
+        <div class="stage" aria-live="polite">
+          <div id="heroMedia" class="stage-placeholder">
+            <p class="eyebrow" style="margin-bottom: 0.35rem;">Featured &amp; Gallery Showcase</p>
+            <p style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1.15;">
+              Add raw.githubusercontent.com image URLs in your sheet to display live photos here.
             </p>
-            <h2 class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-0.5">
-              Cover Page &amp; Featured Lounge Highlights
-            </h2>
           </div>
-          <p class="text-xs sm:text-sm text-muted">
-            Walk-ins Welcome · Call/Text <span class="font-semibold text-ink">(0921) 712 3000</span>
-          </p>
-        </div>
-
-        <!-- Editorial Split: Large Serif Display + Unboxed Announcements on Left, Plain-Label Slideshow on Right -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-          <!-- Left Column: Big Serif Title, CTAs, Unboxed Announcements & Promos -->
-          <div class="lg:col-span-7 space-y-7">
-            <div>
-              <p class="text-xs uppercase tracking-[0.22em] text-rosewood font-semibold mb-3">
-                Caloocan Nail Sanctuary &amp; Beauty Lounge
-              </p>
-              <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.03] tracking-tight text-ink">
-                MK Nail Salon &amp; Beauty Lounge
-              </h1>
-              <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                Refined nail artistry, restorative foot care, lash &amp; brow grooming, and beauty lounge treatments across Kiko Camarin and Bagong Silang in Caloocan.
-              </p>
-            </div>
-
-            <!-- Top-Area CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <button
-                type="button"
-                onclick="navigateToView('booking')"
-                class="px-6 py-3 rounded-full bg-rosewood text-white font-semibold text-sm hover:bg-berry transition-colors shadow-sm"
-              >
-                Book/Inquire Now
-              </button>
-              <button
-                type="button"
-                onclick="openServiceCategory('VIP Glam Pass & Promos')"
-                class="px-5 py-3 rounded-full border border-rosewood/30 text-rosewood font-semibold text-sm hover:bg-petal transition-colors"
-              >
-                VIP Glam Pass · ₱749
-              </button>
-              <button
-                type="button"
-                onclick="openServiceCategory('Nail Care & Extensions')"
-                class="px-5 py-3 rounded-full text-ink font-medium text-sm hover:bg-petal/70 transition-colors"
-              >
-                Explore Services
-              </button>
-            </div>
-
-            <!-- Unboxed Editorial Announcements & Highlights -->
-            <div class="pt-6 editorial-rule space-y-6">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-                  Featured Promo · Limited Offer
-                </p>
-                <h3 class="font-editorial text-3xl text-ink font-semibold mt-1">
-                  MK VIP Glam Pass — Now ₱749
-                  <span class="font-sans text-sm sm:text-base font-normal text-muted line-through ml-2">
-                    from ₱1,500
-                  </span>
-                </h3>
-                <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
-                  Enjoy exclusive beauty lounge perks and bundled savings designed for regular self-care sessions across participating branches.
-                </p>
-              </div>
-
-              <div class="pt-5 editorial-rule">
-                <p class="text-[11px] uppercase tracking-[0.2em] text-rosewood font-semibold">
-                  Branch &amp; Lounge Announcements
-                </p>
-                <ul id="cover-announcements-list" class="mt-3 space-y-3.5 text-sm sm:text-base text-ink/90">
-                  <!-- Populated dynamically from CONFIG.announcements -->
-                </ul>
-              </div>
-
-              <div class="pt-5 editorial-rule grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
-                <div>
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                    Accepted Payments
-                  </p>
-                  <p class="mt-1.5 text-muted leading-relaxed">
-                    BancNet, VISA, Mastercard, American Express, QR Ph, and Cash. Walk-ins warmly welcome.
-                  </p>
-                </div>
-                <div>
-                  <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                    Direct Lounge Line
-                  </p>
-                  <p class="mt-1.5 text-ink font-semibold">
-                    (0921) 712 3000 <span class="font-normal text-muted">(09217123000)</span>
-                  </p>
-                  <p class="text-xs text-muted mt-0.5">
-                    MK Nail Salon &amp; Beauty Lounge · Daily Hours by Branch
-                  </p>
-                </div>
-              </div>
+          <div class="stage-caption">
+            <span id="heroCaption">MK Nail Salon &amp; Beauty Lounge</span>
+            <div class="stage-controls">
+              <button type="button" class="stage-btn" id="prevSlide" aria-label="Previous image">Prev</button>
+              <button type="button" class="stage-btn" id="nextSlide" aria-label="Next image">Next</button>
             </div>
           </div>
-
-          <!-- Right Column: Cover Slideshow with Plain-Text Top-Right Slide Label (No Pill/Badge Box) -->
-          <div class="lg:col-span-5">
-            <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
-              <img
-                id="cover-slide-img"
-                src="https://placehold.co/800x1000/f7ece8/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749"
-                alt="MK Nail Salon & Beauty Lounge Cover Showcase"
-                class="w-full h-full object-cover slide-fade"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
-              />
-              <!-- Plain text top-right slide label (no background box or pill border) -->
-              <span
-                id="cover-slide-label"
-                class="absolute top-4 right-4 font-sans text-xs sm:text-sm font-semibold tracking-wide text-ink/90 drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]"
-              >
-                VIP Glam Pass · ₱749
-              </span>
-            </div>
-
-            <div class="mt-4 flex items-center justify-between gap-4">
-              <p id="cover-slide-caption" class="text-sm text-muted">
-                MK VIP Glam Pass reduced from ₱1,500 to ₱749.
-              </p>
-              <div class="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onclick="prevCoverSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-                >
-                  Prev
-                </button>
-                <button
-                  type="button"
-                  onclick="nextCoverSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- -------------------------------------------------------------------
-         VIEW 2: SERVICES CATEGORY VIEW
-         - Shows ONLY an interactive text-based list of services
-         - NO checkboxes, NO multi-select boxes, NO pre-shown "Book/Inquire now"
-         - Clicking a service text item reveals its details + "Book/Inquire now"
-    -------------------------------------------------------------------- -->
-    <section id="view-services" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Directory Title for Selected Service Category -->
-        <div class="pb-5 mb-6 editorial-rule">
-          <p id="services-directory-path" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-            Directory · Services
-          </p>
-          <h1 id="services-category-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-            Nail Care &amp; Extensions
-          </h1>
-          <p id="services-category-subtitle" class="mt-2 text-sm sm:text-base text-muted">
-            Select any service below to view details, pricing, and branch availability.
-          </p>
-        </div>
-
-        <!-- Category Quick Switcher Tabs (Text Links) -->
-        <div id="services-category-tabs" class="flex flex-wrap gap-2 pb-6 mb-4 editorial-rule">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Interactive Text-Only List of Services -->
-        <div id="services-text-list" class="divide-y divide-rosewood/15">
-          <!-- Populated dynamically -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- -------------------------------------------------------------------
-         VIEW 3: LOCATIONS VIEW
-         - Displays clear directory title for the selected branch
-         - Shows active branch details + branch image slideshow + Google Maps pin link
-    -------------------------------------------------------------------- -->
-    <section id="view-locations" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Directory Title for Selected Location -->
-        <div class="pb-5 mb-8 editorial-rule flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <section class="band" id="branches">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              Directory · Locations
-            </p>
-            <h1 id="location-directory-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-              Kiko Camarin Branch
-            </h1>
+            <p class="eyebrow">Multi-Branch View</p>
+            <h2>Choose a Branch</h2>
           </div>
-
-          <!-- Branch Switcher Buttons -->
-          <div id="location-branch-pills" class="flex flex-wrap gap-2">
-            <!-- Populated dynamically -->
-          </div>
+          <p class="band-sub">
+            Switch between branches to preview interior gallery photos from the <strong>Images / Slideshow</strong> sheet and filter available services.
+          </p>
         </div>
 
-        <!-- Active Location Details + Branch Slideshow -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="branch-tabs" role="tablist" id="branchTabs">
+          <button type="button" class="tab-btn active" data-branch="Kiko Branch">Kiko Branch</button>
+          <button type="button" class="tab-btn" data-branch="Main Branch">Main Branch</button>
+          <button type="button" class="tab-btn" data-branch="Main (Taas) Branch">Main (Taas) Branch</button>
+        </div>
 
-          <!-- Branch Slideshow -->
-          <div class="lg:col-span-6">
-            <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[16/10]">
-              <img
-                id="location-slide-img"
-                src="https://placehold.co/960x600/f7ece8/7a3548?text=Kiko+Camarin+Branch"
-                alt="Selected Branch Slideshow"
-                class="w-full h-full object-cover slide-fade"
-                onerror="this.onerror=null;this.src='https://placehold.co/960x600/f7ece8/7a3548?text=MK+Nail+Salon+Branch';"
-              />
-            </div>
-            <div class="mt-3.5 flex items-center justify-between gap-4">
-              <p id="location-slide-caption" class="text-sm text-muted">
-                Branch gallery view
-              </p>
-              <div class="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onclick="prevLocationSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-                >
-                  Prev Photo
-                </button>
-                <button
-                  type="button"
-                  onclick="nextLocationSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-                >
-                  Next Photo
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Branch Details (Unboxed Editorial Flow) -->
-          <div class="lg:col-span-6 space-y-5">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-rosewood font-semibold">
-                Selected Branch Address
-              </p>
-              <p id="location-detail-address" class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-1">
-                6352 Sampaloc, Caloocan, 1422 Metro Manila
-              </p>
-              <p id="location-detail-landmark" class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
-                1st Floor, Caroline Building, Kiko Palengke, Camarin, beside Lotto outlet; Waze/Grab/pin: MK Nail Salon or MK Beauty Lounge &amp; Aesthetics.
-              </p>
-            </div>
-
-            <div class="pt-4 editorial-rule grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Operating Hours
-                </p>
-                <p id="location-detail-hours" class="mt-1 font-semibold text-ink">
-                  Open daily 9am to 8pm, Monday to Sunday
-                </p>
-              </div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Contact &amp; Walk-Ins
-                </p>
-                <p class="mt-1 font-semibold text-ink">
-                  (0921) 712 3000
-                </p>
-                <p class="text-xs text-muted mt-0.5">Walk-ins welcome · Card &amp; QR Ph accepted</p>
-              </div>
-            </div>
-
-            <div class="pt-4 editorial-rule flex flex-wrap items-center gap-3">
-              <a
-                id="location-maps-link"
-                href="https://maps.google.com/?q=6352+Sampaloc+Caloocan+1422+Metro+Manila"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-5 py-2.5 rounded-full border border-rosewood/35 text-rosewood font-semibold text-sm hover:bg-petal transition-colors"
-              >
-                Open Google Maps Pin
-              </a>
-              <button
-                type="button"
-                onclick="bookSelectedLocation()"
-                class="px-6 py-2.5 rounded-full bg-rosewood text-white font-semibold text-sm hover:bg-berry transition-colors"
-              >
-                Book/Inquire This Branch
-              </button>
-            </div>
-          </div>
-
+        <div class="branch-layout">
+          <div class="branch-gallery" id="branchGallery"></div>
+          <div class="branch-details" id="branchDetails"></div>
         </div>
       </div>
     </section>
 
-    <!-- -------------------------------------------------------------------
-         VIEW 4: FAQ VIEW
-    -------------------------------------------------------------------- -->
-    <section id="view-faq" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Directory Title -->
-        <div class="pb-5 mb-8 editorial-rule flex flex-wrap items-end justify-between gap-4">
+    <section class="band" id="services">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              Directory · FAQ
-            </p>
-            <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-              Frequently Asked Questions
-            </h1>
+            <p class="eyebrow">Service Menu</p>
+            <h2>Services &amp; Prices</h2>
           </div>
-          <button
-            type="button"
-            onclick="navigateToView('staff')"
-            class="px-5 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
-          >
-            See Staff →
-          </button>
-        </div>
-
-        <div id="faq-items-container" class="divide-y divide-rosewood/15">
-          <!-- Populated dynamically from CONFIG.faqs -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- -------------------------------------------------------------------
-         VIEW 5: DEDICATED STAFF PAGE ("See Staff" under FAQ)
-         - Clear directory title
-         - Large slideshow at top ~1/4 of screen height with white feather
-           gradient along the bottom edge
-         - Prominent "STAFFS" heading right over/below feathered bottom edge
-         - Individual windows/sections for each staff member
-    -------------------------------------------------------------------- -->
-    <section id="view-staff" class="page-view hidden pb-16">
-
-      <!-- Directory Title Header above the 1/4-screen slideshow -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
-        <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-          Directory · FAQ / See Staff
-        </p>
-        <p class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-0.5">
-          MK Nail Salon &amp; Beauty Lounge Team
-        </p>
-      </div>
-
-      <!-- ~1/4 Viewport Height Slideshow with Bottom White Feather -->
-      <div class="staff-hero-slideshow">
-        <img
-          id="staff-hero-slide-img"
-          src="https://placehold.co/1600x450/f7ece8/7a3548?text=MK+Nail+Salon+%26+Beauty+Lounge+Team"
-          alt="MK Nail Salon Staff Slideshow"
-          class="w-full h-full object-cover slide-fade"
-          onerror="this.onerror=null;this.src='https://placehold.co/1600x450/f7ece8/7a3548?text=MK+Staff+Showcase';"
-        />
-        <div class="staff-hero-feather" aria-hidden="true"></div>
-      </div>
-
-      <!-- STAFFS Heading directly below/over feathered bottom edge -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-20">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-rosewood/15">
-          <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-wide text-ink uppercase">
-            STAFFS
-          </h1>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              onclick="prevStaffSlide()"
-              class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-            >
-              Prev Slide
-            </button>
-            <button
-              type="button"
-              onclick="nextStaffSlide()"
-              class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
-            >
-              Next Slide
-            </button>
-          </div>
-        </div>
-
-        <!-- Individual Windows / Cards for Each Staff Member -->
-        <div id="staff-members-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Populated dynamically from CONFIG.staff -->
-        </div>
-      </div>
-    </section>
-
-    <!-- -------------------------------------------------------------------
-         VIEW 6: BOOK / INQUIRE NOW PAGE
-         - Clear directory title
-         - Branch selector synced with active location & branch slideshow
-         - Clean booking/inquiry form submitting to CONFIG.sheetsWebhookUrl
-    -------------------------------------------------------------------- -->
-    <section id="view-booking" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Directory Title -->
-        <div class="pb-5 mb-8 editorial-rule">
-          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-            Directory · Book / Inquire Now
-          </p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-            Book or Inquire with MK Nail Salon
-          </h1>
-          <p class="mt-2 text-sm sm:text-base text-muted">
-            Choose your preferred branch, service, or VIP Glam Pass inquiry. Walk-ins are also welcome daily.
+          <p class="band-sub">
+            Synced from your <strong>Services &amp; Prices</strong> tab. Click <em>Select</em> on any service to add it straight to your booking request.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="filter-row" id="categoryFilters"></div>
+        <div class="service-groups" id="serviceGroups"></div>
+      </div>
+    </section>
 
-          <!-- Left Column: Selected Branch Slideshow & Quick Info -->
-          <div class="lg:col-span-5 space-y-5">
-            <div>
-              <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
-                Select Branch Location
-              </label>
-              <select
-                id="booking-branch-select"
-                onchange="handleBookingBranchChange(this.value)"
-                class="editorial-input font-medium"
-              >
-                <!-- Populated dynamically -->
+    <section class="band" id="booking">
+      <div class="wrap booking-grid">
+        <div class="booking-note">
+          <p class="eyebrow">Dedicated Booking Flow</p>
+          <h2>Request Your Appointment</h2>
+          <p>
+            Pick your preferred branch, choose one or more services, and share your preferred schedule. Submissions are sent straight to your <strong>Bookings / Inquiries</strong> sheet via Google Apps Script.
+          </p>
+          <div class="selected-summary">
+            <h4>Selected Services</h4>
+            <p id="selectedServicesSummary" style="font-weight: 500; color: var(--ink);">None selected yet (optional)</p>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <label class="field">
+              Branch
+              <select name="branch" id="bookingBranch" required>
+                <option value="Kiko Branch">Kiko Branch</option>
+                <option value="Main Branch">Main Branch</option>
+                <option value="Main (Taas) Branch">Main (Taas) Branch</option>
               </select>
-            </div>
-
-            <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[16/10]">
-              <img
-                id="booking-branch-slide-img"
-                src="https://placehold.co/800x500/f7ece8/7a3548?text=Selected+Branch"
-                alt="Booking Selected Branch Slideshow"
-                class="w-full h-full object-cover slide-fade"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/f7ece8/7a3548?text=MK+Branch';"
-              />
-            </div>
-
-            <div class="space-y-2 text-sm pt-1">
-              <p id="booking-selected-branch-name" class="font-editorial text-2xl font-semibold text-ink">
-                Kiko Camarin Branch
-              </p>
-              <p id="booking-selected-branch-address" class="text-ink/90 font-medium">
-                6352 Sampaloc, Caloocan, 1422 Metro Manila
-              </p>
-              <p id="booking-selected-branch-hours" class="text-muted">
-                Open daily 9am to 8pm, Monday to Sunday
-              </p>
-              <p class="text-muted pt-1">
-                Direct Line: <span class="font-semibold text-ink">(0921) 712 3000</span>
-              </p>
-            </div>
+            </label>
+            <label class="field">
+              Preferred Date
+              <input type="date" name="date" id="bookingDate" required />
+            </label>
           </div>
 
-          <!-- Right Column: Booking & Inquiry Form -->
-          <div class="lg:col-span-7">
-            <form id="booking-inquiry-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                    Your Name *
-                  </label>
-                  <input
-                    id="client-name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Full name"
-                    class="editorial-input"
-                  />
-                </div>
-                <div>
-                  <label for="client-contact" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                    Mobile / Contact Number *
-                  </label>
-                  <input
-                    id="client-contact"
-                    name="contact"
-                    type="tel"
-                    required
-                    placeholder="09XX XXX XXXX"
-                    class="editorial-input"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="booking-service-input" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Service or Inquiry Topic *
-                </label>
-                <input
-                  id="booking-service-input"
-                  name="service"
-                  type="text"
-                  required
-                  placeholder="e.g., Gel Manicure, Soft Gel Extensions, VIP Glam Pass (₱749), or Inquiry"
-                  class="editorial-input"
-                />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                    Preferred Date
-                  </label>
-                  <input
-                    id="booking-date"
-                    name="preferredDate"
-                    type="date"
-                    class="editorial-input"
-                  />
-                </div>
-                <div>
-                  <label for="booking-time" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                    Preferred Time
-                  </label>
-                  <input
-                    id="booking-time"
-                    name="preferredTime"
-                    type="time"
-                    class="editorial-input"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Notes / Preferred Stylist or Nail Tech
-                </label>
-                <textarea
-                  id="booking-notes"
-                  name="notes"
-                  rows="3"
-                  placeholder="Share design ideas, questions, or preferred staff member..."
-                  class="editorial-input"
-                ></textarea>
-              </div>
-
-              <!-- Status / Confirmation Message Box (never alert()) -->
-              <div id="booking-status-box" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
-
-              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <button
-                  type="submit"
-                  id="booking-submit-btn"
-                  class="px-7 py-3 rounded-full bg-rosewood text-white font-semibold text-sm hover:bg-berry transition-colors shadow-sm"
-                >
-                  Send Booking / Inquiry
-                </button>
-                <span class="text-xs text-muted">
-                  Payments: BancNet, VISA, Mastercard, Amex, QR Ph &amp; Cash
-                </span>
-              </div>
-
-            </form>
+          <div class="form-row">
+            <label class="field">
+              Client Name
+              <input type="text" name="name" id="bookingName" placeholder="Your full name" required />
+            </label>
+            <label class="field">
+              Contact Number
+              <input type="tel" name="phone" id="bookingPhone" placeholder="09XX XXX XXXX" required />
+            </label>
           </div>
 
-        </div>
+          <div class="form-row">
+            <label class="field">
+              Preferred Time
+              <input type="text" name="time" id="bookingTime" placeholder="e.g., 2:00 PM" required />
+            </label>
+            <label class="field">
+              Selected Services
+              <input type="text" name="services" id="bookingServices" placeholder="Click services above or type here" />
+            </label>
+          </div>
+
+          <label class="field">
+            Notes (Optional)
+            <textarea name="notes" id="bookingNotes" rows="3" placeholder="Nail shape, lash style, removal needed, or questions..."></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="submitBookingBtn">Submit Booking Request</button>
+          <div class="status-msg" id="bookingStatus" role="status"></div>
+        </form>
       </div>
     </section>
-
   </main>
 
-  <!-- =====================================================================
-       FOOTER (Business Name & Main Contact Line Only — No Gmail Address)
-  ====================================================================== -->
-  <footer class="border-t border-rosewood/15 bg-petal/50 py-10 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 text-sm">
-      <div>
-        <p class="font-editorial text-2xl font-semibold text-ink">
-          MK Nail Salon &amp; Beauty Lounge
-        </p>
-        <p class="text-muted mt-1">
-          Kiko Camarin · Bagong Silang Main · Bagong Silang Taas — Caloocan, Metro Manila
-        </p>
-      </div>
-      <div class="sm:text-right">
-        <p class="font-semibold text-rosewood">(0921) 712 3000</p>
-        <p class="text-xs text-muted mt-1">
-          MK Nail Salon &amp; Beauty Lounge · Walk-Ins Welcome
-        </p>
-      </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>MK Nail Salon &amp; Beauty Lounge</strong> — Kiko Branch • Main Branch • Main (Taas) Branch</div>
+      <div>Caloocan, Metro Manila</div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       CONFIGURATION & APPLICATION SCRIPT
-       - Paste direct image URLs ("https://...") into CONFIG or into your
-         Google Sheets image columns (logo_url, image_url, photo_url).
-       - Navigation switches views via JavaScript without appending `#` hash
-         anchors to the browser URL.
-       - Never put personal Gmail addresses in public copy or contact info.
-  ====================================================================== -->
   <script>
-    /**
-     * HOW TO ADD IMAGE URLs & CONNECT GOOGLE SHEETS:
-     * 1. Direct Image URLs: Replace any `https://placehold.co/...` URL below (or
-     *    in your Google Sheet's image/photo column) with a direct link ending in
-     *    .jpg, .jpeg, .png, or .webp that opens the standalone image in a tab.
-     * 2. Circular Logo: Update `CONFIG.logoUrl` to set the circular top-left
-     *    MK Beauty Lounge emblem.
-     * 3. Google Sheets Sync (Optional):
-     *    - Set `CONFIG.sheetDataUrl` to a published Google Sheets CSV URL or a
-     *      Google Apps Script `doGet` JSON endpoint to dynamically load
-     *      services, branches, staff, or announcements.
-     *    - Set `CONFIG.sheetsWebhookUrl` to your deployed Google Apps Script Web
-     *      App URL (`https://script.google.com/macros/s/.../exec`) so booking
-     *      and inquiry submissions are saved to your Google Sheet.
-     */
-    const CONFIG = {
-      businessName: 'MK Nail Salon & Beauty Lounge',
-      shortName: 'MK Nail Salon',
-      phoneDisplay: '(0921) 712 3000',
-      phoneRaw: '09217123000',
+    // Replace with your deployed Google Apps Script /exec URL
+    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 
-      // Paste your circular logo URL here:
-      logoUrl: 'https://placehold.co/240x240/e91e8c/ffd56b?text=MK',
-
-      // Optional Google Apps Script Web App URL for form submissions:
-      sheetsWebhookUrl: '',
-
-      // Optional published Google Sheet CSV / Apps Script JSON URL for live data:
-      sheetDataUrl: '',
-
-      // Cover Slideshow (top-right label renders as plain text without a box)
-      coverSlides: [
-        {
-          label: 'VIP Glam Pass · ₱749',
-          caption: 'MK VIP Glam Pass now ₱749 (reduced from ₱1,500) at MK Nail Salon & Beauty Lounge.',
-          imageUrl: 'https://placehold.co/800x1000/f7ece8/7a3548?text=VIP+Glam+Pass+%7C+%E2%82%B1749',
-        },
-        {
-          label: 'Kiko Camarin · 9am–8pm',
-          caption: 'Kiko Camarin Branch at 6352 Sampaloc, Caloocan — open daily 9am to 8pm.',
-          imageUrl: 'https://placehold.co/800x1000/fdf2ee/5a2333?text=Kiko+Camarin+Lounge',
-        },
-        {
-          label: 'Card & QR Ph Accepted',
-          caption: 'BancNet, VISA, Mastercard, American Express, QR Ph, and walk-ins welcome.',
-          imageUrl: 'https://placehold.co/800x1000/f5e6e0/7a3548?text=Nail+Art+%26+Beauty+Lounge',
-        },
-      ],
-
-      // Announcements shown on the Cover Page
-      announcements: [
-        {
-          title: 'MK VIP Glam Pass Special — ₱749 (From ₱1,500)',
-          detail: 'Get access to signature lounge privileges and value promos across our branches.',
-        },
-        {
-          title: 'Kiko Camarin Branch — Open Daily 9:00 AM to 8:00 PM',
-          detail: 'Located at 6352 Sampaloc, Caloocan, 1422 Metro Manila (1st Floor, Caroline Building, Kiko Palengke, Camarin, beside Lotto outlet).',
-        },
-        {
-          title: 'Bagong Silang Main & Taas — Open Daily 10:00 AM to 8:00 PM',
-          detail: 'Visit us along Langit Road in Bagong Silang, Caloocan. Walk-ins welcome; BancNet, VISA, Mastercard, American Express & QR Ph accepted.',
-        },
-      ],
-
-      // Three Caloocan Branches (Kiko Camarin pin structure kept intact)
-      branches: [
-        {
-          id: 'kiko-camarin',
-          name: 'Kiko Camarin Branch',
-          address: '6352 Sampaloc, Caloocan, 1422 Metro Manila',
-          landmark: '1st Floor, Caroline Building, Kiko Palengke, Camarin, beside Lotto outlet; Waze/Grab/pin: MK Nail Salon or MK Beauty Lounge & Aesthetics.',
-          hours: 'Open daily 9am to 8pm, Monday to Sunday',
-          mapsUrl: 'https://maps.google.com/?q=6352+Sampaloc+Caloocan+1422+Metro+Manila',
-          slides: [
-            {
-              caption: 'Kiko Camarin Branch · 6352 Sampaloc, Caloocan (Open 9am–8pm)',
-              imageUrl: 'https://placehold.co/960x600/f7ece8/7a3548?text=Kiko+Camarin+Branch',
-            },
-            {
-              caption: '1st Floor, Caroline Building, Kiko Palengke, beside Lotto outlet',
-              imageUrl: 'https://placehold.co/960x600/fdf2ee/5a2333?text=Kiko+Nail+%26+Beauty+Stations',
-            },
-          ],
-        },
-        {
-          id: 'bagong-silang-main',
-          name: 'Bagong Silang Branch (Main)',
-          address: 'Phase 4 Langit Road, near Phase 1 Palengke, Caloocan',
-          landmark: '2 minutes walk from ABI Drug Phase 4 (beside Palawan Pawnshop); Waze/Grab/pin: MK Nail Salon.',
-          hours: 'Open daily 10am to 8pm, Monday to Sunday',
-          mapsUrl: 'https://maps.google.com/?q=Phase+4+Langit+Road+Bagong+Silang+Caloocan',
-          slides: [
-            {
-              caption: 'Bagong Silang Branch (Main) · Phase 4 Langit Road (Open 10am–8pm)',
-              imageUrl: 'https://placehold.co/960x600/f7ece8/7a3548?text=Bagong+Silang+Main',
-            },
-            {
-              caption: 'Near Phase 1 Palengke & 2 mins from ABI Drug Phase 4 beside Palawan Pawnshop',
-              imageUrl: 'https://placehold.co/960x600/f5e6e0/5a2333?text=Main+Branch+Lounge',
-            },
-          ],
-        },
-        {
-          id: 'bagong-silang-taas',
-          name: 'Bagong Silang Branch (Taas)',
-          address: 'Upper Floor, Langit Rd, Bagong Silang, Caloocan',
-          landmark: 'Upper floor branch along Langit Rd, Caloocan (distinct from Bagong Silang Branch Main).',
-          hours: 'Open daily 10am to 8pm, Monday to Sunday',
-          mapsUrl: 'https://maps.google.com/?q=Langit+Rd+Bagong+Silang+Caloocan',
-          slides: [
-            {
-              caption: 'Bagong Silang Branch (Taas) · Upper Floor along Langit Rd (Open 10am–8pm)',
-              imageUrl: 'https://placehold.co/960x600/f7ece8/7a3548?text=Bagong+Silang+Taas',
-            },
-            {
-              caption: 'Upper floor relaxation & nail care space along Langit Rd',
-              imageUrl: 'https://placehold.co/960x600/fdf2ee/7a3548?text=Taas+Upper+Floor+Branch',
-            },
-          ],
-        },
-      ],
-
-      // Service Categories & Services (Interactive text list; details + Book/Inquire button appear on click)
-      serviceCategories: [
-        {
-          name: 'Nail Care & Extensions',
-          subtitle: 'Clean cuticle care, structured overlays, and sculpted nail extensions.',
-          services: [
-            {
-              title: 'Classic Manicure & Polish',
-              price: 'Starting at ₱180',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Gentle nail shaping, cuticle grooming, buffing, and classic polish finish for neat everyday nails.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Classic+Manicure',
-            },
-            {
-              title: 'Soft Gel Nail Extensions',
-              price: 'Starting at ₱650',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Lightweight full-cover soft gel extensions tailored to your preferred length and almond, coffin, or square shape.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Soft+Gel+Extensions',
-            },
-            {
-              title: 'Builder / Structured Gel Overlay',
-              price: 'Starting at ₱550',
-              branches: 'Kiko Camarin · Bagong Silang Main',
-              description: 'Reinforcing gel layer over natural nails to add strength, balance, and a glossy or matte finish.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Structured+Gel+Overlay',
-            },
-          ],
-        },
-        {
-          name: 'Gel & Nail Art',
-          subtitle: 'High-shine gel colors, French tips, chrome accents, and custom designs.',
-          services: [
-            {
-              title: 'Gel Polish Manicure',
-              price: 'Starting at ₱350',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Long-wear cured gel color with high mirror shine and minimal chip risk.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Gel+Polish+Manicure',
-            },
-            {
-              title: 'Custom Nail Art & Chrome Accents',
-              price: 'Priced by design (₱150+ add-on)',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Cat-eye, pearl chrome, delicate florals, french tips, or charm accents customized with your nail artist.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Custom+Nail+Art',
-            },
-          ],
-        },
-        {
-          name: 'Foot Spa & Pedicure',
-          subtitle: 'Soothing foot soaks, callus care, and refreshed pedicures.',
-          services: [
-            {
-              title: 'Spa Pedicure & Foot Soak',
-              price: 'Starting at ₱280',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Warm soak, nail & cuticle care, gentle exfoliation, and relaxing foot massage.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Spa+Pedicure',
-            },
-            {
-              title: 'Deep Callus & Heel Pampering Spa',
-              price: 'Starting at ₱450',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Targeted heel softening and moisture mask treatment for tired feet after long days.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/5a2333?text=Callus+%26+Heel+Spa',
-            },
-          ],
-        },
-        {
-          name: 'Lashes & Brows',
-          subtitle: 'Defined brow shaping, tinting, and eye-framing lash services.',
-          services: [
-            {
-              title: 'Eyebrow Threading & Shaping',
-              price: 'Starting at ₱150',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Precision brow mapping and clean shaping suited to your natural facial features.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Eyebrow+Shaping',
-            },
-            {
-              title: 'Lash Lift & Tint / Extensions',
-              price: 'Starting at ₱599',
-              branches: 'Kiko Camarin · Bagong Silang Main',
-              description: 'Natural curl lift or soft lash sets for effortless daily definition.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Lash+Lift+%26+Beauty',
-            },
-          ],
-        },
-        {
-          name: 'Waxing & Beauty Lounge',
-          subtitle: 'Smooth waxing and beauty lounge care in a calm setting.',
-          services: [
-            {
-              title: 'Underarm / Half-Leg / Full-Leg Waxing',
-              price: 'Starting at ₱250',
-              branches: 'Kiko Camarin · Bagong Silang Main',
-              description: 'Clean, gentle hair removal finished with soothing post-wax care.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Beauty+Lounge+Waxing',
-            },
-            {
-              title: 'Beauty Lounge Refresh Session',
-              price: 'Ask at counter or inquire',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Combine nail, foot, or brow services in a single visit—message us to plan your session.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Beauty+Lounge+Refresh',
-            },
-          ],
-        },
-        {
-          name: 'VIP Glam Pass & Promos',
-          subtitle: 'Exclusive ₱749 VIP Glam Pass offer and seasonal beauty promos.',
-          services: [
-            {
-              title: 'MK VIP Glam Pass — ₱749 (From ₱1,500)',
-              price: '₱749 Promo Rate (Reg. ₱1,500)',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Special VIP Glam Pass rate at ₱749 instead of ₱1,500. Inquire now for full pass details and availability.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749',
-            },
-          ],
-        },
-      ],
-
-      // FAQ Items
-      faqs: [
-        {
-          question: 'Do you accept walk-ins, or do I need to book ahead?',
-          answer: 'Walk-ins are welcome at all branches during operating hours. You can also use Book/Inquire Now to share your preferred date, time, branch, and service.',
-        },
-        {
-          question: 'What are the operating hours of each branch?',
-          answer: 'Kiko Camarin Branch is open daily from 9am to 8pm (Monday to Sunday). Bagong Silang Branch (Main) and Bagong Silang Branch (Taas) are open daily from 10am to 8pm.',
-        },
-        {
-          question: 'What payment methods are accepted?',
-          answer: 'We accept BancNet, VISA, Mastercard, American Express, QR Ph, and cash.',
-        },
-        {
-          question: 'How much is the MK VIP Glam Pass?',
-          answer: 'The MK VIP Glam Pass is currently offered at ₱749, reduced from ₱1,500.',
-        },
-        {
-          question: 'How can I contact MK Nail Salon & Beauty Lounge?',
-          answer: 'Call or message MK Nail Salon & Beauty Lounge on our main line at (0921) 712 3000 (09217123000).',
-        },
-      ],
-
-      // Staff Slideshow (1/4 screen height on Staff page)
-      staffSlides: [
-        {
-          caption: 'MK Nail Salon & Beauty Lounge — Skilled Nail Artists & Beauty Specialists',
-          imageUrl: 'https://placehold.co/1600x450/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+NAIL+%26+BEAUTY+TEAM',
-        },
-        {
-          caption: 'Serving Kiko Camarin, Bagong Silang Main & Bagong Silang Taas',
-          imageUrl: 'https://placehold.co/1600x450/fdf2ee/5a2333?text=CALOOCAN+LOUNGE+SPECIALISTS',
-        },
-      ],
-
-      // Individual Staff Windows on the Staff Page
-      staff: [
-        {
-          name: 'Lead Nail Artist — Camarin',
-          role: 'Gel Extensions, Nail Art & Cuticle Care',
-          branch: 'Kiko Camarin Branch',
-          bio: 'Specializes in neat cuticle prep, sculpted gel extensions, and detailed nail art designs.',
-          photoUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Staff+1',
-        },
-        {
-          name: 'Senior Beauty Specialist — Main',
-          role: 'Manicure, Pedicure, Brows & Lounge Care',
-          branch: 'Bagong Silang Branch (Main)',
-          bio: 'Experienced in relaxing foot care, precision brow shaping, and polished everyday finishes.',
-          photoUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Staff+2',
-        },
-        {
-          name: 'Nail & Lounge Specialist — Taas',
-          role: 'Gel Polish, Foot Spa & Client Care',
-          branch: 'Bagong Silang Branch (Taas)',
-          bio: 'Dedicated to calm, attentive service on the upper floor along Langit Rd in Bagong Silang.',
-          photoUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Staff+3',
-        },
-      ],
+    const BRANCH_INFO = {
+      'Kiko Branch': {
+        area: 'Kiko, Camarin, Caloocan City',
+        hours: 'Daily • 9:00 AM – 8:00 PM',
+        notes: 'Full nail care, eyelash extensions, waxing, hair, skincare, laser, and contouring.'
+      },
+      'Main Branch': {
+        area: 'Bagong Silang Main, Caloocan City',
+        hours: 'Daily • 9:00 AM – 8:00 PM',
+        notes: 'Complete salon & aesthetic services with dedicated nail, lash, and treatment stations.'
+      },
+      'Main (Taas) Branch': {
+        area: 'Bagong Silang (Taas), Caloocan City',
+        hours: 'Daily • 9:00 AM – 8:00 PM',
+        notes: 'Convenient Bagong Silang Taas location offering salon and beauty lounge services.'
+      }
     };
 
-    // Application State (kept in memory without mutating URL hash)
+    const FALLBACK_SERVICES = [
+      { Category: 'Nails', Name: 'Manicure', Price: '₱150', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Nails', Name: 'Pedicure', Price: '₱170', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'FALSE' },
+      { Category: 'Nails', Name: 'Footspa w/ Massage', Price: '₱399', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Nails', Name: 'Gel Manicure', Price: '₱499', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Eyelash Extensions', Name: 'Classic Lashes', Price: '₱599', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Eyelash Extensions', Name: 'Wispy Lashes', Price: '₱799', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Hair Services', Name: 'Balayage', Price: '₱1,999', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' },
+      { Category: 'Skincare', Name: 'Glow Facial', Price: '₱799', Branches: 'Kiko Branch, Main Branch, Main (Taas) Branch', Featured: 'TRUE' }
+    ];
+
     const state = {
-      currentView: 'cover',
-      selectedLocationId: 'kiko-camarin',
-      selectedCategoryName: CONFIG.serviceCategories[0].name,
-      expandedServiceKey: null,
-      coverSlideIndex: 0,
-      locationSlideIndex: 0,
-      staffSlideIndex: 0,
+      activeBranch: 'Kiko Branch',
+      activeCategory: 'All',
+      mediaItems: [],
+      services: FALLBACK_SERVICES,
+      selectedServices: [],
+      slideIndex: 0
     };
 
-    /**
-     * Helper to get a branch object by id, defaulting to the first branch.
-     */
-    function getBranchById(id) {
-      return CONFIG.branches.find((b) => b.id === id) || CONFIG.branches[0];
+    function toDirectRawUrl(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      if (!trimmed) return '';
+      if (trimmed.includes('raw.githubusercontent.com')) return trimmed;
+      if (trimmed.includes('github.com/') && trimmed.includes('/blob/')) {
+        return trimmed
+          .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+          .replace('/blob/', '/');
+      }
+      return trimmed;
     }
 
-    /**
-     * Updates the active branch everywhere (header subtitle, locations view,
-     * and booking view) and refreshes the branch slideshow.
-     */
-    function setActiveLocation(branchId, options = {}) {
-      const branch = getBranchById(branchId);
-      state.selectedLocationId = branch.id;
-      state.locationSlideIndex = 0;
-
-      // Update header subtitle directly under business name
-      const headerLocEl = document.getElementById('header-active-location');
-      if (headerLocEl) {
-        headerLocEl.textContent = branch.name;
+    function getField(obj, names) {
+      for (const name of names) {
+        if (obj[name] !== undefined && obj[name] !== null && String(obj[name]).trim() !== '') {
+          return String(obj[name]).trim();
+        }
       }
-
-      // Sync booking branch dropdown if present
-      const bookingSelect = document.getElementById('booking-branch-select');
-      if (bookingSelect && bookingSelect.value !== branch.id) {
-        bookingSelect.value = branch.id;
-      }
-
-      renderLocationsView();
-      renderBookingLocationSync();
-
-      if (options.navigateToLocations) {
-        navigateToView('locations');
-      }
+      return '';
     }
 
-    /**
-     * Switches active page view cleanly via JavaScript without adding # hash
-     * anchors to the browser URL, and scrolls to the top of the page.
-     */
-    function navigateToView(viewName) {
-      closeAllDropdowns();
-      state.currentView = viewName;
+    async function fetchSheetTab(sheetName) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
+        return [];
+      }
+      const url = `${APPS_SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.items)) return data.items;
+      return [];
+    }
 
-      const views = document.querySelectorAll('.page-view');
-      views.forEach((sec) => {
-        sec.classList.add('hidden');
+    function renderHeroSlideshow() {
+      const mediaBox = document.getElementById('heroMedia');
+      const captionEl = document.getElementById('heroCaption');
+      const slides = state.mediaItems.filter((item) => {
+        const type = getField(item, ['Type', 'type']).toLowerCase();
+        const img = toDirectRawUrl(getField(item, ['Image URL', 'image_url', 'Image']));
+        return Boolean(img) && (type === 'featured' || type === 'cover' || type === 'branch' || type === '');
       });
 
-      const targetId = `view-${viewName}`;
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        targetEl.classList.remove('hidden');
-      }
-
-      if (viewName === 'services') {
-        renderServicesView();
-      } else if (viewName === 'locations') {
-        renderLocationsView();
-      } else if (viewName === 'staff') {
-        renderStaffView();
-      } else if (viewName === 'booking') {
-        renderBookingLocationSync();
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /**
-     * Opens a specific service category view with a clear directory title and
-     * resets any previously expanded service item.
-     */
-    function openServiceCategory(categoryName) {
-      state.selectedCategoryName = categoryName;
-      state.expandedServiceKey = null;
-      navigateToView('services');
-    }
-
-    /**
-     * Dropdown toggle & outside click dismissal.
-     */
-    function toggleDropdown(dropdownId, event) {
-      if (event) event.stopPropagation();
-      const target = document.getElementById(dropdownId);
-      const isOpen = target && target.classList.contains('open');
-      closeAllDropdowns();
-      if (target && !isOpen) {
-        target.classList.add('open');
-        const btn = target.querySelector('button[aria-expanded]');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-      }
-    }
-
-    function closeAllDropdowns() {
-      document.querySelectorAll('.nav-dropdown').forEach((dd) => {
-        dd.classList.remove('open');
-        const btn = dd.querySelector('button[aria-expanded]');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
-    }
-
-    document.addEventListener('click', () => {
-      closeAllDropdowns();
-    });
-
-    /**
-     * Renders top dropdown menus for Services and Locations.
-     */
-    function renderHeaderDropdowns() {
-      const servicesMenu = document.getElementById('services-dropdown-list');
-      if (servicesMenu) {
-        servicesMenu.innerHTML = CONFIG.serviceCategories
-          .map(
-            (cat) => `
-              <button
-                type="button"
-                onclick="openServiceCategory('${escapeHtmlAttr(cat.name)}')"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
-              >
-                ${escapeHtml(cat.name)}
-              </button>
-            `
-          )
-          .join('');
-      }
-
-      const locationsMenu = document.getElementById('locations-dropdown-list');
-      if (locationsMenu) {
-        locationsMenu.innerHTML = CONFIG.branches
-          .map(
-            (branch) => `
-              <button
-                type="button"
-                onclick="setActiveLocation('${escapeHtmlAttr(branch.id)}', { navigateToLocations: true })"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors block"
-              >
-                <span class="font-medium block">${escapeHtml(branch.name)}</span>
-                <span class="text-xs text-muted block mt-0.5">${escapeHtml(branch.hours)}</span>
-              </button>
-            `
-          )
-          .join('');
-      }
-    }
-
-    /**
-     * Renders Cover Page announcements and slideshow.
-     */
-    function renderCoverView() {
-      const logoImg = document.getElementById('header-logo-img');
-      if (logoImg && CONFIG.logoUrl) {
-        logoImg.src = CONFIG.logoUrl;
-      }
-
-      const annList = document.getElementById('cover-announcements-list');
-      if (annList) {
-        annList.innerHTML = CONFIG.announcements
-          .map(
-            (item) => `
-              <li>
-                <p class="font-semibold text-ink">${escapeHtml(item.title)}</p>
-                <p class="text-sm text-muted mt-0.5 leading-relaxed">${escapeHtml(item.detail)}</p>
-              </li>
-            `
-          )
-          .join('');
-      }
-
-      renderCoverSlide();
-    }
-
-    function renderCoverSlide() {
-      const slides = CONFIG.coverSlides;
-      if (!slides || !slides.length) return;
-      const slide = slides[state.coverSlideIndex % slides.length];
-
-      const imgEl = document.getElementById('cover-slide-img');
-      const labelEl = document.getElementById('cover-slide-label');
-      const captionEl = document.getElementById('cover-slide-caption');
-
-      if (imgEl) {
-        imgEl.src = slide.imageUrl;
-        imgEl.alt = slide.label;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
-      }
-      if (labelEl) {
-        labelEl.textContent = slide.label;
-      }
-      if (captionEl) {
-        captionEl.textContent = slide.caption;
-      }
-    }
-
-    function nextCoverSlide() {
-      state.coverSlideIndex = (state.coverSlideIndex + 1) % CONFIG.coverSlides.length;
-      renderCoverSlide();
-    }
-
-    function prevCoverSlide() {
-      state.coverSlideIndex =
-        (state.coverSlideIndex - 1 + CONFIG.coverSlides.length) % CONFIG.coverSlides.length;
-      renderCoverSlide();
-    }
-
-    /**
-     * Renders Services Category view:
-     * - Clear directory title for the active category
-     * - Pure interactive text list (no checkboxes, no multi-select boxes)
-     * - Details + "Book/Inquire now" button appear only after clicking an item
-     */
-    function renderServicesView() {
-      const category =
-        CONFIG.serviceCategories.find((c) => c.name === state.selectedCategoryName) ||
-        CONFIG.serviceCategories[0];
-      state.selectedCategoryName = category.name;
-
-      const pathEl = document.getElementById('services-directory-path');
-      const titleEl = document.getElementById('services-category-title');
-      const subtitleEl = document.getElementById('services-category-subtitle');
-      const tabsEl = document.getElementById('services-category-tabs');
-      const listEl = document.getElementById('services-text-list');
-
-      if (pathEl) pathEl.textContent = `Directory · Services / ${category.name}`;
-      if (titleEl) titleEl.textContent = category.name;
-      if (subtitleEl) subtitleEl.textContent = category.subtitle;
-
-      if (tabsEl) {
-        tabsEl.innerHTML = CONFIG.serviceCategories
-          .map((cat) => {
-            const active = cat.name === category.name;
-            return `
-              <button
-                type="button"
-                onclick="openServiceCategory('${escapeHtmlAttr(cat.name)}')"
-                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-rosewood text-white'
-                    : 'bg-petal/70 text-ink hover:bg-petal hover:text-rosewood'
-                }"
-              >
-                ${escapeHtml(cat.name)}
-              </button>
-            `;
-          })
-          .join('');
-      }
-
-      if (listEl) {
-        listEl.innerHTML = category.services
-          .map((srv, idx) => {
-            const key = `${category.name}::${idx}`;
-            const isExpanded = state.expandedServiceKey === key;
-
-            return `
-              <div class="service-text-row py-4 ${isExpanded ? 'expanded' : ''}">
-                <button
-                  type="button"
-                  onclick="toggleServiceTextItem('${escapeHtmlAttr(key)}')"
-                  class="w-full text-left flex items-center justify-between gap-4 py-1 focus:outline-none group"
-                >
-                  <span class="font-editorial text-2xl sm:text-[1.7rem] font-semibold text-ink group-hover:text-rosewood transition-colors">
-                    ${escapeHtml(srv.title)}
-                  </span>
-                  <span class="text-xs uppercase tracking-wider text-rosewood font-semibold shrink-0">
-                    ${isExpanded ? 'Hide Details' : 'View Info'}
-                  </span>
-                </button>
-
-                <div class="service-detail-drawer">
-                  <div class="pt-4 pb-2 grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
-                    ${
-                      srv.imageUrl
-                        ? `
-                          <div class="sm:col-span-4 rounded-xl overflow-hidden bg-petal aspect-[4/3]">
-                            <img
-                              src="${escapeHtmlAttr(srv.imageUrl)}"
-                              alt="${escapeHtmlAttr(srv.title)}"
-                              class="w-full h-full object-cover"
-                              onerror="this.onerror=null;this.src='https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';"
-                            />
-                          </div>
-                        `
-                        : ''
-                    }
-                    <div class="${srv.imageUrl ? 'sm:col-span-8' : 'sm:col-span-12'} space-y-2.5">
-                      <p class="text-sm font-semibold text-gold">${escapeHtml(srv.price)}</p>
-                      <p class="text-xs text-muted">Available at: ${escapeHtml(srv.branches)}</p>
-                      <p class="text-sm sm:text-base text-ink/90 leading-relaxed">${escapeHtml(srv.description)}</p>
-                      <div class="pt-2">
-                        <button
-                          type="button"
-                          onclick="bookSelectedService('${escapeHtmlAttr(srv.title)}')"
-                          class="px-5 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
-                        >
-                          Book/Inquire now
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
-    }
-
-    function toggleServiceTextItem(serviceKey) {
-      state.expandedServiceKey = state.expandedServiceKey === serviceKey ? null : serviceKey;
-      renderServicesView();
-    }
-
-    function bookSelectedService(serviceTitle) {
-      const input = document.getElementById('booking-service-input');
-      if (input) {
-        input.value = serviceTitle;
-      }
-      navigateToView('booking');
-    }
-
-    /**
-     * Renders Locations view with clear directory title, active branch details,
-     * and branch image slideshow.
-     */
-    function renderLocationsView() {
-      const branch = getBranchById(state.selectedLocationId);
-      const titleEl = document.getElementById('location-directory-title');
-      const pillsEl = document.getElementById('location-branch-pills');
-      const addrEl = document.getElementById('location-detail-address');
-      const landEl = document.getElementById('location-detail-landmark');
-      const hoursEl = document.getElementById('location-detail-hours');
-      const mapsLink = document.getElementById('location-maps-link');
-
-      if (titleEl) titleEl.textContent = branch.name;
-      if (addrEl) addrEl.textContent = branch.address;
-      if (landEl) landEl.textContent = branch.landmark;
-      if (hoursEl) hoursEl.textContent = branch.hours;
-      if (mapsLink) mapsLink.href = branch.mapsUrl;
-
-      if (pillsEl) {
-        pillsEl.innerHTML = CONFIG.branches
-          .map((b) => {
-            const active = b.id === branch.id;
-            return `
-              <button
-                type="button"
-                onclick="setActiveLocation('${escapeHtmlAttr(b.id)}')"
-                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-rosewood text-white'
-                    : 'bg-petal/80 text-ink hover:bg-petal hover:text-rosewood'
-                }"
-              >
-                ${escapeHtml(b.name)}
-              </button>
-            `;
-          })
-          .join('');
-      }
-
-      renderLocationSlide();
-    }
-
-    function renderLocationSlide() {
-      const branch = getBranchById(state.selectedLocationId);
-      const slides = branch.slides && branch.slides.length ? branch.slides : [];
-      if (!slides.length) return;
-      const slide = slides[state.locationSlideIndex % slides.length];
-
-      const imgEl = document.getElementById('location-slide-img');
-      const capEl = document.getElementById('location-slide-caption');
-
-      if (imgEl) {
-        imgEl.src = slide.imageUrl;
-        imgEl.alt = `${branch.name} photo`;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
-      }
-      if (capEl) {
-        capEl.textContent = slide.caption;
-      }
-    }
-
-    function nextLocationSlide() {
-      const branch = getBranchById(state.selectedLocationId);
-      const count = branch.slides ? branch.slides.length : 1;
-      state.locationSlideIndex = (state.locationSlideIndex + 1) % count;
-      renderLocationSlide();
-    }
-
-    function prevLocationSlide() {
-      const branch = getBranchById(state.selectedLocationId);
-      const count = branch.slides ? branch.slides.length : 1;
-      state.locationSlideIndex = (state.locationSlideIndex - 1 + count) % count;
-      renderLocationSlide();
-    }
-
-    function bookSelectedLocation() {
-      const branch = getBranchById(state.selectedLocationId);
-      setActiveLocation(branch.id);
-      navigateToView('booking');
-    }
-
-    /**
-     * Renders FAQ items.
-     */
-    function renderFaqView() {
-      const container = document.getElementById('faq-items-container');
-      if (!container) return;
-
-      container.innerHTML = CONFIG.faqs
-        .map(
-          (faq) => `
-            <div class="py-5">
-              <h2 class="font-editorial text-2xl font-semibold text-ink">${escapeHtml(faq.question)}</h2>
-              <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">${escapeHtml(faq.answer)}</p>
-            </div>
-          `
-        )
-        .join('');
-    }
-
-    /**
-     * Renders Staff page: 1/4 viewport height slideshow with white bottom feather,
-     * prominent STAFFS heading, and individual windows for each staff member.
-     */
-    function renderStaffView() {
-      renderStaffSlide();
-
-      const grid = document.getElementById('staff-members-grid');
-      if (!grid) return;
-
-      grid.innerHTML = CONFIG.staff
-        .map(
-          (member) => `
-            <article class="rounded-2xl border border-rosewood/15 bg-[#fffdfb] p-5 flex flex-col justify-between gap-4">
-              <div>
-                <div class="rounded-xl overflow-hidden bg-petal aspect-square mb-4">
-                  <img
-                    src="${escapeHtmlAttr(member.photoUrl)}"
-                    alt="${escapeHtmlAttr(member.name)}"
-                    class="w-full h-full object-cover"
-                    onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Staff';"
-                  />
-                </div>
-                <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">
-                  ${escapeHtml(member.branch)}
-                </p>
-                <h2 class="font-editorial text-2xl font-semibold text-ink mt-0.5">
-                  ${escapeHtml(member.name)}
-                </h2>
-                <p class="text-xs font-semibold text-rosewood mt-0.5">
-                  ${escapeHtml(member.role)}
-                </p>
-                <p class="text-sm text-muted mt-2.5 leading-relaxed">
-                  ${escapeHtml(member.bio)}
-                </p>
-              </div>
-              <div class="pt-2">
-                <button
-                  type="button"
-                  onclick="bookWithStaffMember('${escapeHtmlAttr(member.name)}', '${escapeHtmlAttr(member.branch)}')"
-                  class="w-full py-2.5 px-4 rounded-full border border-rosewood/30 text-rosewood text-sm font-semibold hover:bg-petal transition-colors"
-                >
-                  Book / Inquire with Staff
-                </button>
-              </div>
-            </article>
-          `
-        )
-        .join('');
-    }
-
-    function renderStaffSlide() {
-      const slides = CONFIG.staffSlides || [];
-      if (!slides.length) return;
-      const slide = slides[state.staffSlideIndex % slides.length];
-
-      const imgEl = document.getElementById('staff-hero-slide-img');
-      if (imgEl) {
-        imgEl.src = slide.imageUrl;
-        imgEl.alt = slide.caption;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
-      }
-    }
-
-    function nextStaffSlide() {
-      state.staffSlideIndex = (state.staffSlideIndex + 1) % CONFIG.staffSlides.length;
-      renderStaffSlide();
-    }
-
-    function prevStaffSlide() {
-      state.staffSlideIndex =
-        (state.staffSlideIndex - 1 + CONFIG.staffSlides.length) % CONFIG.staffSlides.length;
-      renderStaffSlide();
-    }
-
-    function bookWithStaffMember(staffName, branchName) {
-      const matchedBranch = CONFIG.branches.find((b) => b.name === branchName);
-      if (matchedBranch) {
-        setActiveLocation(matchedBranch.id);
-      }
-      const notesEl = document.getElementById('booking-notes');
-      if (notesEl) {
-        const prefix = `Preferred staff: ${staffName}`;
-        notesEl.value = notesEl.value.includes(prefix)
-          ? notesEl.value
-          : `${prefix}${notesEl.value ? ' — ' + notesEl.value : ''}`;
-      }
-      navigateToView('booking');
-    }
-
-    /**
-     * Populates and syncs the Booking page branch selector and slideshow.
-     */
-    function populateBookingBranchOptions() {
-      const selectEl = document.getElementById('booking-branch-select');
-      if (!selectEl) return;
-
-      selectEl.innerHTML = CONFIG.branches
-        .map(
-          (b) =>
-            `<option value="${escapeHtmlAttr(b.id)}">${escapeHtml(b.name)} (${escapeHtml(b.hours)})</option>`
-        )
-        .join('');
-      selectEl.value = state.selectedLocationId;
-    }
-
-    function handleBookingBranchChange(branchId) {
-      setActiveLocation(branchId);
-    }
-
-    function renderBookingLocationSync() {
-      const branch = getBranchById(state.selectedLocationId);
-      const selectEl = document.getElementById('booking-branch-select');
-      const imgEl = document.getElementById('booking-branch-slide-img');
-      const nameEl = document.getElementById('booking-selected-branch-name');
-      const addrEl = document.getElementById('booking-selected-branch-address');
-      const hoursEl = document.getElementById('booking-selected-branch-hours');
-
-      if (selectEl && selectEl.value !== branch.id) {
-        selectEl.value = branch.id;
-      }
-      if (nameEl) nameEl.textContent = branch.name;
-      if (addrEl) addrEl.textContent = branch.address;
-      if (hoursEl) hoursEl.textContent = branch.hours;
-
-      if (imgEl && branch.slides && branch.slides.length) {
-        const slide = branch.slides[state.locationSlideIndex % branch.slides.length];
-        imgEl.src = slide.imageUrl;
-        imgEl.alt = `${branch.name} slideshow`;
-      }
-    }
-
-    /**
-     * Handles booking/inquiry submission to optional CONFIG.sheetsWebhookUrl
-     * with graceful fallback status messaging (no alert() calls).
-     */
-    async function handleBookingSubmit(event) {
-      event.preventDefault();
-      const statusBox = document.getElementById('booking-status-box');
-      const submitBtn = document.getElementById('booking-submit-btn');
-      const branch = getBranchById(state.selectedLocationId);
-
-      const payload = {
-        businessName: CONFIG.businessName,
-        branchId: branch.id,
-        branchName: branch.name,
-        branchAddress: branch.address,
-        name: document.getElementById('client-name').value.trim(),
-        contact: document.getElementById('client-contact').value.trim(),
-        service: document.getElementById('booking-service-input').value.trim(),
-        preferredDate: document.getElementById('booking-date').value,
-        preferredTime: document.getElementById('booking-time').value,
-        notes: document.getElementById('booking-notes').value.trim(),
-        submittedAt: new Date().toISOString(),
-      };
-
-      if (!statusBox) return;
-      statusBox.classList.remove('hidden');
-
-      if (!CONFIG.sheetsWebhookUrl) {
-        statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-petal text-ink border border-rosewood/20';
-        statusBox.textContent = `Request prepared for ${payload.branchName} (${payload.service}). You may also call or text MK Nail Salon & Beauty Lounge at ${CONFIG.phoneDisplay}.`;
+      if (!slides.length) {
+        mediaBox.className = 'stage-placeholder';
+        mediaBox.innerHTML = `
+          <p class="eyebrow" style="margin-bottom: 0.35rem;">Featured &amp; Gallery Showcase</p>
+          <p style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1.15;">
+            Paste raw.githubusercontent.com links in the Image URL column of Images / Slideshow to show photos here.
+          </p>`;
+        captionEl.textContent = 'Waiting for Image URL rows in Images / Slideshow';
         return;
       }
 
-      try {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending...';
-        }
+      if (state.slideIndex >= slides.length) state.slideIndex = 0;
+      if (state.slideIndex < 0) state.slideIndex = slides.length - 1;
 
-        await fetch(CONFIG.sheetsWebhookUrl, {
+      const current = slides[state.slideIndex];
+      const imgUrl = toDirectRawUrl(getField(current, ['Image URL', 'image_url', 'Image']));
+      const label = getField(current, ['Label', 'label']) || 'MK Nail Salon & Beauty Lounge';
+      const branch = getField(current, ['Branch', 'branch']);
+
+      mediaBox.className = '';
+      mediaBox.innerHTML = `<img src="${imgUrl}" alt="${label.replace(/"/g, '&quot;')}" loading="eager" />`;
+      captionEl.textContent = branch ? `${branch} — ${label}` : label;
+    }
+
+    function renderBranchSection() {
+      const galleryEl = document.getElementById('branchGallery');
+      const detailsEl = document.getElementById('branchDetails');
+      const branch = state.activeBranch;
+      const info = BRANCH_INFO[branch] || { area: 'Caloocan City', hours: 'Daily', notes: '' };
+
+      const branchPhotos = state.mediaItems.filter((item) => {
+        const rowBranch = getField(item, ['Branch', 'branch']);
+        const imgUrl = toDirectRawUrl(getField(item, ['Image URL', 'image_url', 'Image']));
+        return rowBranch.toLowerCase() === branch.toLowerCase() && Boolean(imgUrl);
+      });
+
+      if (branchPhotos.length) {
+        galleryEl.innerHTML = branchPhotos.map((item) => {
+          const src = toDirectRawUrl(getField(item, ['Image URL', 'image_url', 'Image']));
+          const label = getField(item, ['Label', 'label']) || branch;
+          return `
+            <figure class="photo-tile">
+              <img src="${src}" alt="${label.replace(/"/g, '&quot;')}" loading="lazy" />
+              <figcaption class="photo-tile-label">${label}</figcaption>
+            </figure>
+          `;
+        }).join('');
+      } else {
+        galleryEl.innerHTML = `
+          <div class="photo-empty">
+            No raw.githubusercontent.com photos added yet for <strong>${branch}</strong> in <strong>Images / Slideshow</strong>. Add links under <strong>Image URL</strong> for this branch and they will appear automatically.
+          </div>
+        `;
+      }
+
+      detailsEl.innerHTML = `
+        <p class="eyebrow">Selected Location</p>
+        <h3>${branch}</h3>
+        <p class="band-sub">${info.notes}</p>
+        <ul class="branch-meta">
+          <li><strong>Location</strong>${info.area}</li>
+          <li><strong>Hours</strong>${info.hours}</li>
+          <li><strong>Services</strong>All core salon &amp; beauty lounge categories available</li>
+        </ul>
+        <button type="button" class="btn btn-primary" id="bookThisBranchBtn">Book at ${branch}</button>
+      `;
+
+      document.getElementById('bookThisBranchBtn')?.addEventListener('click', () => {
+        document.getElementById('bookingBranch').value = branch;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    function renderServices() {
+      const filtersEl = document.getElementById('categoryFilters');
+      const groupsEl = document.getElementById('serviceGroups');
+
+      const branchFiltered = state.services.filter((srv) => {
+        const branches = getField(srv, ['Branches', 'Branch', 'branches']);
+        if (!branches) return true;
+        return branches.toLowerCase().includes(state.activeBranch.toLowerCase());
+      });
+
+      const categories = ['All', ...new Set(branchFiltered.map((s) => getField(s, ['Category', 'category']) || 'Services'))];
+      if (!categories.includes(state.activeCategory)) state.activeCategory = 'All';
+
+      filtersEl.innerHTML = categories.map((cat) => `
+        <button type="button" class="chip ${cat === state.activeCategory ? 'active' : ''}" data-category="${cat.replace(/"/g, '&quot;')}">
+          ${cat}
+        </button>
+      `).join('');
+
+      filtersEl.querySelectorAll('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          renderServices();
+        });
+      });
+
+      const visibleServices = branchFiltered.filter((srv) => {
+        if (state.activeCategory === 'All') return true;
+        return (getField(srv, ['Category', 'category']) || 'Services') === state.activeCategory;
+      });
+
+      const grouped = visibleServices.reduce((acc, srv) => {
+        const cat = getField(srv, ['Category', 'category']) || 'Services';
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(srv);
+        return acc;
+      }, {});
+
+      groupsEl.innerHTML = Object.entries(grouped).map(([category, items]) => `
+        <div>
+          <h3 class="category-title">${category}</h3>
+          <ul class="service-list">
+            ${items.map((srv) => {
+              const name = getField(srv, ['Name', 'name', 'Service']);
+              const price = getField(srv, ['Price', 'price']);
+              const label = price ? `${name} (${price})` : name;
+              return `
+                <li class="service-item">
+                  <div>
+                    <span class="service-name">${name}</span>
+                    <button type="button" class="service-book-link" data-service-label="${label.replace(/"/g, '&quot;')}">Select</button>
+                  </div>
+                  <span class="service-price">${price}</span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      groupsEl.querySelectorAll('.service-book-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleServiceSelection(btn.dataset.serviceLabel);
+        });
+      });
+    }
+
+    function toggleServiceSelection(label) {
+      const idx = state.selectedServices.indexOf(label);
+      if (idx >= 0) {
+        state.selectedServices.splice(idx, 1);
+      } else {
+        state.selectedServices.push(label);
+      }
+      syncSelectedServicesInput();
+    }
+
+    function syncSelectedServicesInput() {
+      const input = document.getElementById('bookingServices');
+      const summary = document.getElementById('selectedServicesSummary');
+      input.value = state.selectedServices.join(', ');
+      summary.textContent = state.selectedServices.length
+        ? state.selectedServices.join(', ')
+        : 'None selected yet (optional)';
+    }
+
+    function applyAnnouncements(rows) {
+      const active = rows.find((r) => getField(r, ['Active', 'active']).toUpperCase() === 'ON');
+      if (!active) return;
+      const title = getField(active, ['Title', 'title']) || 'Salon Update';
+      const msg = getField(active, ['Message', 'message']);
+      if (msg) {
+        document.getElementById('announcementTag').textContent = title;
+        document.getElementById('announcementText').textContent = ` — ${msg}`;
+      }
+    }
+
+    document.getElementById('branchTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab-btn');
+      if (!tab) return;
+      state.activeBranch = tab.dataset.branch;
+      document.getElementById('bookingBranch').value = state.activeBranch;
+      document.querySelectorAll('#branchTabs .tab-btn').forEach((t) => {
+        t.classList.toggle('active', t === tab);
+      });
+      renderBranchSection();
+      renderServices();
+    });
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      state.slideIndex -= 1;
+      renderHeroSlideshow();
+    });
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      state.slideIndex += 1;
+      renderHeroSlideshow();
+    });
+
+    document.getElementById('bookingServices').addEventListener('input', (e) => {
+      const raw = e.target.value;
+      state.selectedServices = raw
+        ? raw.split(',').map((s) => s.trim()).filter(Boolean)
+        : [];
+      document.getElementById('selectedServicesSummary').textContent = state.selectedServices.length
+        ? state.selectedServices.join(', ')
+        : 'None selected yet (optional)';
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('bookingStatus');
+      const submitBtn = document.getElementById('submitBookingBtn');
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
+        statusEl.className = 'status-msg err';
+        statusEl.textContent = 'Set your deployed Apps Script /exec URL in APPS_SCRIPT_URL before submitting bookings.';
+        return;
+      }
+
+      const payload = {
+        branch: document.getElementById('bookingBranch').value,
+        date: document.getElementById('bookingDate').value,
+        name: document.getElementById('bookingName').value.trim(),
+        phone: document.getElementById('bookingPhone').value.trim(),
+        time: document.getElementById('bookingTime').value.trim(),
+        services: document.getElementById('bookingServices').value.trim() || 'Any Available',
+        notes: document.getElementById('bookingNotes').value.trim(),
+        source: 'MK Nail Salon & Beauty Lounge Website'
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.className = 'status-msg';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
 
-        statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-        statusBox.textContent = `Thank you, ${payload.name}. Your booking/inquiry for ${payload.branchName} has been submitted. For urgent walk-ins or confirmation, call ${CONFIG.phoneDisplay}.`;
-        document.getElementById('booking-inquiry-form').reset();
-        renderBookingLocationSync();
+        statusEl.className = 'status-msg ok';
+        statusEl.textContent = `Booking request submitted for ${payload.branch}. We have logged your inquiry.`;
+        e.target.reset();
+        state.selectedServices = [];
+        syncSelectedServicesInput();
       } catch (err) {
-        statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200';
-        statusBox.textContent = `Could not send online right now. Please call or message ${CONFIG.businessName} at ${CONFIG.phoneDisplay}.`;
+        statusEl.className = 'status-msg err';
+        statusEl.textContent = 'Could not send booking request right now. Please try again.';
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Booking / Inquiry';
-        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Booking Request';
       }
-    }
-
-    /**
-     * Optional remote Google Sheets CSV loader (if CONFIG.sheetDataUrl is set).
-     * Supports columns: section, category, title, price, branches, description, image_url, name, role, branch, bio, photo_url
-     */
-    async function loadRemoteSheetData() {
-      if (!CONFIG.sheetDataUrl) return;
-      try {
-        const res = await fetch(CONFIG.sheetDataUrl);
-        if (!res.ok) return;
-        const text = await res.text();
-        if (!text || text.trim().startsWith('{')) return;
-
-        const rows = parseCsvRows(text);
-        if (rows.length < 2) return;
-
-        const headers = rows[0].map((h) => h.trim().toLowerCase());
-        const records = rows.slice(1).map((cols) => {
-          const obj = {};
-          headers.forEach((h, idx) => {
-            obj[h] = (cols[idx] || '').trim();
-          });
-          return obj;
-        });
-
-        const serviceRows = records.filter((r) => (r.section || '').toLowerCase() === 'service');
-        if (serviceRows.length) {
-          const grouped = new Map();
-          serviceRows.forEach((r) => {
-            const catName = r.category || 'Nail Care & Extensions';
-            if (!grouped.has(catName)) {
-              grouped.set(catName, {
-                name: catName,
-                subtitle: `Services under ${catName} at ${CONFIG.businessName}.`,
-                services: [],
-              });
-            }
-            grouped.get(catName).services.push({
-              title: r.title || 'Service',
-              price: r.price || 'Inquire for rate',
-              branches: r.branches || 'All Branches',
-              description: r.description || '',
-              imageUrl: r.image_url || '',
-            });
-          });
-          CONFIG.serviceCategories = Array.from(grouped.values());
-          state.selectedCategoryName = CONFIG.serviceCategories[0].name;
-        }
-
-        const staffRows = records.filter((r) => (r.section || '').toLowerCase() === 'staff');
-        if (staffRows.length) {
-          CONFIG.staff = staffRows.map((r) => ({
-            name: r.name || 'Team Member',
-            role: r.role || 'Beauty Specialist',
-            branch: r.branch || 'Kiko Camarin Branch',
-            bio: r.bio || '',
-            photoUrl: r.photo_url || r.image_url || 'https://placehold.co/480x480/f7ece8/7a3548?text=MK+Staff',
-          }));
-        }
-
-        renderHeaderDropdowns();
-        renderServicesView();
-        renderStaffView();
-      } catch (err) {
-        // Keep fallback CONFIG data when remote fetch is unavailable
-      }
-    }
-
-    function parseCsvRows(csvText) {
-      const rows = [];
-      let row = [];
-      let cur = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < csvText.length; i++) {
-        const ch = csvText[i];
-        const next = csvText[i + 1];
-        if (ch === '"' && inQuotes && next === '"') {
-          cur += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          row.push(cur);
-          cur = '';
-        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cur);
-          if (row.some((cell) => cell.trim() !== '')) rows.push(row);
-          row = [];
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      if (cur.length || row.length) {
-        row.push(cur);
-        if (row.some((cell) => cell.trim() !== '')) rows.push(row);
-      }
-      return rows;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeHtmlAttr(str) {
-      return escapeHtml(str).replace(/'/g, '&#39;');
-    }
-
-    // Initialize application on load
-    document.addEventListener('DOMContentLoaded', () => {
-      renderHeaderDropdowns();
-      renderCoverView();
-      populateBookingBranchOptions();
-      setActiveLocation(state.selectedLocationId);
-      renderFaqView();
-      renderStaffView();
-      navigateToView('cover');
-      loadRemoteSheetData();
     });
+
+    async function init() {
+      renderHeroSlideshow();
+      renderBranchSection();
+      renderServices();
+
+      try {
+        const [mediaRows, serviceRows, announcementRows] = await Promise.all([
+          fetchSheetTab('Images / Slideshow'),
+          fetchSheetTab('Services & Prices'),
+          fetchSheetTab('Announcements')
+        ]);
+
+        if (mediaRows.length) {
+          state.mediaItems = mediaRows;
+          renderHeroSlideshow();
+          renderBranchSection();
+        }
+
+        if (serviceRows.length) {
+          state.services = serviceRows;
+          renderServices();
+        }
+
+        if (announcementRows.length) {
+          applyAnnouncements(announcementRows);
+        }
+      } catch (err) {
+        console.warn('Sheet sync fallback active:', err);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
