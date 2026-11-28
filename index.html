@@ -95,23 +95,31 @@
       border-top: 1px solid var(--hairline);
     }
 
-    /* Feathered edge effect around the featured cover slideshow window (PC & Mobile) */
-    .feathered-slideshow-frame {
+    /* Strong feathered edge effect around cover slideshow window (PC & Mobile) */
+    .feathered-slideshow-wrap {
       position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background-color: #f7ece8;
-      box-shadow: 0 0 28px 10px rgba(253, 248, 246, 0.95);
+      border-radius: 28px;
+      background-color: var(--bg-blush);
+      padding: 6px;
     }
 
-    .feathered-edge-overlay {
+    .feathered-slideshow-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+      mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+    }
+
+    .feathered-vignette-ring {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      box-shadow:
-        inset 0 0 28px 12px rgba(253, 248, 246, 0.78),
-        inset 0 0 56px 18px rgba(253, 248, 246, 0.35);
-      border-radius: 24px;
+      background:
+        linear-gradient(to right, rgba(253, 248, 246, 0.72) 0%, rgba(253, 248, 246, 0) 14%, rgba(253, 248, 246, 0) 86%, rgba(253, 248, 246, 0.72) 100%),
+        linear-gradient(to bottom, rgba(253, 248, 246, 0.65) 0%, rgba(253, 248, 246, 0) 14%, rgba(253, 248, 246, 0) 84%, rgba(253, 248, 246, 0.88) 100%);
     }
 
     .nav-dropdown-panel {
@@ -498,21 +506,23 @@
 
           <!-- Feathered Featured Slideshow Window (PC & Mobile) -->
           <div class="lg:col-span-5">
-            <div class="feathered-slideshow-frame aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
-              <img
-                id="cover-slide-img"
-                src="https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner"
-                alt="Featured Promo Banner"
-                class="w-full h-full object-cover slide-fade"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
-              />
-              <div class="feathered-edge-overlay" aria-hidden="true"></div>
-              <span
-                id="cover-slide-label"
-                class="absolute top-4 right-4 z-10 font-sans text-xs sm:text-sm font-bold tracking-wide text-ink bg-white/85 px-3 py-1 rounded-full shadow-sm"
-              >
-                Featured Promo Banner
-              </span>
+            <div class="feathered-slideshow-wrap">
+              <div class="feathered-slideshow-inner aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
+                <img
+                  id="cover-slide-img"
+                  src="https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner"
+                  alt="Featured Promo Banner"
+                  class="w-full h-full object-cover slide-fade"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
+                />
+                <div class="feathered-vignette-ring" aria-hidden="true"></div>
+                <span
+                  id="cover-slide-label"
+                  class="absolute top-4 right-4 z-10 font-sans text-xs sm:text-sm font-bold tracking-wide text-ink bg-white/85 px-3 py-1 rounded-full shadow-sm"
+                >
+                  Featured Promo Banner
+                </span>
+              </div>
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-4">
@@ -793,7 +803,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES, and square service boxes below -->
+          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
@@ -848,27 +858,6 @@
               <div id="booking-selected-chips" class="mt-2.5 flex flex-wrap gap-2">
                 <span class="text-xs text-muted">Click Services in the top bar or Add on a square box below.</span>
               </div>
-            </div>
-
-            <!-- Square Service Image Boxes Below SELECTED SERVICES (PC & Mobile) -->
-            <div id="booking-inline-picker-panel" class="pt-3 editorial-rule space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Add Services · <span id="booking-picker-category-label">Nails</span>
-                </p>
-                <button
-                  type="button"
-                  onclick="toggleBookingInlinePicker()"
-                  id="booking-picker-toggle-btn"
-                  class="text-xs font-semibold text-rosewood hover:underline"
-                >
-                  Hide boxes
-                </button>
-              </div>
-
-              <div id="booking-inline-category-tabs" class="flex flex-wrap gap-1.5"></div>
-
-              <div id="booking-inline-service-boxes" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3"></div>
             </div>
           </div>
 
@@ -978,6 +967,32 @@
             </form>
           </div>
 
+          <!-- Full-Width Square Service Boxes Below SELECTED SERVICES (Maximized PC width + Mobile grid) -->
+          <div id="booking-inline-picker-panel" class="lg:col-span-12 pt-5 editorial-rule space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
+                  Add Services · <span id="booking-picker-category-label">Nails</span>
+                </p>
+                <p class="text-xs text-muted mt-0.5">
+                  Square service boxes showing image, details, available branches, and Add button.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="toggleBookingInlinePicker()"
+                id="booking-picker-toggle-btn"
+                class="px-3.5 py-1.5 rounded-full border border-rosewood/25 text-xs font-semibold text-rosewood hover:bg-petal transition-colors"
+              >
+                Hide boxes
+              </button>
+            </div>
+
+            <div id="booking-inline-category-tabs" class="flex flex-wrap gap-2"></div>
+
+            <div id="booking-inline-service-boxes" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+          </div>
+
         </div>
 
       </div>
@@ -1056,6 +1071,29 @@
   </footer>
 
   <script>
+    const REQUIRED_COVER_SLIDES = [
+      {
+        label: 'Featured Promo Banner',
+        caption: 'Featured Promo Banner · VIP Glam Pass now ₱749 (from ₱1,500) celebrating 5 years!',
+        imageUrl: 'https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner',
+      },
+      {
+        label: 'Kiko Branch Interior 1',
+        caption: 'Kiko Branch Interior 1 · 6352 Sampaloc, Caloocan (Open daily 9:00 AM – 8:00 PM).',
+        imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/LOCS/KIKO/905198326_1131437509642200_8374072868839652539_n.jpg',
+      },
+      {
+        label: 'Main Branch Interior 1',
+        caption: 'Main Branch Interior 1 · Langit Road, Caloocan (Open daily 10:00 AM – 8:00 PM).',
+        imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/MAIN/470134267_571487465613746_3303530360586110200_n.jpg',
+      },
+      {
+        label: 'Main (Taas) Branch Interior 1',
+        caption: 'Main (Taas) Branch Interior 1 · Upper floor relaxation & nail care lounge.',
+        imageUrl: 'https://placehold.co/800x1000/fdf2ee/7a3548?text=Main+(Taas)+Branch+Interior+1',
+      },
+    ];
+
     const CONFIG = {
       businessName: 'MK Nail Salon & Beauty Lounge',
       shortName: 'MK Nail Salon',
@@ -1070,28 +1108,7 @@
 
       sheetDataUrl: 'https://script.google.com/macros/s/AKfycbz0e9qw0hsTEBXMJv6gyJJTUg82iMjBYdNj8WxRpmjHuCRuEad5-pGtVX4ga_VsoWDDJg/exec',
 
-      coverSlides: [
-        {
-          label: 'Featured Promo Banner',
-          caption: 'Featured Promo Banner · VIP Glam Pass now ₱749 (from ₱1,500) celebrating 5 years!',
-          imageUrl: 'https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner',
-        },
-        {
-          label: 'Kiko Branch Interior 1',
-          caption: 'Kiko Branch Interior 1 · 6352 Sampaloc, Caloocan (Open daily 9:00 AM – 8:00 PM).',
-          imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/LOCS/KIKO/905198326_1131437509642200_8374072868839652539_n.jpg',
-        },
-        {
-          label: 'Main Branch Interior 1',
-          caption: 'Main Branch Interior 1 · Langit Road, Caloocan (Open daily 10:00 AM – 8:00 PM).',
-          imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/MAIN/470134267_571487465613746_3303530360586110200_n.jpg',
-        },
-        {
-          label: 'Main (Taas) Branch Interior 1',
-          caption: 'Main (Taas) Branch Interior 1 · Upper floor relaxation & nail care lounge.',
-          imageUrl: 'https://placehold.co/800x1000/fdf2ee/7a3548?text=Main+(Taas)+Branch+Interior+1',
-        },
-      ],
+      coverSlides: REQUIRED_COVER_SLIDES.map((s) => ({ ...s })),
 
       announcements: [
         {
@@ -1647,8 +1664,7 @@
     }
 
     function renderCoverSlide() {
-      const slides = CONFIG.coverSlides;
-      if (!slides || !slides.length) return;
+      const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
       const slide = slides[state.coverSlideIndex % slides.length];
 
       const imgEl = document.getElementById('cover-slide-img');
@@ -1671,13 +1687,14 @@
     }
 
     function nextCoverSlide() {
-      state.coverSlideIndex = (state.coverSlideIndex + 1) % CONFIG.coverSlides.length;
+      const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
+      state.coverSlideIndex = (state.coverSlideIndex + 1) % slides.length;
       renderCoverSlide();
     }
 
     function prevCoverSlide() {
-      state.coverSlideIndex =
-        (state.coverSlideIndex - 1 + CONFIG.coverSlides.length) % CONFIG.coverSlides.length;
+      const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
+      state.coverSlideIndex = (state.coverSlideIndex - 1 + slides.length) % slides.length;
       renderCoverSlide();
     }
 
@@ -1932,7 +1949,7 @@
               <button
                 type="button"
                 onclick="selectBookingInlineCategory('${escapeHtmlAttr(cat.name)}')"
-                class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-rosewood text-white'
                     : 'bg-petal/80 text-ink hover:bg-petal hover:text-rosewood'
@@ -1958,9 +1975,9 @@
             const imgSrc = toDirectRawUrl(srv.imageUrl) || 'https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';
 
             return `
-              <div class="rounded-xl border border-rosewood/15 bg-[#fffdfb] p-2.5 flex flex-col justify-between gap-2">
+              <div class="rounded-xl border border-rosewood/15 bg-[#fffdfb] p-3 flex flex-col justify-between gap-2.5">
                 <div>
-                  <div class="rounded-lg overflow-hidden bg-petal aspect-square mb-2">
+                  <div class="rounded-lg overflow-hidden bg-petal aspect-square mb-2.5">
                     <img
                       src="${escapeHtmlAttr(imgSrc)}"
                       alt="${escapeHtmlAttr(srv.title)}"
@@ -2515,6 +2532,16 @@
               imageUrl: toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || ''),
             }))
             .filter((item) => Boolean(item.imageUrl));
+
+          // Keep cover slideshow featuring the 4 required items, upgrading imageUrl if matched in sheet
+          CONFIG.coverSlides = REQUIRED_COVER_SLIDES.map((req) => {
+            const matchedRow = validMedia.find(
+              (m) => m.label.toLowerCase() === req.label.toLowerCase()
+            );
+            return matchedRow ? { ...req, imageUrl: matchedRow.imageUrl } : { ...req };
+          });
+          state.coverSlideIndex = 0;
+          renderCoverSlide();
 
           CONFIG.branches.forEach((b) => {
             const branchRows = validMedia.filter((m) => {
