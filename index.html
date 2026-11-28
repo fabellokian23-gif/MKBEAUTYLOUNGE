@@ -69,7 +69,6 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Strictly circular logo frame on top-left */
     .logo-circle-frame {
       width: 48px;
       height: 48px;
@@ -209,7 +208,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
 
-        <!-- Top-Left Brand Identity: Circular Logo + Business Name + Active Location -->
+        <!-- Top-Left Brand Identity -->
         <div class="flex items-center gap-3.5 min-w-0">
           <button
             type="button"
@@ -726,13 +725,7 @@
       </div>
     </section>
 
-    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE
-         Includes:
-         1) List of service categories & services with an "Add" button that adds
-            each service into the booking selection for one combined booking.
-         2) Branch selector synced with active location & branch slideshow.
-         3) Clean booking form submitting to Apps Script / Whapi.Cloud.
-    ====================================================================== -->
+    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE -->
     <section id="view-booking" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -744,13 +737,13 @@
             Book or Inquire with MK Nail Salon
           </h1>
           <p class="mt-2 text-sm sm:text-base text-muted">
-            Browse service categories below and press <strong>Add</strong> on any services you want, then submit all of them together in one booking request.
+            Choose your preferred branch, add one or multiple services, and submit your request in one go. Walk-ins are also welcome daily.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left Column: Selected Branch Slideshow, Quick Info & Selected Services -->
+          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES, and small service boxes below -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
@@ -784,30 +777,52 @@
                 Open daily 9am to 8pm, Monday to Sunday
               </p>
               <p class="text-muted pt-1">
-                Direct Line: <span class="font-semibold text-ink">(0921) 712 3000</span> · Landline <span class="font-semibold text-ink">02 8570 4104</span>
+                Direct Line: <span class="font-semibold text-ink">(0921) 712 3000</span>
               </p>
             </div>
 
+            <!-- SELECTED SERVICES -->
             <div class="pt-3 editorial-rule">
               <div class="flex items-center justify-between gap-2">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Added to Booking (<span id="booking-selected-count">0</span>)
+                <p class="text-[11px] uppercase tracking-[0.18em] text-rosewood font-semibold">
+                  SELECTED SERVICES (<span id="booking-selected-count">0</span>)
                 </p>
                 <button
                   type="button"
                   onclick="clearAllSelectedServices()"
-                  class="text-xs font-semibold text-rosewood hover:underline"
+                  class="text-xs font-medium text-muted hover:text-rosewood transition-colors"
                 >
                   Clear all
                 </button>
               </div>
               <div id="booking-selected-chips" class="mt-2.5 flex flex-wrap gap-2">
-                <span class="text-xs text-muted">Press Add on any service below to include it in this booking.</span>
+                <span class="text-xs text-muted">Click Services in the top bar or Add on a service box below.</span>
               </div>
+            </div>
+
+            <!-- Small Service Boxes Below SELECTED SERVICES (opened/switched via Services in top header or category pills) -->
+            <div id="booking-inline-picker-panel" class="pt-3 editorial-rule space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
+                  Add Services · <span id="booking-picker-category-label">Nails</span>
+                </p>
+                <button
+                  type="button"
+                  onclick="toggleBookingInlinePicker()"
+                  id="booking-picker-toggle-btn"
+                  class="text-xs font-semibold text-rosewood hover:underline"
+                >
+                  Hide boxes
+                </button>
+              </div>
+
+              <div id="booking-inline-category-tabs" class="flex flex-wrap gap-1.5"></div>
+
+              <div id="booking-inline-service-boxes" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
           </div>
 
-          <!-- Right Column: Booking & Inquiry Form -->
+          <!-- Right Column: Clean Booking & Inquiry Form -->
           <div class="lg:col-span-7">
             <form id="booking-inquiry-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
 
@@ -849,7 +864,7 @@
 
               <div>
                 <label for="booking-service-input" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Selected Services for One Booking *
+                  Selected Services or Inquiry Topic *
                 </label>
                 <input
                   id="booking-service-input"
@@ -857,7 +872,7 @@
                   type="text"
                   required
                   oninput="handleManualServicesInput(this.value)"
-                  placeholder="Press Add on services below to build your single booking list"
+                  placeholder="Add services from the boxes or type what you need"
                   class="editorial-input"
                 />
               </div>
@@ -889,13 +904,13 @@
 
               <div>
                 <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Notes / Design Ideas
+                  Notes / Preferred Stylist or Nail Tech
                 </label>
                 <textarea
                   id="booking-notes"
                   name="notes"
                   rows="3"
-                  placeholder="Share nail/lash/hair/facial details or questions..."
+                  placeholder="Share design ideas, questions, or preferred staff member..."
                   class="editorial-input"
                 ></textarea>
               </div>
@@ -918,32 +933,6 @@
             </form>
           </div>
 
-        </div>
-
-        <!-- Service Categories & Services List with "Add" Button Inside Booking Section -->
-        <div id="booking-categories-section" class="mt-14 pt-8 editorial-rule">
-          <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-6">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-                Service Categories &amp; Quick Add
-              </p>
-              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-1">
-                Select Multiple Services for One Booking
-              </h2>
-            </div>
-            <div class="flex items-center gap-3">
-              <span id="booking-catalog-count" class="text-xs sm:text-sm font-semibold text-rosewood">0 added</span>
-              <a
-                href="#booking-inquiry-form"
-                class="px-4 py-2 rounded-full border border-rosewood/30 text-rosewood text-xs sm:text-sm font-semibold hover:bg-petal transition-colors"
-              >
-                Back to Form ↑
-              </a>
-            </div>
-          </div>
-
-          <div id="booking-category-tabs" class="flex flex-wrap gap-2 pb-5 mb-4 editorial-rule"></div>
-          <div id="booking-category-services-list" class="divide-y divide-rosewood/15"></div>
         </div>
 
       </div>
@@ -1365,9 +1354,9 @@
       currentView: 'cover',
       selectedLocationId: 'kiko-camarin',
       selectedCategoryName: CONFIG.serviceCategories[0].name,
-      bookingCategoryName: CONFIG.serviceCategories[0].name,
+      bookingPickerCategory: CONFIG.serviceCategories[0].name,
+      bookingPickerOpen: true,
       expandedServiceKey: null,
-      expandedBookingServiceKey: null,
       selectedServices: [],
       coverSlideIndex: 0,
       locationSlideIndex: 0,
@@ -1439,22 +1428,37 @@
       } else if (viewName === 'booking') {
         renderBookingLocationSync();
         renderSelectedServicesSummary();
-        renderBookingCategoriesSection();
+        renderBookingInlineBoxes();
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Clicking a category under "Services" in the top header:
+       - If already on the Booking page, opens & switches the small service boxes right below
+         SELECTED SERVICES on the same booking page without leaving the booking view.
+       - If on another view, opens the Services view for that category. */
+    function handleHeaderServiceSelect(categoryName) {
+      closeAllDropdowns();
+      state.bookingPickerCategory = categoryName;
+      state.bookingPickerOpen = true;
+
+      if (state.currentView === 'booking') {
+        renderBookingInlineBoxes();
+        const panel = document.getElementById('booking-inline-picker-panel');
+        if (panel) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
+
+      openServiceCategory(categoryName);
     }
 
     function openServiceCategory(categoryName) {
       state.selectedCategoryName = categoryName;
       state.expandedServiceKey = null;
       navigateToView('services');
-    }
-
-    function selectBookingCategory(categoryName) {
-      state.bookingCategoryName = categoryName;
-      state.expandedBookingServiceKey = null;
-      renderBookingCategoriesSection();
     }
 
     function toggleDropdown(dropdownId, event) {
@@ -1489,7 +1493,7 @@
             (cat) => `
               <button
                 type="button"
-                onclick="openServiceCategory('${escapeHtmlAttr(cat.name)}')"
+                onclick="handleHeaderServiceSelect('${escapeHtmlAttr(cat.name)}')"
                 class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
               >
                 ${escapeHtml(cat.name)}
@@ -1591,21 +1595,21 @@
         state.selectedServices.push(label);
       }
       renderServicesView();
-      renderBookingCategoriesSection();
+      renderBookingInlineBoxes();
       renderSelectedServicesSummary();
     }
 
     function removeServiceFromMultiSelect(label) {
       state.selectedServices = state.selectedServices.filter((item) => item !== label);
       renderServicesView();
-      renderBookingCategoriesSection();
+      renderBookingInlineBoxes();
       renderSelectedServicesSummary();
     }
 
     function clearAllSelectedServices() {
       state.selectedServices = [];
       renderServicesView();
-      renderBookingCategoriesSection();
+      renderBookingInlineBoxes();
       renderSelectedServicesSummary();
     }
 
@@ -1615,14 +1619,13 @@
         .map((s) => s.trim())
         .filter(Boolean);
       renderServicesView();
-      renderBookingCategoriesSection();
+      renderBookingInlineBoxes();
       renderSelectedServicesSummary();
     }
 
     function renderSelectedServicesSummary() {
       const countEl = document.getElementById('services-multi-count');
       const bookingCountEl = document.getElementById('booking-selected-count');
-      const catalogCountEl = document.getElementById('booking-catalog-count');
       const chipsEl = document.getElementById('booking-selected-chips');
       const inputEl = document.getElementById('booking-service-input');
 
@@ -1633,15 +1636,12 @@
       if (bookingCountEl) {
         bookingCountEl.textContent = String(total);
       }
-      if (catalogCountEl) {
-        catalogCountEl.textContent = `${total} added`;
-      }
       if (inputEl && document.activeElement !== inputEl) {
         inputEl.value = state.selectedServices.join(', ');
       }
       if (chipsEl) {
         if (!total) {
-          chipsEl.innerHTML = '<span class="text-xs text-muted">Press Add on any service below to include it in this booking.</span>';
+          chipsEl.innerHTML = '<span class="text-xs text-muted">Click Services in the top bar or Add on a service box below.</span>';
         } else {
           chipsEl.innerHTML = state.selectedServices
             .map(
@@ -1798,14 +1798,30 @@
       }
     }
 
-    function renderBookingCategoriesSection() {
-      const category =
-        CONFIG.serviceCategories.find((c) => c.name === state.bookingCategoryName) ||
-        CONFIG.serviceCategories[0];
-      state.bookingCategoryName = category.name;
+    function toggleBookingInlinePicker() {
+      state.bookingPickerOpen = !state.bookingPickerOpen;
+      renderBookingInlineBoxes();
+    }
 
-      const tabsEl = document.getElementById('booking-category-tabs');
-      const listEl = document.getElementById('booking-category-services-list');
+    function selectBookingInlineCategory(categoryName) {
+      state.bookingPickerCategory = categoryName;
+      state.bookingPickerOpen = true;
+      renderBookingInlineBoxes();
+    }
+
+    function renderBookingInlineBoxes() {
+      const category =
+        CONFIG.serviceCategories.find((c) => c.name === state.bookingPickerCategory) ||
+        CONFIG.serviceCategories[0];
+      state.bookingPickerCategory = category.name;
+
+      const labelEl = document.getElementById('booking-picker-category-label');
+      const toggleBtn = document.getElementById('booking-picker-toggle-btn');
+      const tabsEl = document.getElementById('booking-inline-category-tabs');
+      const boxesEl = document.getElementById('booking-inline-service-boxes');
+
+      if (labelEl) labelEl.textContent = category.name;
+      if (toggleBtn) toggleBtn.textContent = state.bookingPickerOpen ? 'Hide boxes' : 'Show boxes';
 
       if (tabsEl) {
         tabsEl.innerHTML = CONFIG.serviceCategories
@@ -1814,11 +1830,11 @@
             return `
               <button
                 type="button"
-                onclick="selectBookingCategory('${escapeHtmlAttr(cat.name)}')"
-                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                onclick="selectBookingInlineCategory('${escapeHtmlAttr(cat.name)}')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
                   active
                     ? 'bg-rosewood text-white'
-                    : 'bg-petal/70 text-ink hover:bg-petal hover:text-rosewood'
+                    : 'bg-petal/80 text-ink hover:bg-petal hover:text-rosewood'
                 }"
               >
                 ${escapeHtml(cat.name)}
@@ -1828,62 +1844,56 @@
           .join('');
       }
 
-      if (listEl) {
-        listEl.innerHTML = category.services
-          .map((srv, idx) => {
-            const key = `booking::${category.name}::${idx}`;
-            const isExpanded = state.expandedBookingServiceKey === key;
+      if (boxesEl) {
+        if (!state.bookingPickerOpen) {
+          boxesEl.innerHTML = '';
+          return;
+        }
+
+        boxesEl.innerHTML = category.services
+          .map((srv) => {
             const serviceLabel = formatServiceSelectionLabel(srv.title, srv.price);
             const isPicked = state.selectedServices.includes(serviceLabel);
+            const imgSrc = toDirectRawUrl(srv.imageUrl) || 'https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';
 
             return `
-              <div class="service-text-row py-3.5 ${isExpanded ? 'expanded' : ''}">
-                <div class="flex items-center justify-between gap-4 py-1">
-                  <button
-                    type="button"
-                    onclick="toggleBookingServiceDetails('${escapeHtmlAttr(key)}')"
-                    class="text-left flex-1 focus:outline-none group"
-                  >
-                    <span class="font-editorial text-xl sm:text-2xl font-semibold text-ink group-hover:text-rosewood transition-colors">
-                      ${escapeHtml(srv.title)}
-                    </span>
-                    <span class="text-xs sm:text-sm font-semibold text-gold ml-2">
-                      ${escapeHtml(srv.price)}
-                    </span>
-                  </button>
-
-                  <div class="flex items-center gap-2.5 shrink-0">
-                    <button
-                      type="button"
-                      onclick="toggleServiceInMultiSelect('${escapeHtmlAttr(serviceLabel)}')"
-                      class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                        isPicked
-                          ? 'bg-rosewood text-white'
-                          : 'bg-petal text-rosewood hover:bg-rosewood/15'
-                      }"
-                    >
-                      ${isPicked ? 'Added ✓' : 'Add'}
-                    </button>
+              <div class="rounded-xl border border-rosewood/15 bg-[#fffdfb] p-2.5 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="rounded-lg overflow-hidden bg-petal aspect-[16/10] mb-2">
+                    <img
+                      src="${escapeHtmlAttr(imgSrc)}"
+                      alt="${escapeHtmlAttr(srv.title)}"
+                      class="w-full h-full object-cover"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';"
+                    />
                   </div>
+                  <p class="font-editorial text-lg font-semibold text-ink leading-tight">
+                    ${escapeHtml(srv.title)}
+                  </p>
+                  <p class="text-xs font-semibold text-gold mt-0.5">
+                    ${escapeHtml(srv.price)}
+                  </p>
+                  <p class="text-[11px] text-muted mt-1 leading-snug">
+                    ${escapeHtml(srv.branches)}
+                  </p>
                 </div>
 
-                <div class="service-detail-drawer">
-                  <div class="pt-3 pb-1 text-xs sm:text-sm text-muted space-y-1">
-                    <p>${escapeHtml(srv.description)}</p>
-                    <p class="text-xs">Branches: ${escapeHtml(srv.branches)}</p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onclick="toggleServiceInMultiSelect('${escapeHtmlAttr(serviceLabel)}')"
+                  class="w-full py-1.5 px-3 rounded-full text-xs font-semibold transition-colors ${
+                    isPicked
+                      ? 'bg-rosewood text-white'
+                      : 'bg-petal text-rosewood hover:bg-rosewood/15'
+                  }"
+                >
+                  ${isPicked ? 'Added ✓' : 'Add'}
+                </button>
               </div>
             `;
           })
           .join('');
       }
-    }
-
-    function toggleBookingServiceDetails(serviceKey) {
-      state.expandedBookingServiceKey =
-        state.expandedBookingServiceKey === serviceKey ? null : serviceKey;
-      renderBookingCategoriesSection();
     }
 
     function toggleServiceTextItem(serviceKey) {
@@ -2201,7 +2211,7 @@
         document.getElementById('booking-inquiry-form').reset();
         state.selectedServices = [];
         renderServicesView();
-        renderBookingCategoriesSection();
+        renderBookingInlineBoxes();
         renderSelectedServicesSummary();
         renderBookingLocationSync();
       } catch (err) {
@@ -2215,7 +2225,7 @@
       }
     }
 
-    /* MK Bot Assistant (Preset FAQs + Unlisted Questions with Ticket ID & Reply Polling) */
+    /* MK Bot Assistant */
     function initMkBotUi() {
       const msgContainer = document.getElementById('mk-bot-messages');
       const presetsContainer = document.getElementById('mk-bot-presets');
@@ -2470,12 +2480,12 @@
             if (!CONFIG.serviceCategories.some((c) => c.name === state.selectedCategoryName)) {
               state.selectedCategoryName = CONFIG.serviceCategories[0].name;
             }
-            if (!CONFIG.serviceCategories.some((c) => c.name === state.bookingCategoryName)) {
-              state.bookingCategoryName = CONFIG.serviceCategories[0].name;
+            if (!CONFIG.serviceCategories.some((c) => c.name === state.bookingPickerCategory)) {
+              state.bookingPickerCategory = CONFIG.serviceCategories[0].name;
             }
             renderHeaderDropdowns();
             renderServicesView();
-            renderBookingCategoriesSection();
+            renderBookingInlineBoxes();
           }
         }
 
@@ -2516,7 +2526,7 @@
       renderFaqView();
       renderStaffView();
       renderSelectedServicesSummary();
-      renderBookingCategoriesSection();
+      renderBookingInlineBoxes();
       initMkBotUi();
       navigateToView('cover');
       loadRemoteSheetData();
