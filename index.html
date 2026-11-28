@@ -92,12 +92,10 @@
       display: block;
     }
 
-    /* Hairline dividers for non-boxed editorial flow */
     .editorial-rule {
       border-top: 1px solid var(--hairline);
     }
 
-    /* Dropdown menus */
     .nav-dropdown-panel {
       display: none;
       position: absolute;
@@ -128,7 +126,6 @@
       }
     }
 
-    /* Staff page 1/4 viewport slideshow with white bottom feather */
     .staff-hero-slideshow {
       position: relative;
       width: 100%;
@@ -153,7 +150,6 @@
       z-index: 10;
     }
 
-    /* Interactive text service row */
     .service-text-row {
       border-bottom: 1px solid rgba(122, 53, 72, 0.14);
       transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -175,7 +171,6 @@
       opacity: 1;
     }
 
-    /* Subtle slide crossfade */
     .slide-fade {
       animation: slideFadeIn 0.45s ease;
     }
@@ -189,7 +184,6 @@
       }
     }
 
-    /* Clean form inputs without heavy dark borders */
     .editorial-input {
       width: 100%;
       background: rgba(255, 253, 251, 0.9);
@@ -256,7 +250,6 @@
         <!-- Top Navigation Controls -->
         <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
 
-          <!-- 1. Cover page button -->
           <button
             type="button"
             onclick="navigateToView('cover')"
@@ -265,7 +258,6 @@
             Cover page
           </button>
 
-          <!-- 2. Services dropdown menu -->
           <div id="dropdown-services" class="nav-dropdown relative">
             <button
               type="button"
@@ -281,7 +273,6 @@
             <div id="services-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
           </div>
 
-          <!-- 3. Locations dropdown menu -->
           <div id="dropdown-locations" class="nav-dropdown relative">
             <button
               type="button"
@@ -297,7 +288,6 @@
             <div id="locations-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
           </div>
 
-          <!-- 4. FAQ dropdown menu (includes "See Staff" opening dedicated Staff page) -->
           <div id="dropdown-faq" class="nav-dropdown relative">
             <button
               type="button"
@@ -320,6 +310,19 @@
               </button>
               <button
                 type="button"
+                onclick="openMkBotChat()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
+              >
+                Ask MK Bot
+              </button>
+              <a
+                href="tel:0285704104"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
+              >
+                Call Landline: 02 8570 4104
+              </a>
+              <button
+                type="button"
                 onclick="navigateToView('staff')"
                 class="w-full text-left px-3.5 py-2.5 rounded-xl text-rosewood hover:bg-petal transition-colors font-semibold flex items-center justify-between"
               >
@@ -329,7 +332,6 @@
             </div>
           </div>
 
-          <!-- 5. Book/Inquire Now CTA button -->
           <button
             type="button"
             onclick="navigateToView('booking')"
@@ -366,7 +368,6 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          <!-- Left Column: Big Serif Title, CTAs, Unboxed Announcements & Promos -->
           <div class="lg:col-span-7 space-y-7">
             <div>
               <p class="text-xs uppercase tracking-[0.22em] text-rosewood font-semibold mb-3">
@@ -376,7 +377,7 @@
                 MK Nail Salon &amp; Beauty Lounge
               </h1>
               <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                Refined nail artistry, restorative foot care, lash &amp; brow grooming, and beauty lounge treatments across Kiko Camarin and Bagong Silang in Caloocan.
+                Refined nail artistry, restorative foot care, lash &amp; brow grooming, hair care, semi-permanent makeup, skincare, and beauty lounge treatments across Caloocan.
               </p>
             </div>
 
@@ -397,7 +398,7 @@
               </button>
               <button
                 type="button"
-                onclick="openServiceCategory('Nail Care & Extensions')"
+                onclick="openServiceCategory('Nails')"
                 class="px-5 py-3 rounded-full text-ink font-medium text-sm hover:bg-petal/70 transition-colors"
               >
                 Explore Services
@@ -441,7 +442,7 @@
                     Direct Lounge Line
                   </p>
                   <p class="mt-1.5 text-ink font-semibold">
-                    (0921) 712 3000 <span class="font-normal text-muted">(09217123000)</span>
+                    (0921) 712 3000 <span class="font-normal text-muted">· Landline 02 8570 4104</span>
                   </p>
                   <p class="text-xs text-muted mt-0.5">
                     MK Nail Salon &amp; Beauty Lounge · Daily Hours by Branch
@@ -451,7 +452,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Cover Slideshow with Plain-Text Top-Right Slide Label -->
           <div class="lg:col-span-5">
             <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
               <img
@@ -506,15 +506,15 @@
               Directory · Services
             </p>
             <h1 id="services-category-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-              Nail Care &amp; Extensions
+              Nails
             </h1>
             <p id="services-category-subtitle" class="mt-2 text-sm sm:text-base text-muted">
-              Select any service below to view details, or pick multiple services to book together in one go.
+              Select any service below to view details, or add multiple services to include in one booking.
             </p>
           </div>
 
           <div class="flex items-center gap-3 shrink-0">
-            <span id="services-multi-count" class="text-xs font-semibold text-rosewood">0 selected</span>
+            <span id="services-multi-count" class="text-xs font-semibold text-rosewood">0 services selected</span>
             <button
               type="button"
               onclick="proceedWithSelectedServices()"
@@ -525,10 +525,7 @@
           </div>
         </div>
 
-        <!-- Category Quick Switcher Tabs -->
         <div id="services-category-tabs" class="flex flex-wrap gap-2 pb-6 mb-4 editorial-rule"></div>
-
-        <!-- Interactive Text List of Services -->
         <div id="services-text-list" class="divide-y divide-rosewood/15"></div>
 
       </div>
@@ -553,7 +550,6 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-          <!-- Branch Slideshow -->
           <div class="lg:col-span-6">
             <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[16/10]">
               <img
@@ -587,7 +583,6 @@
             </div>
           </div>
 
-          <!-- Branch Details -->
           <div class="lg:col-span-6 space-y-5">
             <div>
               <p class="text-[11px] uppercase tracking-[0.2em] text-rosewood font-semibold">
@@ -658,13 +653,22 @@
               Frequently Asked Questions
             </h1>
           </div>
-          <button
-            type="button"
-            onclick="navigateToView('staff')"
-            class="px-5 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
-          >
-            See Staff →
-          </button>
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="openMkBotChat()"
+              class="px-4 py-2.5 rounded-full border border-rosewood/30 text-rosewood text-sm font-semibold hover:bg-petal transition-colors"
+            >
+              Ask MK Bot
+            </button>
+            <button
+              type="button"
+              onclick="navigateToView('staff')"
+              class="px-5 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
+            >
+              See Staff →
+            </button>
+          </div>
         </div>
 
         <div id="faq-items-container" class="divide-y divide-rosewood/15"></div>
@@ -722,7 +726,13 @@
       </div>
     </section>
 
-    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE -->
+    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE
+         Includes:
+         1) List of service categories & services with an "Add" button that adds
+            each service into the booking selection for one combined booking.
+         2) Branch selector synced with active location & branch slideshow.
+         3) Clean booking form submitting to Apps Script / Whapi.Cloud.
+    ====================================================================== -->
     <section id="view-booking" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -734,13 +744,13 @@
             Book or Inquire with MK Nail Salon
           </h1>
           <p class="mt-2 text-sm sm:text-base text-muted">
-            Choose your preferred branch, add one or multiple services, and submit your request in one go. Walk-ins are also welcome daily.
+            Browse service categories below and press <strong>Add</strong> on any services you want, then submit all of them together in one booking request.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left Column: Selected Branch Slideshow & Quick Info -->
+          <!-- Left Column: Selected Branch Slideshow, Quick Info & Selected Services -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
@@ -774,14 +784,14 @@
                 Open daily 9am to 8pm, Monday to Sunday
               </p>
               <p class="text-muted pt-1">
-                Direct Line: <span class="font-semibold text-ink">(0921) 712 3000</span>
+                Direct Line: <span class="font-semibold text-ink">(0921) 712 3000</span> · Landline <span class="font-semibold text-ink">02 8570 4104</span>
               </p>
             </div>
 
             <div class="pt-3 editorial-rule">
               <div class="flex items-center justify-between gap-2">
                 <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Selected Services (<span id="booking-selected-count">0</span>)
+                  Added to Booking (<span id="booking-selected-count">0</span>)
                 </p>
                 <button
                   type="button"
@@ -792,7 +802,7 @@
                 </button>
               </div>
               <div id="booking-selected-chips" class="mt-2.5 flex flex-wrap gap-2">
-                <span class="text-xs text-muted">No services picked yet — type below or select from Services.</span>
+                <span class="text-xs text-muted">Press Add on any service below to include it in this booking.</span>
               </div>
             </div>
           </div>
@@ -831,8 +841,15 @@
               </div>
 
               <div>
+                <label for="booking-specialist" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                  Preferred Person / Staff (Optional)
+                </label>
+                <select id="booking-specialist" name="specialist" class="editorial-input"></select>
+              </div>
+
+              <div>
                 <label for="booking-service-input" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Selected Services or Inquiry Topic *
+                  Selected Services for One Booking *
                 </label>
                 <input
                   id="booking-service-input"
@@ -840,7 +857,7 @@
                   type="text"
                   required
                   oninput="handleManualServicesInput(this.value)"
-                  placeholder="Pick multiple services from Services or enter multiple items separated by commas"
+                  placeholder="Press Add on services below to build your single booking list"
                   class="editorial-input"
                 />
               </div>
@@ -872,13 +889,13 @@
 
               <div>
                 <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
-                  Notes / Preferred Stylist or Nail Tech
+                  Notes / Design Ideas
                 </label>
                 <textarea
                   id="booking-notes"
                   name="notes"
                   rows="3"
-                  placeholder="Share design ideas, questions, or preferred staff member..."
+                  placeholder="Share nail/lash/hair/facial details or questions..."
                   class="editorial-input"
                 ></textarea>
               </div>
@@ -902,10 +919,87 @@
           </div>
 
         </div>
+
+        <!-- Service Categories & Services List with "Add" Button Inside Booking Section -->
+        <div id="booking-categories-section" class="mt-14 pt-8 editorial-rule">
+          <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+                Service Categories &amp; Quick Add
+              </p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-1">
+                Select Multiple Services for One Booking
+              </h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="booking-catalog-count" class="text-xs sm:text-sm font-semibold text-rosewood">0 added</span>
+              <a
+                href="#booking-inquiry-form"
+                class="px-4 py-2 rounded-full border border-rosewood/30 text-rosewood text-xs sm:text-sm font-semibold hover:bg-petal transition-colors"
+              >
+                Back to Form ↑
+              </a>
+            </div>
+          </div>
+
+          <div id="booking-category-tabs" class="flex flex-wrap gap-2 pb-5 mb-4 editorial-rule"></div>
+          <div id="booking-category-services-list" class="divide-y divide-rosewood/15"></div>
+        </div>
+
       </div>
     </section>
 
   </main>
+
+  <!-- MK BOT FLOATING ASSISTANT -->
+  <button
+    type="button"
+    id="mk-bot-launcher"
+    onclick="toggleMkBotChat()"
+    class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-full bg-rosewood text-white text-sm font-semibold shadow-lg hover:bg-berry transition-colors"
+  >
+    Ask MK Bot
+  </button>
+
+  <div
+    id="mk-bot-panel"
+    class="hidden fixed bottom-20 right-5 z-50 w-[min(380px,calc(100vw-2.5rem))] max-h-[75vh] rounded-2xl border border-rosewood/20 bg-[#fffdfb] shadow-2xl flex flex-col overflow-hidden"
+    role="dialog"
+    aria-label="MK Bot Assistant"
+  >
+    <div class="px-4 py-3 bg-petal border-b border-rosewood/15 flex items-center justify-between gap-2">
+      <div>
+        <p class="font-editorial text-xl font-semibold text-rosewood leading-none">MK Bot</p>
+        <p id="mk-bot-ticket-badge" class="text-[11px] text-muted mt-1">Preset FAQs or send a question</p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleMkBotChat(false)"
+        class="w-7 h-7 rounded-full border border-rosewood/20 bg-white text-ink text-xs font-bold hover:bg-blush"
+        aria-label="Close MK Bot"
+      >×</button>
+    </div>
+
+    <div id="mk-bot-messages" class="p-3.5 overflow-y-auto space-y-2.5 flex-1 bg-blush/60 text-sm"></div>
+
+    <div id="mk-bot-presets" class="p-2.5 border-t border-rosewood/15 bg-white flex flex-wrap gap-1.5"></div>
+
+    <form id="mk-bot-form" onsubmit="handleMkBotQuestionSubmit(event)" class="p-2.5 border-t border-rosewood/15 bg-white flex items-center gap-2">
+      <input
+        id="mk-bot-input"
+        type="text"
+        required
+        placeholder="Type an unlisted question..."
+        class="flex-1 rounded-full border border-rosewood/25 px-3.5 py-2 text-xs sm:text-sm text-ink focus:outline-none focus:border-rosewood"
+      />
+      <button
+        type="submit"
+        class="px-3.5 py-2 rounded-full bg-rosewood text-white text-xs sm:text-sm font-semibold hover:bg-berry transition-colors"
+      >
+        Send
+      </button>
+    </form>
+  </div>
 
   <!-- FOOTER -->
   <footer class="border-t border-rosewood/15 bg-petal/50 py-10 mt-12">
@@ -919,7 +1013,7 @@
         </p>
       </div>
       <div class="sm:text-right">
-        <p class="font-semibold text-rosewood">(0921) 712 3000</p>
+        <p class="font-semibold text-rosewood">(0921) 712 3000 · Landline 02 8570 4104</p>
         <p class="text-xs text-muted mt-1">
           MK Nail Salon &amp; Beauty Lounge · Walk-Ins Welcome
         </p>
@@ -933,6 +1027,7 @@
       shortName: 'MK Nail Salon',
       phoneDisplay: '(0921) 712 3000',
       phoneRaw: '09217123000',
+      landlineDisplay: '02 8570 4104',
 
       logoUrl: 'https://placehold.co/240x240/e91e8c/ffd56b?text=MK',
 
@@ -1008,11 +1103,11 @@
           slides: [
             {
               caption: 'Bagong Silang Branch (Main) · Phase 4 Langit Road (Open 10am–8pm)',
-              imageUrl: 'https://placehold.co/960x600/f7ece8/7a3548?text=Bagong+Silang+Main',
+              imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/MAIN/470134267_571487465613746_3303530360586110200_n.jpg',
             },
             {
               caption: 'Near Phase 1 Palengke & 2 mins from ABI Drug Phase 4 beside Palawan Pawnshop',
-              imageUrl: 'https://placehold.co/960x600/f5e6e0/5a2333?text=Main+Branch+Lounge',
+              imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/MAIN/f764865a-48f2-4a65-911a-1aa3dd63e842.jpg',
             },
           ],
         },
@@ -1039,109 +1134,137 @@
 
       serviceCategories: [
         {
-          name: 'Nail Care & Extensions',
-          subtitle: 'Clean cuticle care, structured overlays, and sculpted nail extensions.',
+          name: 'Nails',
+          subtitle: 'Manicure, pedicure, footspa, gel polish, and sculpted extensions.',
           services: [
             {
-              title: 'Classic Manicure & Polish',
-              price: 'Starting at ₱150',
+              title: 'Manicure',
+              price: '₱150',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Gentle nail shaping, cuticle grooming, buffing, and classic polish finish for neat everyday nails.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Classic+Manicure',
+              description: 'Clean nail shaping, cuticle grooming, and classic polish finish.',
+              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Manicure',
             },
             {
-              title: 'Soft Gel Nail Extensions',
-              price: 'Starting at ₱999',
+              title: 'Pedicure',
+              price: '₱170',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Lightweight full-cover soft gel extensions tailored to your preferred length and almond, coffin, or square shape.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Soft+Gel+Extensions',
-            },
-            {
-              title: 'Builder / Structured Gel Overlay',
-              price: 'Starting at ₱699',
-              branches: 'Kiko Camarin · Bagong Silang Main',
-              description: 'Reinforcing gel layer over natural nails to add strength, balance, and a glossy or matte finish.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Structured+Gel+Overlay',
-            },
-          ],
-        },
-        {
-          name: 'Gel & Nail Art',
-          subtitle: 'High-shine gel colors, French tips, chrome accents, and custom designs.',
-          services: [
-            {
-              title: 'Gel Polish Manicure',
-              price: 'Starting at ₱499',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Long-wear cured gel color with high mirror shine and minimal chip risk.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Gel+Polish+Manicure',
-            },
-            {
-              title: 'Custom Nail Art & Chrome Accents',
-              price: 'Priced by design (₱150+ add-on)',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Cat-eye, pearl chrome, delicate florals, french tips, or charm accents customized with your nail artist.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Custom+Nail+Art',
-            },
-          ],
-        },
-        {
-          name: 'Foot Spa & Pedicure',
-          subtitle: 'Soothing foot soaks, callus care, and refreshed pedicures.',
-          services: [
-            {
-              title: 'Spa Pedicure & Foot Soak',
-              price: 'Starting at ₱170',
-              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Warm soak, nail & cuticle care, gentle exfoliation, and relaxing foot massage.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Spa+Pedicure',
+              description: 'Neat foot nail grooming, cuticle care, and polish finish.',
+              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Pedicure',
             },
             {
               title: 'Footspa w/ Massage',
-              price: 'Starting at ₱399',
+              price: '₱399',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Targeted heel softening and relaxing foot massage for tired feet after long days.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/5a2333?text=Footspa+w%2F+Massage',
+              description: 'Soothing foot soak, exfoliation, and relaxing foot massage.',
+              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Footspa+w%2F+Massage',
+            },
+            {
+              title: 'Gel Manicure',
+              price: '₱499',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Long-wear cured gel color with glossy finish.',
+              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Gel+Manicure',
+            },
+            {
+              title: 'Nail Extensions',
+              price: '₱999',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Sculpted or full-cover nail extensions tailored to your preferred length and shape.',
+              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Nail+Extensions',
             },
           ],
         },
         {
-          name: 'Lashes & Brows',
-          subtitle: 'Defined brow shaping, tinting, and eye-framing lash services.',
+          name: 'Eyelash Extensions',
+          subtitle: 'Classic, volume, wispy, hybrid sets, and lash lifts.',
           services: [
             {
               title: 'Classic Lashes',
-              price: 'Starting at ₱599',
+              price: '₱599',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Natural, clean lash extensions tailored to frame your eyes effortlessly.',
+              description: 'Natural, clean lash extensions for everyday definition.',
               imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Classic+Lashes',
             },
             {
               title: 'Wispy Lashes',
-              price: 'Starting at ₱799',
+              price: '₱799',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Textured wispy lash set for soft definition and beauty lounge elegance.',
+              description: 'Feathered wispy lash set with soft dimensional texture.',
               imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Wispy+Lashes',
+            },
+            {
+              title: 'Hybrid Lashes',
+              price: '₱899',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Blend of classic and volume fans for balanced fullness.',
+              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Hybrid+Lashes',
             },
           ],
         },
         {
-          name: 'Waxing & Beauty Lounge',
-          subtitle: 'Smooth waxing, hair, and beauty lounge treatments.',
+          name: 'Waxing',
+          subtitle: 'Smooth underarm, arm, leg, and Brazilian waxing treatments.',
           services: [
             {
-              title: 'Balayage',
-              price: 'Starting at ₱1,999',
+              title: 'Underarm Waxing',
+              price: '₱249',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Dimensional hand-painted hair color service at MK Nail Salon & Beauty Lounge.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Balayage',
+              description: 'Gentle hair removal finished with soothing care.',
+              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Underarm+Waxing',
             },
             {
-              title: 'Glow Facial',
-              price: 'Starting at ₱799',
+              title: 'Full Leg Waxing',
+              price: '₱799',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Refreshing facial treatment designed to hydrate and brighten skin.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Glow+Facial',
+              description: 'Full-leg waxing for smooth, lasting results.',
+              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Full+Leg+Waxing',
+            },
+          ],
+        },
+        {
+          name: 'Hair Services',
+          subtitle: 'Haircuts, color, keratin, botox, rebond, and balayage.',
+          services: [
+            {
+              title: 'Haircut',
+              price: '₱200',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Tailored cut and styling finish.',
+              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Haircut',
+            },
+            {
+              title: 'Brazilian Keratin Treatment',
+              price: '₱899',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Smoothing keratin treatment to tame frizz and add shine.',
+              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Brazilian+Keratin',
+            },
+            {
+              title: 'Balayage',
+              price: '₱1,999',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Hand-painted dimensional hair color.',
+              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Balayage',
+            },
+          ],
+        },
+        {
+          name: 'Skincare',
+          subtitle: 'Facials and skin treatments for a healthy, luminous glow.',
+          services: [
+            {
+              title: 'Glow Facial',
+              price: '₱799',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Refreshing facial treatment to brighten and hydrate skin.',
+              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Glow+Facial',
+            },
+            {
+              title: 'MK Signature Facial',
+              price: '₱1,599',
+              branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
+              description: 'Comprehensive lounge facial for deep care and radiance.',
+              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=MK+Signature+Facial',
             },
           ],
         },
@@ -1150,10 +1273,10 @@
           subtitle: 'Exclusive ₱749 VIP Glam Pass offer and seasonal beauty promos.',
           services: [
             {
-              title: 'MK VIP Glam Pass — ₱749 (From ₱1,500)',
-              price: '₱749 Promo Rate (Reg. ₱1,500)',
+              title: 'MK VIP Glam Pass',
+              price: '₱749 (from ₱1,500)',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
-              description: 'Special VIP Glam Pass rate at ₱749 instead of ₱1,500. Inquire now for full pass details and availability.',
+              description: 'Special VIP Glam Pass rate at ₱749 instead of ₱1,500.',
               imageUrl: 'https://placehold.co/640x420/fdf2ee/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749',
             },
           ],
@@ -1163,7 +1286,7 @@
       faqs: [
         {
           question: 'Do you accept walk-ins, or do I need to book ahead?',
-          answer: 'Walk-ins are welcome at all branches during operating hours. You can also use Book/Inquire Now to share your preferred date, time, branch, and one or multiple services.',
+          answer: 'Walk-ins are welcome at all branches during operating hours. You can also use Book/Inquire Now to add multiple services and submit in one booking.',
         },
         {
           question: 'What are the operating hours of each branch?',
@@ -1179,7 +1302,26 @@
         },
         {
           question: 'How can I contact MK Nail Salon & Beauty Lounge?',
-          answer: 'Call or message MK Nail Salon & Beauty Lounge on our main line at (0921) 712 3000 (09217123000).',
+          answer: 'Call or message MK Nail Salon & Beauty Lounge at (0921) 712 3000 or landline 02 8570 4104.',
+        },
+      ],
+
+      botPresets: [
+        {
+          label: 'Hours',
+          answer: 'Kiko Camarin Branch is open daily 9am–8pm; Bagong Silang Main & Taas are open daily 10am–8pm.',
+        },
+        {
+          label: 'Payments',
+          answer: 'We accept BancNet, VISA, Mastercard, American Express, QR Ph, and cash.',
+        },
+        {
+          label: 'VIP Pass',
+          answer: 'MK VIP Glam Pass is currently ₱749 (from ₱1,500).',
+        },
+        {
+          label: 'Landline',
+          answer: 'You can reach MK Nail Salon landline at 02 8570 4104 or mobile (0921) 712 3000.',
         },
       ],
 
@@ -1223,11 +1365,15 @@
       currentView: 'cover',
       selectedLocationId: 'kiko-camarin',
       selectedCategoryName: CONFIG.serviceCategories[0].name,
+      bookingCategoryName: CONFIG.serviceCategories[0].name,
       expandedServiceKey: null,
+      expandedBookingServiceKey: null,
       selectedServices: [],
       coverSlideIndex: 0,
       locationSlideIndex: 0,
       staffSlideIndex: 0,
+      activeBotTicketId: null,
+      seenReplyCount: 0,
     };
 
     function toDirectRawUrl(url) {
@@ -1293,6 +1439,7 @@
       } else if (viewName === 'booking') {
         renderBookingLocationSync();
         renderSelectedServicesSummary();
+        renderBookingCategoriesSection();
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1302,6 +1449,12 @@
       state.selectedCategoryName = categoryName;
       state.expandedServiceKey = null;
       navigateToView('services');
+    }
+
+    function selectBookingCategory(categoryName) {
+      state.bookingCategoryName = categoryName;
+      state.expandedBookingServiceKey = null;
+      renderBookingCategoriesSection();
     }
 
     function toggleDropdown(dropdownId, event) {
@@ -1438,18 +1591,21 @@
         state.selectedServices.push(label);
       }
       renderServicesView();
+      renderBookingCategoriesSection();
       renderSelectedServicesSummary();
     }
 
     function removeServiceFromMultiSelect(label) {
       state.selectedServices = state.selectedServices.filter((item) => item !== label);
       renderServicesView();
+      renderBookingCategoriesSection();
       renderSelectedServicesSummary();
     }
 
     function clearAllSelectedServices() {
       state.selectedServices = [];
       renderServicesView();
+      renderBookingCategoriesSection();
       renderSelectedServicesSummary();
     }
 
@@ -1459,12 +1615,14 @@
         .map((s) => s.trim())
         .filter(Boolean);
       renderServicesView();
+      renderBookingCategoriesSection();
       renderSelectedServicesSummary();
     }
 
     function renderSelectedServicesSummary() {
       const countEl = document.getElementById('services-multi-count');
       const bookingCountEl = document.getElementById('booking-selected-count');
+      const catalogCountEl = document.getElementById('booking-catalog-count');
       const chipsEl = document.getElementById('booking-selected-chips');
       const inputEl = document.getElementById('booking-service-input');
 
@@ -1475,12 +1633,15 @@
       if (bookingCountEl) {
         bookingCountEl.textContent = String(total);
       }
+      if (catalogCountEl) {
+        catalogCountEl.textContent = `${total} added`;
+      }
       if (inputEl && document.activeElement !== inputEl) {
         inputEl.value = state.selectedServices.join(', ');
       }
       if (chipsEl) {
         if (!total) {
-          chipsEl.innerHTML = '<span class="text-xs text-muted">No services picked yet — type below or select from Services.</span>';
+          chipsEl.innerHTML = '<span class="text-xs text-muted">Press Add on any service below to include it in this booking.</span>';
         } else {
           chipsEl.innerHTML = state.selectedServices
             .map(
@@ -1579,7 +1740,7 @@
                           : 'bg-petal text-rosewood hover:bg-rosewood/15'
                       }"
                     >
-                      ${isPicked ? 'Selected ✓' : '+ Add Service'}
+                      ${isPicked ? 'Added ✓' : 'Add'}
                     </button>
                     <button
                       type="button"
@@ -1617,7 +1778,7 @@
                           onclick="toggleServiceInMultiSelect('${escapeHtmlAttr(serviceLabel)}')"
                           class="px-4 py-2 rounded-full border border-rosewood/30 text-rosewood text-xs sm:text-sm font-semibold hover:bg-petal transition-colors"
                         >
-                          ${isPicked ? 'Remove from Selection' : 'Add to Multi-Service Booking'}
+                          ${isPicked ? 'Remove' : 'Add'}
                         </button>
                         <button
                           type="button"
@@ -1635,6 +1796,94 @@
           })
           .join('');
       }
+    }
+
+    function renderBookingCategoriesSection() {
+      const category =
+        CONFIG.serviceCategories.find((c) => c.name === state.bookingCategoryName) ||
+        CONFIG.serviceCategories[0];
+      state.bookingCategoryName = category.name;
+
+      const tabsEl = document.getElementById('booking-category-tabs');
+      const listEl = document.getElementById('booking-category-services-list');
+
+      if (tabsEl) {
+        tabsEl.innerHTML = CONFIG.serviceCategories
+          .map((cat) => {
+            const active = cat.name === category.name;
+            return `
+              <button
+                type="button"
+                onclick="selectBookingCategory('${escapeHtmlAttr(cat.name)}')"
+                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-rosewood text-white'
+                    : 'bg-petal/70 text-ink hover:bg-petal hover:text-rosewood'
+                }"
+              >
+                ${escapeHtml(cat.name)}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      if (listEl) {
+        listEl.innerHTML = category.services
+          .map((srv, idx) => {
+            const key = `booking::${category.name}::${idx}`;
+            const isExpanded = state.expandedBookingServiceKey === key;
+            const serviceLabel = formatServiceSelectionLabel(srv.title, srv.price);
+            const isPicked = state.selectedServices.includes(serviceLabel);
+
+            return `
+              <div class="service-text-row py-3.5 ${isExpanded ? 'expanded' : ''}">
+                <div class="flex items-center justify-between gap-4 py-1">
+                  <button
+                    type="button"
+                    onclick="toggleBookingServiceDetails('${escapeHtmlAttr(key)}')"
+                    class="text-left flex-1 focus:outline-none group"
+                  >
+                    <span class="font-editorial text-xl sm:text-2xl font-semibold text-ink group-hover:text-rosewood transition-colors">
+                      ${escapeHtml(srv.title)}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold text-gold ml-2">
+                      ${escapeHtml(srv.price)}
+                    </span>
+                  </button>
+
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="toggleServiceInMultiSelect('${escapeHtmlAttr(serviceLabel)}')"
+                      class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                        isPicked
+                          ? 'bg-rosewood text-white'
+                          : 'bg-petal text-rosewood hover:bg-rosewood/15'
+                      }"
+                    >
+                      ${isPicked ? 'Added ✓' : 'Add'}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="service-detail-drawer">
+                  <div class="pt-3 pb-1 text-xs sm:text-sm text-muted space-y-1">
+                    <p>${escapeHtml(srv.description)}</p>
+                    <p class="text-xs">Branches: ${escapeHtml(srv.branches)}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function toggleBookingServiceDetails(serviceKey) {
+      state.expandedBookingServiceKey =
+        state.expandedBookingServiceKey === serviceKey ? null : serviceKey;
+      renderBookingCategoriesSection();
     }
 
     function toggleServiceTextItem(serviceKey) {
@@ -1828,6 +2077,11 @@
       if (matchedBranch) {
         setActiveLocation(matchedBranch.id);
       }
+      const specSelect = document.getElementById('booking-specialist');
+      if (specSelect) {
+        const optionExists = Array.from(specSelect.options).some((o) => o.value === staffName);
+        if (optionExists) specSelect.value = staffName;
+      }
       const notesEl = document.getElementById('booking-notes');
       if (notesEl) {
         const prefix = `Preferred staff: ${staffName}`;
@@ -1840,15 +2094,23 @@
 
     function populateBookingBranchOptions() {
       const selectEl = document.getElementById('booking-branch-select');
-      if (!selectEl) return;
+      if (selectEl) {
+        selectEl.innerHTML = CONFIG.branches
+          .map(
+            (b) =>
+              `<option value="${escapeHtmlAttr(b.id)}">${escapeHtml(b.name)} (${escapeHtml(b.hours)})</option>`
+          )
+          .join('');
+        selectEl.value = state.selectedLocationId;
+      }
 
-      selectEl.innerHTML = CONFIG.branches
-        .map(
-          (b) =>
-            `<option value="${escapeHtmlAttr(b.id)}">${escapeHtml(b.name)} (${escapeHtml(b.hours)})</option>`
-        )
-        .join('');
-      selectEl.value = state.selectedLocationId;
+      const specEl = document.getElementById('booking-specialist');
+      if (specEl) {
+        const options = ['Any Available', ...CONFIG.staff.map((s) => s.name)];
+        specEl.innerHTML = options
+          .map((opt) => `<option value="${escapeHtmlAttr(opt)}">${escapeHtml(opt)}</option>`)
+          .join('');
+      }
     }
 
     function handleBookingBranchChange(branchId) {
@@ -1883,26 +2145,32 @@
       const submitBtn = document.getElementById('booking-submit-btn');
       const branch = getBranchById(state.selectedLocationId);
 
-      const servicesValue = document.getElementById('booking-service-input').value.trim()
-        || (state.selectedServices.length ? state.selectedServices.join(', ') : 'Any Available');
+      const servicesValue =
+        document.getElementById('booking-service-input').value.trim() ||
+        (state.selectedServices.length ? state.selectedServices.join(', ') : 'Any Available');
+
+      const preferredDate = document.getElementById('booking-date').value;
+      const preferredTime = document.getElementById('booking-time').value;
+      const combinedDateTime = [preferredDate, preferredTime].filter(Boolean).join(' ') || 'Flexible';
+      const specialist = document.getElementById('booking-specialist').value || 'Any Available';
 
       const payload = {
+        type: 'Booking Inquiry',
         businessName: CONFIG.businessName,
         branchId: branch.id,
         branch: branch.name,
         branchName: branch.name,
         branchAddress: branch.address,
+        specialist,
         name: document.getElementById('client-name').value.trim(),
         phone: document.getElementById('client-contact').value.trim(),
         contact: document.getElementById('client-contact').value.trim(),
         services: servicesValue,
         service: servicesValue,
-        date: document.getElementById('booking-date').value,
-        preferredDate: document.getElementById('booking-date').value,
-        time: document.getElementById('booking-time').value,
-        preferredTime: document.getElementById('booking-time').value,
+        datetime: combinedDateTime,
+        preferredDate,
+        preferredTime,
         notes: document.getElementById('booking-notes').value.trim(),
-        source: 'MK Nail Salon & Beauty Lounge',
         submittedAt: new Date().toISOString(),
       };
 
@@ -1911,7 +2179,7 @@
 
       if (!CONFIG.sheetsWebhookUrl) {
         statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-petal text-ink border border-rosewood/20';
-        statusBox.textContent = `Request prepared for ${payload.branchName} (${payload.service}). You may also call or text MK Nail Salon & Beauty Lounge at ${CONFIG.phoneDisplay}.`;
+        statusBox.textContent = `Request prepared for ${payload.branchName} (${payload.services}). You may also call ${CONFIG.phoneDisplay} or landline ${CONFIG.landlineDisplay}.`;
         return;
       }
 
@@ -1929,20 +2197,169 @@
         });
 
         statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-        statusBox.textContent = `Thank you, ${payload.name}. Your booking/inquiry for ${payload.branchName} (${payload.service}) has been submitted.`;
+        statusBox.textContent = `Thank you, ${payload.name}. Your booking/inquiry for ${payload.branchName} (${payload.services}) has been submitted.`;
         document.getElementById('booking-inquiry-form').reset();
         state.selectedServices = [];
         renderServicesView();
+        renderBookingCategoriesSection();
         renderSelectedServicesSummary();
         renderBookingLocationSync();
       } catch (err) {
         statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-rose-50 text-rose-900 border border-rose-200';
-        statusBox.textContent = `Could not send online right now. Please call or message ${CONFIG.businessName} at ${CONFIG.phoneDisplay}.`;
+        statusBox.textContent = `Could not send online right now. Please call ${CONFIG.phoneDisplay} or landline ${CONFIG.landlineDisplay}.`;
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send Booking / Inquiry';
         }
+      }
+    }
+
+    /* MK Bot Assistant (Preset FAQs + Unlisted Questions with Ticket ID & Reply Polling) */
+    function initMkBotUi() {
+      const msgContainer = document.getElementById('mk-bot-messages');
+      const presetsContainer = document.getElementById('mk-bot-presets');
+
+      if (msgContainer && !msgContainer.children.length) {
+        appendBotBubble(
+          'Hi! Pick a quick topic below or type an unlisted question to send a ticket to our team.'
+        );
+      }
+
+      if (presetsContainer) {
+        presetsContainer.innerHTML = CONFIG.botPresets
+          .map(
+            (p, idx) => `
+              <button
+                type="button"
+                onclick="handleMkBotPresetClick(${idx})"
+                class="px-3 py-1 rounded-full border border-rosewood/20 bg-blush text-rosewood text-xs font-semibold hover:bg-rosewood hover:text-white transition-colors"
+              >
+                ${escapeHtml(p.label)}
+              </button>
+            `
+          )
+          .join('');
+      }
+    }
+
+    function toggleMkBotChat(forceState) {
+      closeAllDropdowns();
+      const panel = document.getElementById('mk-bot-panel');
+      if (!panel) return;
+      const shouldOpen =
+        typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        initMkBotUi();
+        pollMkBotReplies();
+      }
+    }
+
+    function openMkBotChat() {
+      toggleMkBotChat(true);
+    }
+
+    function appendBotBubble(text, isUser = false) {
+      const container = document.getElementById('mk-bot-messages');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'max-w-[88%] self-end ml-auto rounded-xl bg-rosewood text-white px-3.5 py-2 text-xs sm:text-sm leading-relaxed'
+        : 'max-w-[88%] self-start rounded-xl bg-white border border-rosewood/15 text-ink px-3.5 py-2 text-xs sm:text-sm leading-relaxed';
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleMkBotPresetClick(index) {
+      const preset = CONFIG.botPresets[index];
+      if (!preset) return;
+      appendBotBubble(preset.label, true);
+      appendBotBubble(preset.answer, false);
+    }
+
+    async function handleMkBotQuestionSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('mk-bot-input');
+      const badge = document.getElementById('mk-bot-ticket-badge');
+      if (!input) return;
+
+      const question = input.value.trim();
+      if (!question) return;
+
+      const ticketId = 'MK-' + Math.floor(1000 + Math.random() * 9000);
+      state.activeBotTicketId = ticketId;
+      state.seenReplyCount = 0;
+
+      appendBotBubble(question, true);
+      input.value = '';
+
+      const branch = getBranchById(state.selectedLocationId);
+      const payload = {
+        type: 'Unlisted MK Bot Question',
+        ticketId,
+        branch: branch.name,
+        name: 'Website Visitor',
+        phone: '',
+        specialist: 'Any Available',
+        services: '',
+        datetime: '',
+        question,
+        notes: question,
+      };
+
+      if (badge) {
+        badge.textContent = `Ticket: ${ticketId}`;
+      }
+
+      if (!CONFIG.sheetsWebhookUrl) {
+        appendBotBubble(`Logged question under ${ticketId}. You can also call ${CONFIG.landlineDisplay}.`, false);
+        return;
+      }
+
+      try {
+        await fetch(CONFIG.sheetsWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        appendBotBubble(
+          `Sent to our team under Ticket ${ticketId}. Replies will appear here automatically.`,
+          false
+        );
+        pollMkBotReplies();
+      } catch (err) {
+        appendBotBubble(
+          `Could not send question right now. Please call ${CONFIG.landlineDisplay}.`,
+          false
+        );
+      }
+    }
+
+    async function pollMkBotReplies() {
+      if (!CONFIG.sheetDataUrl || !state.activeBotTicketId) return;
+      try {
+        const sep = CONFIG.sheetDataUrl.includes('?') ? '&' : '?';
+        const res = await fetch(
+          `${CONFIG.sheetDataUrl}${sep}ticket=${encodeURIComponent(state.activeBotTicketId)}`
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        const replies = Array.isArray(data.replies) ? data.replies : [];
+        if (replies.length > state.seenReplyCount) {
+          const fresh = replies.slice(state.seenReplyCount);
+          fresh.forEach((r) => {
+            const replyText = r['Reply Text'] || r.reply || '';
+            if (replyText) {
+              appendBotBubble(`[${state.activeBotTicketId}] ${replyText}`, false);
+            }
+          });
+          state.seenReplyCount = replies.length;
+        }
+      } catch (err) {
+        // Ignore transient polling errors
       }
     }
 
@@ -1960,10 +2377,13 @@
     function matchBranchFromSheet(rawBranch) {
       const normalized = String(rawBranch || '').trim().toLowerCase();
       if (!normalized) return null;
-      return CONFIG.branches.find((b) =>
-        b.name.toLowerCase() === normalized ||
-        (b.sheetBranchAliases || []).some((alias) => alias.toLowerCase() === normalized)
-      ) || null;
+      return (
+        CONFIG.branches.find(
+          (b) =>
+            b.name.toLowerCase() === normalized ||
+            (b.sheetBranchAliases || []).some((alias) => alias.toLowerCase() === normalized)
+        ) || null
+      );
     }
 
     async function loadRemoteSheetData() {
@@ -1985,7 +2405,9 @@
             }))
             .filter((item) => Boolean(item.imageUrl));
 
-          const coverRows = validMedia.filter((m) => m.type.toLowerCase() === 'cover' || m.type.toLowerCase() === 'featured');
+          const coverRows = validMedia.filter(
+            (m) => m.type.toLowerCase() === 'cover' || m.type.toLowerCase() === 'featured'
+          );
           if (coverRows.length) {
             CONFIG.coverSlides = coverRows.map((c) => ({
               label: c.label || c.type || 'MK Nail Salon',
@@ -2019,9 +2441,11 @@
           serviceItems.forEach((row) => {
             const name = String(row.Name || row.name || '').trim();
             if (!name) return;
-            const catName = String(row.Category || row.category || 'Nail Care & Extensions').trim();
+            const catName = String(row.Category || row.category || 'Nails').trim();
             const price = String(row.Price || row.price || '').trim();
-            const branches = String(row.Branches || row.Branch || 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas').trim();
+            const branches = String(
+              row.Branches || row.Branch || 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas'
+            ).trim();
             const imgUrl = toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || '');
 
             if (!grouped.has(catName)) {
@@ -2046,8 +2470,12 @@
             if (!CONFIG.serviceCategories.some((c) => c.name === state.selectedCategoryName)) {
               state.selectedCategoryName = CONFIG.serviceCategories[0].name;
             }
+            if (!CONFIG.serviceCategories.some((c) => c.name === state.bookingCategoryName)) {
+              state.bookingCategoryName = CONFIG.serviceCategories[0].name;
+            }
             renderHeaderDropdowns();
             renderServicesView();
+            renderBookingCategoriesSection();
           }
         }
 
@@ -2088,8 +2516,11 @@
       renderFaqView();
       renderStaffView();
       renderSelectedServicesSummary();
+      renderBookingCategoriesSection();
+      initMkBotUi();
       navigateToView('cover');
       loadRemoteSheetData();
+      setInterval(pollMkBotReplies, 12000);
     });
   </script>
 </body>
