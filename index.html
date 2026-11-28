@@ -743,7 +743,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES, and small service boxes below -->
+          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES, and square service boxes below -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
@@ -796,11 +796,11 @@
                 </button>
               </div>
               <div id="booking-selected-chips" class="mt-2.5 flex flex-wrap gap-2">
-                <span class="text-xs text-muted">Click Services in the top bar or Add on a service box below.</span>
+                <span class="text-xs text-muted">Click Services in the top bar or Add on a square box below.</span>
               </div>
             </div>
 
-            <!-- Small Service Boxes Below SELECTED SERVICES (opened/switched via Services in top header or category pills) -->
+            <!-- Square Service Image Boxes Below SELECTED SERVICES -->
             <div id="booking-inline-picker-panel" class="pt-3 editorial-rule space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
@@ -818,7 +818,7 @@
 
               <div id="booking-inline-category-tabs" class="flex flex-wrap gap-1.5"></div>
 
-              <div id="booking-inline-service-boxes" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              <div id="booking-inline-service-boxes" class="grid grid-cols-2 gap-3"></div>
             </div>
           </div>
 
@@ -872,7 +872,7 @@
                   type="text"
                   required
                   oninput="handleManualServicesInput(this.value)"
-                  placeholder="Add services from the boxes or type what you need"
+                  placeholder="Add services from the square boxes or type what you need"
                   class="editorial-input"
                 />
               </div>
@@ -1131,35 +1131,35 @@
               price: '₱150',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Clean nail shaping, cuticle grooming, and classic polish finish.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Manicure',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Manicure',
             },
             {
               title: 'Pedicure',
               price: '₱170',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Neat foot nail grooming, cuticle care, and polish finish.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Pedicure',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Pedicure',
             },
             {
               title: 'Footspa w/ Massage',
               price: '₱399',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Soothing foot soak, exfoliation, and relaxing foot massage.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Footspa+w%2F+Massage',
+              imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Footspa+w%2F+Massage',
             },
             {
               title: 'Gel Manicure',
               price: '₱499',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Long-wear cured gel color with glossy finish.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Gel+Manicure',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Gel+Manicure',
             },
             {
               title: 'Nail Extensions',
               price: '₱999',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Sculpted or full-cover nail extensions tailored to your preferred length and shape.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Nail+Extensions',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Nail+Extensions',
             },
           ],
         },
@@ -1172,21 +1172,21 @@
               price: '₱599',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Natural, clean lash extensions for everyday definition.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Classic+Lashes',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Classic+Lashes',
             },
             {
               title: 'Wispy Lashes',
               price: '₱799',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Feathered wispy lash set with soft dimensional texture.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Wispy+Lashes',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Wispy+Lashes',
             },
             {
               title: 'Hybrid Lashes',
               price: '₱899',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Blend of classic and volume fans for balanced fullness.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Hybrid+Lashes',
+              imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Hybrid+Lashes',
             },
           ],
         },
@@ -1199,14 +1199,14 @@
               price: '₱249',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Gentle hair removal finished with soothing care.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Underarm+Waxing',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Underarm+Waxing',
             },
             {
               title: 'Full Leg Waxing',
               price: '₱799',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Full-leg waxing for smooth, lasting results.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Full+Leg+Waxing',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Full+Leg+Waxing',
             },
           ],
         },
@@ -1219,21 +1219,21 @@
               price: '₱200',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Tailored cut and styling finish.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Haircut',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Haircut',
             },
             {
               title: 'Brazilian Keratin Treatment',
               price: '₱899',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Smoothing keratin treatment to tame frizz and add shine.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=Brazilian+Keratin',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Brazilian+Keratin',
             },
             {
               title: 'Balayage',
               price: '₱1,999',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Hand-painted dimensional hair color.',
-              imageUrl: 'https://placehold.co/640x420/f5e6e0/7a3548?text=Balayage',
+              imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Balayage',
             },
           ],
         },
@@ -1246,14 +1246,14 @@
               price: '₱799',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Refreshing facial treatment to brighten and hydrate skin.',
-              imageUrl: 'https://placehold.co/640x420/f7ece8/7a3548?text=Glow+Facial',
+              imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Glow+Facial',
             },
             {
               title: 'MK Signature Facial',
               price: '₱1,599',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Comprehensive lounge facial for deep care and radiance.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/5a2333?text=MK+Signature+Facial',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=MK+Signature+Facial',
             },
           ],
         },
@@ -1266,7 +1266,7 @@
               price: '₱749 (from ₱1,500)',
               branches: 'Kiko Camarin · Bagong Silang Main · Bagong Silang Taas',
               description: 'Special VIP Glam Pass rate at ₱749 instead of ₱1,500.',
-              imageUrl: 'https://placehold.co/640x420/fdf2ee/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749',
+              imageUrl: 'https://placehold.co/480x480/fdf2ee/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749',
             },
           ],
         },
@@ -1434,10 +1434,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* Clicking a category under "Services" in the top header:
-       - If already on the Booking page, opens & switches the small service boxes right below
-         SELECTED SERVICES on the same booking page without leaving the booking view.
-       - If on another view, opens the Services view for that category. */
     function handleHeaderServiceSelect(categoryName) {
       closeAllDropdowns();
       state.bookingPickerCategory = categoryName;
@@ -1641,7 +1637,7 @@
       }
       if (chipsEl) {
         if (!total) {
-          chipsEl.innerHTML = '<span class="text-xs text-muted">Click Services in the top bar or Add on a service box below.</span>';
+          chipsEl.innerHTML = '<span class="text-xs text-muted">Click Services in the top bar or Add on a square box below.</span>';
         } else {
           chipsEl.innerHTML = state.selectedServices
             .map(
@@ -1757,12 +1753,12 @@
                     ${
                       srv.imageUrl
                         ? `
-                          <div class="sm:col-span-4 rounded-xl overflow-hidden bg-petal aspect-[4/3]">
+                          <div class="sm:col-span-4 rounded-xl overflow-hidden bg-petal aspect-square">
                             <img
                               src="${escapeHtmlAttr(toDirectRawUrl(srv.imageUrl))}"
                               alt="${escapeHtmlAttr(srv.title)}"
                               class="w-full h-full object-cover"
-                              onerror="this.onerror=null;this.src='https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';"
+                              onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';"
                             />
                           </div>
                         `
@@ -1854,17 +1850,17 @@
           .map((srv) => {
             const serviceLabel = formatServiceSelectionLabel(srv.title, srv.price);
             const isPicked = state.selectedServices.includes(serviceLabel);
-            const imgSrc = toDirectRawUrl(srv.imageUrl) || 'https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';
+            const imgSrc = toDirectRawUrl(srv.imageUrl) || 'https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';
 
             return `
               <div class="rounded-xl border border-rosewood/15 bg-[#fffdfb] p-2.5 flex flex-col justify-between gap-2">
                 <div>
-                  <div class="rounded-lg overflow-hidden bg-petal aspect-[16/10] mb-2">
+                  <div class="rounded-lg overflow-hidden bg-petal aspect-square mb-2">
                     <img
                       src="${escapeHtmlAttr(imgSrc)}"
                       alt="${escapeHtmlAttr(srv.title)}"
                       class="w-full h-full object-cover"
-                      onerror="this.onerror=null;this.src='https://placehold.co/640x420/f7ece8/7a3548?text=MK+Service';"
+                      onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';"
                     />
                   </div>
                   <p class="font-editorial text-lg font-semibold text-ink leading-tight">
@@ -2225,7 +2221,6 @@
       }
     }
 
-    /* MK Bot Assistant */
     function initMkBotUi() {
       const msgContainer = document.getElementById('mk-bot-messages');
       const presetsContainer = document.getElementById('mk-bot-presets');
