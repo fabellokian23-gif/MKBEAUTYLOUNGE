@@ -659,7 +659,7 @@
           <div id="heroMedia" class="stage-placeholder">
             <p class="eyebrow" style="margin-bottom: 0.35rem;">Featured &amp; Gallery Showcase</p>
             <p style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1.15;">
-              Add raw.githubusercontent.com image URLs in your sheet to display live photos here.
+              Loading salon showcase photos...
             </p>
           </div>
           <div class="stage-caption">
@@ -787,8 +787,7 @@
   </footer>
 
   <script>
-    // Replace with your deployed Google Apps Script /exec URL
-    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0e9qw0hsTEBXMJv6gyJJTUg82iMjBYdNj8WxRpmjHuCRuEad5-pGtVX4ga_VsoWDDJg/exec';
 
     const BRANCH_INFO = {
       'Kiko Branch': {
@@ -851,9 +850,6 @@
     }
 
     async function fetchSheetTab(sheetName) {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
-        return [];
-      }
       const url = `${APPS_SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}`;
       const res = await fetch(url);
       const data = await res.json();
@@ -1077,12 +1073,6 @@
       e.preventDefault();
       const statusEl = document.getElementById('bookingStatus');
       const submitBtn = document.getElementById('submitBookingBtn');
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
-        statusEl.className = 'status-msg err';
-        statusEl.textContent = 'Set your deployed Apps Script /exec URL in APPS_SCRIPT_URL before submitting bookings.';
-        return;
-      }
 
       const payload = {
         branch: document.getElementById('bookingBranch').value,
