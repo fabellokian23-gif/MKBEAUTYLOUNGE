@@ -419,6 +419,7 @@
                 href="https://www.facebook.com/MKNailSalon"
                 target="_blank"
                 rel="noopener noreferrer"
+                onclick="openGroupPagePopup(event, 'VIP Glam Pass · ₱749')"
                 class="px-5 py-3 rounded-full border border-rosewood/30 text-rosewood font-semibold text-sm hover:bg-petal transition-colors inline-flex items-center justify-center"
               >
                 VIP Glam Pass · ₱749
@@ -1000,6 +1001,59 @@
 
   </main>
 
+  <!-- GROUP PAGE NOTICE POPUP MODAL (VIP Glam Pass & MK Bot Unlisted Questions) -->
+  <div
+    id="group-page-popup"
+    class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="group-page-popup-title"
+    onclick="handleGroupPopupBackdropClick(event)"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-rosewood/20 bg-[#fffdfb] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="group-page-popup-context" class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
+            MK Nail Salon &amp; Beauty Lounge
+          </p>
+          <h2 id="group-page-popup-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mt-1 leading-snug">
+            Message the group page of Mkbeautylounge for more details and inquiries
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeGroupPagePopup()"
+          class="w-8 h-8 rounded-full border border-rosewood/20 bg-blush text-ink text-sm font-bold hover:bg-petal shrink-0"
+          aria-label="Close popup"
+        >×</button>
+      </div>
+
+      <p id="group-page-popup-subtext" class="text-sm text-muted leading-relaxed">
+        Reach out to our team on the Mkbeautylounge page for full details, availability, and inquiries.
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeGroupPagePopup()"
+          class="px-4 py-2 rounded-full border border-rosewood/25 text-xs sm:text-sm font-semibold text-ink hover:bg-petal transition-colors"
+        >
+          Stay Here
+        </button>
+        <a
+          id="group-page-popup-link"
+          href="https://www.facebook.com/MKNailSalon"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeGroupPagePopup()"
+          class="px-5 py-2 rounded-full bg-rosewood text-white text-xs sm:text-sm font-semibold hover:bg-berry transition-colors inline-flex items-center justify-center"
+        >
+          Go to Mkbeautylounge Page
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- MK BOT FLOATING ASSISTANT -->
   <button
     type="button"
@@ -1071,6 +1125,52 @@
   </footer>
 
   <script>
+    const GROUP_PAGE_POPUP_MESSAGE =
+      'Message the group page of Mkbeautylounge for more details and inquiries';
+
+    function openGroupPagePopup(event, options = {}) {
+      if (event) event.preventDefault();
+      const opts = typeof options === 'string' ? { context: options } : (options || {});
+      const popup = document.getElementById('group-page-popup');
+      const titleEl = document.getElementById('group-page-popup-title');
+      const contextEl = document.getElementById('group-page-popup-context');
+      const subtextEl = document.getElementById('group-page-popup-subtext');
+      const linkEl = document.getElementById('group-page-popup-link');
+
+      if (titleEl) titleEl.textContent = GROUP_PAGE_POPUP_MESSAGE;
+      if (contextEl) contextEl.textContent = opts.context || 'MK Nail Salon & Beauty Lounge';
+      if (subtextEl) {
+        subtextEl.textContent =
+          opts.subtext ||
+          'Reach out to our team on the Mkbeautylounge page for full details, availability, and inquiries.';
+      }
+      if (linkEl && CONFIG.facebookUrl) {
+        linkEl.href = CONFIG.facebookUrl;
+      }
+      if (popup) {
+        popup.classList.remove('hidden');
+      }
+    }
+
+    function closeGroupPagePopup() {
+      const popup = document.getElementById('group-page-popup');
+      if (popup) {
+        popup.classList.add('hidden');
+      }
+    }
+
+    function handleGroupPopupBackdropClick(event) {
+      if (event.target && event.target.id === 'group-page-popup') {
+        closeGroupPagePopup();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeGroupPagePopup();
+      }
+    });
+
     const REQUIRED_COVER_SLIDES = [
       {
         label: 'Featured Promo Banner',
@@ -2441,8 +2541,16 @@
         badge.textContent = `Ticket: ${ticketId}`;
       }
 
+      openGroupPagePopup(null, {
+        context: `MK Bot · Ticket ${ticketId}`,
+        subtext: GROUP_PAGE_POPUP_MESSAGE,
+      });
+
       if (!CONFIG.sheetsWebhookUrl) {
-        appendBotBubble(`Logged question under ${ticketId}. You can also call ${CONFIG.landlineDisplay}.`, false);
+        appendBotBubble(
+          `${GROUP_PAGE_POPUP_MESSAGE} (Ticket ${ticketId}). You can also call ${CONFIG.landlineDisplay}.`,
+          false
+        );
         return;
       }
 
@@ -2454,13 +2562,13 @@
           body: JSON.stringify(payload),
         });
         appendBotBubble(
-          `Sent to our team under Ticket ${ticketId}. Replies will appear here automatically.`,
+          `${GROUP_PAGE_POPUP_MESSAGE} (Logged under Ticket ${ticketId}).`,
           false
         );
         pollMkBotReplies();
       } catch (err) {
         appendBotBubble(
-          `Could not send question right now. Please call ${CONFIG.landlineDisplay}.`,
+          `${GROUP_PAGE_POPUP_MESSAGE} (You can also call ${CONFIG.landlineDisplay}).`,
           false
         );
       }
@@ -2533,7 +2641,6 @@
             }))
             .filter((item) => Boolean(item.imageUrl));
 
-          // Keep cover slideshow featuring the 4 required items, upgrading imageUrl if matched in sheet
           CONFIG.coverSlides = REQUIRED_COVER_SLIDES.map((req) => {
             const matchedRow = validMedia.find(
               (m) => m.label.toLowerCase() === req.label.toLowerCase()
