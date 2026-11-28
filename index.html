@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MK Nail Salon &amp; Beauty Lounge — Caloocan</title>
+  <title>MK Nail Salon &amp; Beauty Lounge v5.1 — Caloocan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -310,7 +310,7 @@
 
     .band-sub {
       color: var(--muted);
-      max-width: 48ch;
+      max-width: 50ch;
       font-size: 0.95rem;
     }
 
@@ -417,8 +417,16 @@
     .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       margin-bottom: 2rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .chip {
@@ -435,6 +443,28 @@
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
+    }
+
+    .selection-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .clear-btn {
+      background: none;
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--rose);
     }
 
     .service-groups {
@@ -458,34 +488,90 @@
 
     .service-item {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0.65rem 0;
+      padding: 0.65rem 0.45rem;
       border-bottom: 1px dashed var(--line);
+      transition: background 0.15s ease;
     }
 
-    .service-name {
+    .service-item.is-selected {
+      background: rgba(159, 70, 91, 0.08);
+    }
+
+    .service-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
       font-weight: 500;
       font-size: 0.94rem;
+    }
+
+    .service-checkbox {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--rose);
+      cursor: pointer;
+    }
+
+    .service-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      white-space: nowrap;
     }
 
     .service-price {
       font-weight: 700;
       font-size: 0.92rem;
-      white-space: nowrap;
       color: var(--ink);
     }
 
-    .service-book-link {
-      font-size: 0.76rem;
-      color: var(--rose);
+    .service-toggle-btn {
+      font-size: 0.75rem;
       font-weight: 600;
-      margin-left: 0.5rem;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--rose-dark);
       cursor: pointer;
+    }
+
+    .service-item.is-selected .service-toggle-btn {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    /* Selected Services Tags inside Booking */
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .selected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .selected-tag button {
       background: none;
       border: none;
-      text-decoration: underline;
+      color: var(--rose-dark);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0.15rem;
+      line-height: 1;
     }
 
     /* Booking Flow */
@@ -513,7 +599,7 @@
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     form.booking-form {
@@ -610,7 +696,7 @@
     <div class="wrap announcement-inner">
       <div>
         <span class="announcement-badge" id="announcementTag">Salon Update</span>
-        <span id="announcementText">Welcome to MK Nail Salon Portal — Explore our services across Kiko, Main, and Main (Taas) branches in Caloocan.</span>
+        <span id="announcementText">Welcome to MK Nail Salon Portal v5.1 — Explore our services across Kiko, Main, and Main (Taas) branches in Caloocan.</span>
       </div>
       <a href="#booking" style="text-decoration: underline; font-weight: 600;">Book Appointment</a>
     </div>
@@ -620,14 +706,14 @@
     <div class="wrap nav-inner">
       <a href="#top" class="brand">
         MK Nail Salon
-        <span>&amp; Beauty Lounge</span>
+        <span>&amp; Beauty Lounge • v5.1</span>
       </a>
       <nav class="primary-nav" aria-label="Primary">
         <a href="#branches">Branches</a>
         <a href="#services">Services &amp; Prices</a>
         <a href="#booking">Book Now</a>
       </nav>
-      <a href="#booking" class="btn btn-primary">Reserve Slot</a>
+      <a href="#booking" class="btn btn-primary" id="headerBookBtn">Reserve Slot (<span id="headerSelectedCount">0</span>)</a>
     </div>
   </header>
 
@@ -638,11 +724,11 @@
           <p class="eyebrow">Caloocan Beauty &amp; Wellness</p>
           <h1>Refined nails, lashes, skin &amp; salon care across three branches.</h1>
           <p class="hero-copy">
-            Visit MK Nail Salon &amp; Beauty Lounge in Kiko Branch, Main Branch, or Main (Taas) Branch. Browse live gallery photos, check service pricing, and submit your booking request directly.
+            Visit MK Nail Salon &amp; Beauty Lounge in Kiko Branch, Main Branch, or Main (Taas) Branch. Check off as many services as you like, bundle them into one booking request, and view live gallery photos from your sheet.
           </p>
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary">Book an Appointment</a>
-            <a href="#services" class="btn btn-ghost">Explore Services</a>
+            <a href="#booking" class="btn btn-primary">Book Selected Services</a>
+            <a href="#services" class="btn btn-ghost">Pick Multiple Services</a>
           </div>
           <div class="cover-highlights" id="coverHighlights">
             <span class="cover-pill">Manicure • ₱150</span>
@@ -702,15 +788,23 @@
       <div class="wrap">
         <div class="band-head">
           <div>
-            <p class="eyebrow">Service Menu</p>
+            <p class="eyebrow">Multi-Service Menu</p>
             <h2>Services &amp; Prices</h2>
           </div>
           <p class="band-sub">
-            Synced from your <strong>Services &amp; Prices</strong> tab. Click <em>Select</em> on any service to add it straight to your booking request.
+            Check as many services as you want across categories, then book them all together in one go.
           </p>
         </div>
 
-        <div class="filter-row" id="categoryFilters"></div>
+        <div class="filter-row">
+          <div class="filter-chips" id="categoryFilters"></div>
+          <div class="selection-toolbar">
+            <span id="menuSelectionCount">0 services selected</span>
+            <button type="button" class="clear-btn" id="clearServicesBtn">Clear Selection</button>
+            <a href="#booking" class="btn btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.82rem;">Proceed to Booking</a>
+          </div>
+        </div>
+
         <div class="service-groups" id="serviceGroups"></div>
       </div>
     </section>
@@ -718,14 +812,15 @@
     <section class="band" id="booking">
       <div class="wrap booking-grid">
         <div class="booking-note">
-          <p class="eyebrow">Dedicated Booking Flow</p>
-          <h2>Request Your Appointment</h2>
+          <p class="eyebrow">Combined Booking Flow</p>
+          <h2>Book All Selected Services in One Go</h2>
           <p>
-            Pick your preferred branch, choose one or more services, and share your preferred schedule. Submissions are sent straight to your <strong>Bookings / Inquiries</strong> sheet via Google Apps Script.
+            Every service you check in the menu above is combined into one request and sent straight to your <strong>Bookings / Inquiries</strong> sheet via Google Apps Script.
           </p>
           <div class="selected-summary">
-            <h4>Selected Services</h4>
+            <h4>Selected Services (<span id="summaryCount">0</span>)</h4>
             <p id="selectedServicesSummary" style="font-weight: 500; color: var(--ink);">None selected yet (optional)</p>
+            <div class="selected-tags" id="selectedTagsList"></div>
           </div>
         </div>
 
@@ -762,8 +857,8 @@
               <input type="text" name="time" id="bookingTime" placeholder="e.g., 2:00 PM" required />
             </label>
             <label class="field">
-              Selected Services
-              <input type="text" name="services" id="bookingServices" placeholder="Click services above or type here" />
+              Selected Services (Comma-Separated)
+              <input type="text" name="services" id="bookingServices" placeholder="Check services above or type multiple here" />
             </label>
           </div>
 
@@ -772,7 +867,7 @@
             <textarea name="notes" id="bookingNotes" rows="3" placeholder="Nail shape, lash style, removal needed, or questions..."></textarea>
           </label>
 
-          <button type="submit" class="btn btn-primary" id="submitBookingBtn">Submit Booking Request</button>
+          <button type="submit" class="btn btn-primary" id="submitBookingBtn">Submit Combined Booking Request</button>
           <div class="status-msg" id="bookingStatus" role="status"></div>
         </form>
       </div>
@@ -782,7 +877,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><strong>MK Nail Salon &amp; Beauty Lounge</strong> — Kiko Branch • Main Branch • Main (Taas) Branch</div>
-      <div>Caloocan, Metro Manila</div>
+      <div>v5.1 • Caloocan, Metro Manila</div>
     </div>
   </footer>
 
@@ -826,6 +921,14 @@
       selectedServices: [],
       slideIndex: 0
     };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function toDirectRawUrl(url) {
       if (!url) return '';
@@ -887,7 +990,7 @@
       const branch = getField(current, ['Branch', 'branch']);
 
       mediaBox.className = '';
-      mediaBox.innerHTML = `<img src="${imgUrl}" alt="${label.replace(/"/g, '&quot;')}" loading="eager" />`;
+      mediaBox.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(label)}" loading="eager" />`;
       captionEl.textContent = branch ? `${branch} — ${label}` : label;
     }
 
@@ -909,29 +1012,29 @@
           const label = getField(item, ['Label', 'label']) || branch;
           return `
             <figure class="photo-tile">
-              <img src="${src}" alt="${label.replace(/"/g, '&quot;')}" loading="lazy" />
-              <figcaption class="photo-tile-label">${label}</figcaption>
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" loading="lazy" />
+              <figcaption class="photo-tile-label">${escapeHtml(label)}</figcaption>
             </figure>
           `;
         }).join('');
       } else {
         galleryEl.innerHTML = `
           <div class="photo-empty">
-            No raw.githubusercontent.com photos added yet for <strong>${branch}</strong> in <strong>Images / Slideshow</strong>. Add links under <strong>Image URL</strong> for this branch and they will appear automatically.
+            No raw.githubusercontent.com photos added yet for <strong>${escapeHtml(branch)}</strong> in <strong>Images / Slideshow</strong>. Add links under <strong>Image URL</strong> for this branch and they will appear automatically.
           </div>
         `;
       }
 
       detailsEl.innerHTML = `
         <p class="eyebrow">Selected Location</p>
-        <h3>${branch}</h3>
-        <p class="band-sub">${info.notes}</p>
+        <h3>${escapeHtml(branch)}</h3>
+        <p class="band-sub">${escapeHtml(info.notes)}</p>
         <ul class="branch-meta">
-          <li><strong>Location</strong>${info.area}</li>
-          <li><strong>Hours</strong>${info.hours}</li>
+          <li><strong>Location</strong>${escapeHtml(info.area)}</li>
+          <li><strong>Hours</strong>${escapeHtml(info.hours)}</li>
           <li><strong>Services</strong>All core salon &amp; beauty lounge categories available</li>
         </ul>
-        <button type="button" class="btn btn-primary" id="bookThisBranchBtn">Book at ${branch}</button>
+        <button type="button" class="btn btn-primary" id="bookThisBranchBtn">Book at ${escapeHtml(branch)}</button>
       `;
 
       document.getElementById('bookThisBranchBtn')?.addEventListener('click', () => {
@@ -954,8 +1057,8 @@
       if (!categories.includes(state.activeCategory)) state.activeCategory = 'All';
 
       filtersEl.innerHTML = categories.map((cat) => `
-        <button type="button" class="chip ${cat === state.activeCategory ? 'active' : ''}" data-category="${cat.replace(/"/g, '&quot;')}">
-          ${cat}
+        <button type="button" class="chip ${cat === state.activeCategory ? 'active' : ''}" data-category="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
         </button>
       `).join('');
 
@@ -980,19 +1083,32 @@
 
       groupsEl.innerHTML = Object.entries(grouped).map(([category, items]) => `
         <div>
-          <h3 class="category-title">${category}</h3>
+          <h3 class="category-title">${escapeHtml(category)}</h3>
           <ul class="service-list">
             ${items.map((srv) => {
               const name = getField(srv, ['Name', 'name', 'Service']);
               const price = getField(srv, ['Price', 'price']);
               const label = price ? `${name} (${price})` : name;
+              const isSelected = state.selectedServices.includes(label);
               return `
-                <li class="service-item">
-                  <div>
-                    <span class="service-name">${name}</span>
-                    <button type="button" class="service-book-link" data-service-label="${label.replace(/"/g, '&quot;')}">Select</button>
+                <li class="service-item ${isSelected ? 'is-selected' : ''}">
+                  <label class="service-check-label">
+                    <input
+                      type="checkbox"
+                      class="service-checkbox"
+                      data-service-label="${escapeHtml(label)}"
+                      ${isSelected ? 'checked' : ''}
+                    />
+                    <span>${escapeHtml(name)}</span>
+                  </label>
+                  <div class="service-right">
+                    <span class="service-price">${escapeHtml(price)}</span>
+                    <button
+                      type="button"
+                      class="service-toggle-btn"
+                      data-service-label="${escapeHtml(label)}"
+                    >${isSelected ? 'Added' : '+ Add'}</button>
                   </div>
-                  <span class="service-price">${price}</span>
                 </li>
               `;
             }).join('')}
@@ -1000,30 +1116,90 @@
         </div>
       `).join('');
 
-      groupsEl.querySelectorAll('.service-book-link').forEach((btn) => {
+      groupsEl.querySelectorAll('.service-checkbox').forEach((box) => {
+        box.addEventListener('change', () => {
+          setServiceSelection(box.dataset.serviceLabel, box.checked);
+        });
+      });
+
+      groupsEl.querySelectorAll('.service-toggle-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           toggleServiceSelection(btn.dataset.serviceLabel);
         });
       });
+
+      updateSelectionUI();
+    }
+
+    function setServiceSelection(label, checked) {
+      const exists = state.selectedServices.includes(label);
+      if (checked && !exists) {
+        state.selectedServices.push(label);
+      } else if (!checked && exists) {
+        state.selectedServices = state.selectedServices.filter((item) => item !== label);
+      }
+      syncSelectedServicesInput();
+      refreshServiceRowStates();
     }
 
     function toggleServiceSelection(label) {
-      const idx = state.selectedServices.indexOf(label);
-      if (idx >= 0) {
-        state.selectedServices.splice(idx, 1);
-      } else {
-        state.selectedServices.push(label);
+      const exists = state.selectedServices.includes(label);
+      setServiceSelection(label, !exists);
+    }
+
+    function refreshServiceRowStates() {
+      document.querySelectorAll('.service-item').forEach((row) => {
+        const box = row.querySelector('.service-checkbox');
+        const btn = row.querySelector('.service-toggle-btn');
+        if (!box) return;
+        const active = state.selectedServices.includes(box.dataset.serviceLabel);
+        box.checked = active;
+        row.classList.toggle('is-selected', active);
+        if (btn) btn.textContent = active ? 'Added' : '+ Add';
+      });
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      const count = state.selectedServices.length;
+      const summary = document.getElementById('selectedServicesSummary');
+      const tagsList = document.getElementById('selectedTagsList');
+      const countLabel = document.getElementById('menuSelectionCount');
+      const summaryCount = document.getElementById('summaryCount');
+      const headerCount = document.getElementById('headerSelectedCount');
+
+      if (countLabel) countLabel.textContent = `${count} ${count === 1 ? 'service' : 'services'} selected`;
+      if (summaryCount) summaryCount.textContent = String(count);
+      if (headerCount) headerCount.textContent = String(count);
+
+      if (summary) {
+        summary.textContent = count
+          ? state.selectedServices.join(', ')
+          : 'None selected yet (optional)';
       }
-      syncSelectedServicesInput();
+
+      if (tagsList) {
+        tagsList.innerHTML = state.selectedServices.map((srv) => `
+          <span class="selected-tag">
+            <span>${escapeHtml(srv)}</span>
+            <button type="button" aria-label="Remove ${escapeHtml(srv)}" data-remove-service="${escapeHtml(srv)}">×</button>
+          </span>
+        `).join('');
+
+        tagsList.querySelectorAll('button[data-remove-service]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setServiceSelection(btn.dataset.removeService, false);
+          });
+        });
+      }
     }
 
     function syncSelectedServicesInput() {
       const input = document.getElementById('bookingServices');
-      const summary = document.getElementById('selectedServicesSummary');
-      input.value = state.selectedServices.join(', ');
-      summary.textContent = state.selectedServices.length
-        ? state.selectedServices.join(', ')
-        : 'None selected yet (optional)';
+      if (input) {
+        input.value = state.selectedServices.join(', ');
+      }
+      updateSelectionUI();
     }
 
     function applyAnnouncements(rows) {
@@ -1036,6 +1212,12 @@
         document.getElementById('announcementText').textContent = ` — ${msg}`;
       }
     }
+
+    document.getElementById('clearServicesBtn').addEventListener('click', () => {
+      state.selectedServices = [];
+      syncSelectedServicesInput();
+      refreshServiceRowStates();
+    });
 
     document.getElementById('branchTabs').addEventListener('click', (e) => {
       const tab = e.target.closest('.tab-btn');
@@ -1064,9 +1246,7 @@
       state.selectedServices = raw
         ? raw.split(',').map((s) => s.trim()).filter(Boolean)
         : [];
-      document.getElementById('selectedServicesSummary').textContent = state.selectedServices.length
-        ? state.selectedServices.join(', ')
-        : 'None selected yet (optional)';
+      refreshServiceRowStates();
     });
 
     document.getElementById('bookingForm').addEventListener('submit', async (e) => {
@@ -1074,15 +1254,18 @@
       const statusEl = document.getElementById('bookingStatus');
       const submitBtn = document.getElementById('submitBookingBtn');
 
+      const combinedServices = document.getElementById('bookingServices').value.trim()
+        || (state.selectedServices.length ? state.selectedServices.join(', ') : 'Any Available');
+
       const payload = {
         branch: document.getElementById('bookingBranch').value,
         date: document.getElementById('bookingDate').value,
         name: document.getElementById('bookingName').value.trim(),
         phone: document.getElementById('bookingPhone').value.trim(),
         time: document.getElementById('bookingTime').value.trim(),
-        services: document.getElementById('bookingServices').value.trim() || 'Any Available',
+        services: combinedServices,
         notes: document.getElementById('bookingNotes').value.trim(),
-        source: 'MK Nail Salon & Beauty Lounge Website'
+        source: 'MK Nail Salon & Beauty Lounge v5.1'
       };
 
       submitBtn.disabled = true;
@@ -1098,16 +1281,17 @@
         });
 
         statusEl.className = 'status-msg ok';
-        statusEl.textContent = `Booking request submitted for ${payload.branch}. We have logged your inquiry.`;
+        statusEl.textContent = `Combined booking request submitted for ${payload.branch} (${combinedServices}).`;
         e.target.reset();
         state.selectedServices = [];
         syncSelectedServicesInput();
+        refreshServiceRowStates();
       } catch (err) {
         statusEl.className = 'status-msg err';
         statusEl.textContent = 'Could not send booking request right now. Please try again.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Booking Request';
+        submitBtn.textContent = 'Submit Combined Booking Request';
       }
     });
 
