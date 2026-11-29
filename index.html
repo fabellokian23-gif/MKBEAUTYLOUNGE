@@ -3,36 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MK Nail Salon &amp; Beauty Lounge — 5 Years of Beauty (v5.4)</title>
+  <title>MK Nail Salon &amp; Beauty Lounge · 5 Years of Beauty</title>
 
-  <!-- Fonts: Cormorant Garamond (editorial serif display) + Plus Jakarta Sans (clean UI/body) -->
+  <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean UI sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            blush: '#FDF8F6',
-            petal: '#F7ECE8',
-            rosewood: '#7A3548',
-            berry: '#5A2333',
-            gold: '#B5894C',
-            goldlight: '#E6D2B5',
-            ink: '#24191D',
-            muted: '#66555C',
+            blush: '#fbf6f4',
+            petal: '#f5eae6',
+            rosewood: '#7a3548',
+            berry: '#5b2233',
+            gold: '#a67c37',
+            ink: '#24191c',
+            muted: '#69585d',
           },
         },
       },
@@ -40,530 +38,341 @@
   </script>
 
   <style>
-    :root {
-      --bg-blush: #fdf8f6;
-      --bg-petal: #f7ece8;
-      --accent-rose: #7a3548;
-      --accent-berry: #5a2333;
-      --accent-gold: #b5894c;
-      --text-ink: #24191d;
-      --text-muted: #66555c;
-      --hairline: rgba(122, 53, 72, 0.14);
-    }
-
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-blush);
-      color: var(--text-ink);
     }
 
     body {
-      background-color: var(--bg-blush);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      background-color: #fbf6f4;
+      color: #24191c;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .logo-circle-frame {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(181, 137, 76, 0.65);
-      box-shadow: 0 4px 14px rgba(122, 53, 72, 0.12);
-      background-color: #f7ece8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo-circle-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
+    /* Editorial hairline rules */
     .editorial-rule {
-      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid rgba(122, 53, 72, 0.16);
     }
 
-    /* Strong feathered edge effect around cover slideshow window (PC & Mobile) */
-    .feathered-slideshow-wrap {
-      position: relative;
-      border-radius: 28px;
-      background-color: var(--bg-blush);
-      padding: 6px;
+    /* Smooth accordion drawer for expandable service rows */
+    .service-detail-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
     }
-
-    .feathered-slideshow-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 24px;
+    .service-text-row.expanded .service-detail-drawer {
+      grid-template-rows: 1fr;
+    }
+    .service-detail-drawer > div {
       overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
     }
 
-    .feathered-vignette-ring {
+    /* Dual-layer smooth opacity crossfade for slideshows */
+    .crossfade-layer {
+      transition: opacity 0.7s ease-in-out;
+      will-change: opacity;
+    }
+
+    /* Feathered Cover Slide Frame (`COVER-SLIDE`) */
+    .cover-slide-frame {
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: #f5eae6;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 18px 40px -24px rgba(122, 53, 72, 0.35);
+    }
+    .cover-slide-feather {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(to right, rgba(253, 248, 246, 0.72) 0%, rgba(253, 248, 246, 0) 14%, rgba(253, 248, 246, 0) 86%, rgba(253, 248, 246, 0.72) 100%),
-        linear-gradient(to bottom, rgba(253, 248, 246, 0.65) 0%, rgba(253, 248, 246, 0) 14%, rgba(253, 248, 246, 0) 84%, rgba(253, 248, 246, 0.88) 100%);
+        radial-gradient(circle at center, transparent 58%, rgba(251, 246, 244, 0.72) 100%),
+        linear-gradient(to bottom, rgba(251, 246, 244, 0.22) 0%, transparent 18%, transparent 78%, rgba(251, 246, 244, 0.85) 100%);
     }
 
-    .nav-dropdown-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 0;
-      min-width: 245px;
-      background: #fffdfb;
-      border: 1px solid rgba(122, 53, 72, 0.16);
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(36, 25, 29, 0.11);
-      padding: 8px;
-      z-index: 60;
-    }
-
-    .nav-dropdown.open .nav-dropdown-panel {
-      display: block;
-      animation: fadeSlideDown 0.18s ease-out;
-    }
-
-    @keyframes fadeSlideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
+    /* Wide 21:9 Horizontal Staff Hero Container (`STAFF-HERO`) */
     .staff-hero-slideshow {
       position: relative;
       width: 100%;
-      height: 25vh;
+      aspect-ratio: 21 / 9;
       min-height: 220px;
-      max-height: 265px;
+      max-height: 460px;
       overflow: hidden;
-      background-color: #f4e8e4;
+      border-radius: 1.25rem;
+      background: #f5eae6;
     }
-
     .staff-hero-feather {
       position: absolute;
-      inset: auto 0 0 0;
-      height: 68%;
-      background: linear-gradient(
-        to bottom,
-        rgba(253, 248, 246, 0) 0%,
-        rgba(253, 248, 246, 0.65) 55%,
-        rgba(253, 248, 246, 1) 100%
-      );
+      inset: 0;
       pointer-events: none;
-      z-index: 10;
+      background:
+        radial-gradient(circle at center, transparent 62%, rgba(251, 246, 244, 0.55) 100%),
+        linear-gradient(to bottom, transparent 65%, rgba(251, 246, 244, 0.92) 100%);
     }
 
-    .service-text-row {
-      border-bottom: 1px solid rgba(122, 53, 72, 0.14);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+    /* Header dropdown menu */
+    .nav-dropdown-panel {
+      display: none;
+    }
+    .nav-dropdown.open .nav-dropdown-panel {
+      display: block;
     }
 
-    .service-text-row:hover {
-      background-color: rgba(247, 236, 232, 0.55);
-    }
-
-    .service-detail-drawer {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.28s ease;
-    }
-
-    .service-text-row.expanded .service-detail-drawer {
-      max-height: 900px;
-      opacity: 1;
-    }
-
-    .slide-fade {
-      animation: slideFadeIn 0.45s ease;
-    }
-
-    @keyframes slideFadeIn {
-      from {
-        opacity: 0.35;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
+    /* Clean editorial form inputs */
     .editorial-input {
       width: 100%;
-      background: rgba(255, 253, 251, 0.9);
+      background-color: #ffffff;
       border: 1px solid rgba(122, 53, 72, 0.22);
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      color: var(--text-ink);
-      font-size: 0.95rem;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.925rem;
+      color: #24191c;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
     .editorial-input:focus {
       outline: none;
-      border-color: var(--accent-rose);
-      box-shadow: 0 0 0 3px rgba(122, 53, 72, 0.1);
+      border-color: #7a3548;
+      box-shadow: 0 0 0 3px rgba(122, 53, 72, 0.12);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-rosewood/15 selection:text-berry">
+<body class="min-h-screen flex flex-col selection:bg-rosewood selection:text-white">
 
-  <!-- TOP NAVIGATION HEADER (`TOPBAR`) -->
-  <header id="site-header" class="sticky top-0 z-50 bg-blush/95 backdrop-blur-md border-b border-rosewood/15">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+  <!-- TOP NAVIGATION BAR (`TOPBAR`) -->
+  <header class="sticky top-0 z-40 bg-blush/95 backdrop-blur-md editorial-rule">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
-        <!-- Top-Left Brand Identity -->
-        <div class="flex items-center gap-3.5 min-w-0">
+      <!-- Left: Brand Identity + Active Location -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onclick="navigateToView('cover')"
+          class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0"
+        >
+          <img
+            id="header-logo-img"
+            src="https://placehold.co/240x240/e91e8c/ffd56b?text=MK"
+            alt="MK Nail Salon & Beauty Lounge logo"
+            class="w-9 h-9 rounded-full object-cover border border-rosewood/20 shrink-0"
+            onerror="this.onerror=null;this.src='https://placehold.co/240x240/e91e8c/ffd56b?text=MK';"
+          />
+          <div class="truncate">
+            <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-ink group-hover:text-rosewood transition-colors block leading-none truncate">
+              MK Nail Salon &amp; Beauty Lounge
+            </span>
+            <span id="header-active-location" class="text-[11px] uppercase tracking-[0.14em] text-gold font-semibold block mt-0.5 truncate">
+              5 Years of Beauty · Kiko Branch
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right: Clean Navigation Items -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 shrink-0">
+
+        <!-- 1. Services Dropdown -->
+        <div id="nav-dropdown-services" class="nav-dropdown relative">
           <button
             type="button"
-            onclick="navigateToView('cover')"
-            class="logo-circle-frame shrink-0 focus:outline-none focus:ring-2 focus:ring-gold"
-            aria-label="MK Nail Salon & Beauty Lounge Cover Page"
+            onclick="toggleDropdown('nav-dropdown-services', event)"
+            aria-expanded="false"
+            class="px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-ink hover:text-rosewood hover:bg-petal/70 transition-colors inline-flex items-center gap-1"
           >
-            <img
-              id="header-logo-img"
-              src="https://placehold.co/240x240/e91e8c/ffd56b?text=MK"
-              alt="MK Nail Salon & Beauty Lounge Circular Emblem"
-              onerror="this.onerror=null;this.src='https://placehold.co/240x240/f7ece8/7a3548?text=MK';"
-            />
+            <span>Services</span>
+            <span class="text-[10px] opacity-70">▾</span>
           </button>
-
-          <div class="min-w-0">
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <button
-                type="button"
-                onclick="navigateToView('cover')"
-                class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-ink hover:text-rosewood transition-colors text-left"
-              >
-                MK Nail Salon
-              </button>
-              <span class="font-editorial italic text-sm sm:text-base text-muted hidden sm:inline">
-                &amp; Beauty Lounge
-              </span>
-            </div>
-            <p
-              id="header-active-location"
-              class="text-xs sm:text-[13px] font-semibold tracking-wide text-rosewood truncate mt-0.5"
-            >
-              5 Years of Beauty · Kiko Branch
-            </p>
-          </div>
+          <div
+            id="services-dropdown-list"
+            class="nav-dropdown-panel absolute right-0 mt-2 w-60 rounded-2xl bg-[#fffdfb] border border-rosewood/15 shadow-xl p-1.5 z-50 text-sm"
+          ></div>
         </div>
 
-        <!-- Top Navigation Controls -->
-        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-sm">
-
+        <!-- 2. Locations Dropdown -->
+        <div id="nav-dropdown-locations" class="nav-dropdown relative">
           <button
             type="button"
-            onclick="navigateToView('cover')"
-            class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors"
+            onclick="toggleDropdown('nav-dropdown-locations', event)"
+            aria-expanded="false"
+            class="px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-ink hover:text-rosewood hover:bg-petal/70 transition-colors inline-flex items-center gap-1"
           >
-            Cover page
+            <span>Locations</span>
+            <span class="text-[10px] opacity-70">▾</span>
           </button>
+          <div
+            id="locations-dropdown-list"
+            class="nav-dropdown-panel absolute right-0 mt-2 w-72 rounded-2xl bg-[#fffdfb] border border-rosewood/15 shadow-xl p-1.5 z-50 text-sm"
+          ></div>
+        </div>
 
-          <div id="dropdown-services" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-services', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>Services</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="services-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
-          </div>
+        <!-- 3. FAQ Direct Link -->
+        <button
+          type="button"
+          onclick="navigateToView('faq')"
+          class="px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-ink hover:text-rosewood hover:bg-petal/70 transition-colors"
+        >
+          FAQ
+        </button>
 
-          <div id="dropdown-locations" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-locations', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>Locations</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="locations-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
-          </div>
-
-          <div id="dropdown-staff" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-staff', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>Staff</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="staff-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
-          </div>
-
-          <div id="dropdown-faq" class="nav-dropdown relative">
-            <button
-              type="button"
-              onclick="toggleDropdown('dropdown-faq', event)"
-              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
-              aria-expanded="false"
-            >
-              <span>FAQ</span>
-              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div class="nav-dropdown-panel" role="menu">
-              <button
-                type="button"
-                onclick="navigateToView('faq')"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
-              >
-                Frequently Asked Questions
-              </button>
-              <button
-                type="button"
-                onclick="openMkBotChat()"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
-              >
-                Ask MK Bot
-              </button>
-              <a
-                href="tel:0285704104"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors font-medium block"
-              >
-                Call Landline: 02 8570 4104
-              </a>
-            </div>
-          </div>
-
+        <!-- 4. Staff Dropdown -->
+        <div id="nav-dropdown-staff" class="nav-dropdown relative">
           <button
             type="button"
-            onclick="navigateToView('booking')"
-            class="px-4 py-2 rounded-full font-semibold bg-rosewood text-white hover:bg-berry transition-colors shadow-sm"
+            onclick="toggleDropdown('nav-dropdown-staff', event)"
+            aria-expanded="false"
+            class="px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-ink hover:text-rosewood hover:bg-petal/70 transition-colors inline-flex items-center gap-1"
           >
-            Book/Inquire Now
+            <span>Staff</span>
+            <span class="text-[10px] opacity-70">▾</span>
           </button>
+          <div
+            id="staff-dropdown-list"
+            class="nav-dropdown-panel absolute right-0 mt-2 w-56 rounded-2xl bg-[#fffdfb] border border-rosewood/15 shadow-xl p-1.5 z-50 text-sm"
+          ></div>
+        </div>
 
-        </nav>
-      </div>
+        <!-- 5. Primary CTA: Book/Inquire Now -->
+        <button
+          type="button"
+          onclick="navigateToView('booking')"
+          class="ml-1 px-3.5 sm:px-4 py-2 rounded-full bg-rosewood text-white text-xs sm:text-sm font-semibold hover:bg-berry transition-colors shadow-sm"
+        >
+          Book/Inquire Now
+        </button>
+
+      </nav>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main id="main-content" class="flex-1">
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1">
 
-    <!-- VIEW 1: COVER PAGE -->
-    <section id="view-cover" class="page-view py-10 sm:py-14">
+    <!-- VIEW 1: EDITORIAL COVER PAGE (`COVER-SPOTLIGHT` + `COVER-SLIDE` + Salon Work Strip) -->
+    <section id="view-cover" class="page-view py-10 sm:py-14 lg:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 editorial-rule">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              5 Years Running · Cover Page
-            </p>
-            <h2 class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-0.5">
-              Cover Page &amp; Featured Highlights
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-muted">
-            5 Years in Business · Call/Text <span class="font-semibold text-ink">(0921) 712 3000</span>
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-          <!-- `COVER-HERO`, `COVER-SPOTLIGHT`, `COVER-SOURCES` -->
-          <div class="lg:col-span-7 space-y-7">
-            <div>
-              <p class="text-xs uppercase tracking-[0.22em] text-rosewood font-semibold mb-3">
-                5 Years of Beauty &amp; Care
-              </p>
-              <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.03] tracking-tight text-ink">
-                MK Nail Salon &amp; Beauty Lounge
-              </h1>
-              <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                Celebrating 5 years of nail artistry, lash extensions, waxing, hair care, skincare, packages, and beauty lounge treatments.
-              </p>
+          <!-- Left Column: Editorial Headline, 5-Year Anniversary & Announcements (`COVER-SPOTLIGHT`) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-petal border border-rosewood/20 text-rosewood text-xs font-semibold tracking-wide">
+              <span>5 YEARS OF BEAUTY &amp; CARE</span>
+              <span>·</span>
+              <span>WALK-INS WELCOME DAILY</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <h1 class="font-editorial text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.06]">
+              MK Nail Salon &amp; Beauty Lounge
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              Celebrating 5 years of nail care, lash extensions, waxing, hair treatments, skincare, and beauty lounge relaxation across Kiko Branch, Main Branch, and Main (Taas) Branch in Caloocan.
+            </p>
+
+            <!-- Primary Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onclick="navigateToView('booking')"
-                class="px-6 py-3 rounded-full bg-rosewood text-white font-semibold text-sm hover:bg-berry transition-colors shadow-sm"
+                class="px-6 py-3 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors shadow-sm"
               >
                 Book/Inquire Now
               </button>
-              <a
-                href="https://www.facebook.com/MKNailSalon"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="openGroupPagePopup(event, { context: 'VIP Glam Pass · ₱749' })"
-                class="px-5 py-3 rounded-full border border-rosewood/30 text-rosewood font-semibold text-sm hover:bg-petal transition-colors inline-flex items-center justify-center"
-              >
-                VIP Glam Pass · ₱749
-              </a>
               <button
                 type="button"
                 onclick="openServiceCategory('Nails')"
-                class="px-5 py-3 rounded-full text-ink font-medium text-sm hover:bg-petal/70 transition-colors"
+                class="px-5 py-3 rounded-full border border-rosewood/30 text-rosewood text-sm font-semibold hover:bg-petal transition-colors"
               >
                 Explore Services
               </button>
+              <button
+                type="button"
+                onclick="openGroupPagePopup($event, 'VIP Glam Pass · ₱749')"
+                class="px-5 py-3 rounded-full bg-petal text-ink text-sm font-semibold hover:bg-rosewood/15 transition-colors"
+              >
+                VIP Glam Pass · ₱749
+              </button>
             </div>
 
-            <div class="pt-6 editorial-rule space-y-6">
-              <!-- Attention-Getter Announcements (`COVER-SPOTLIGHT`) -->
-              <div class="rounded-2xl border-2 border-rosewood/30 bg-petal/90 p-5 sm:p-6 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-rosewood text-white text-[11px] uppercase tracking-[0.18em] font-bold">
-                    Spotlight · 5th Year &amp; Promos
-                  </span>
-                  <span class="text-xs font-bold text-rosewood">
-                    VIP Glam Pass Now ₱749 (From ₱1,500)
-                  </span>
-                </div>
-                <ul id="cover-announcements-list" class="space-y-4 text-sm sm:text-base text-ink"></ul>
-              </div>
+            <!-- Announcements & 5th Year Spotlight (`COVER-SPOTLIGHT`) -->
+            <div class="pt-4 editorial-rule pb-6">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-3">
+                Spotlight · 5th Year &amp; Promos
+              </p>
+              <ul id="cover-announcements-list" class="space-y-3 text-sm sm:text-base text-ink/90"></ul>
+            </div>
 
-              <!-- Pages & Other Sources (`COVER-SOURCES`) -->
-              <div class="pt-5 editorial-rule space-y-3">
-                <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-                  Pages &amp; Other Sources
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                  <a
-                    href="https://www.facebook.com/MKNailSalon"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-rosewood block">Facebook Page</span>
-                    <span class="text-xs text-muted">facebook.com/MKNailSalon</span>
-                  </a>
-                  <a
-                    href="tel:09217123000"
-                    class="rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-ink block">Mobile Line</span>
-                    <span class="text-xs text-muted">(0921) 712 3000</span>
-                  </a>
-                  <a
-                    href="tel:0285704104"
-                    class="rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-ink block">Salon Landline</span>
-                    <span class="text-xs text-muted">02 8570 4104</span>
-                  </a>
-                  <button
-                    type="button"
-                    onclick="navigateToView('services')"
-                    class="text-left rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-ink block">Services &amp; Pricelist</span>
-                    <span class="text-xs text-muted">Browse categories &amp; rates</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="navigateToView('faq')"
-                    class="text-left rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-ink block">FAQ &amp; Promos Guide</span>
-                    <span class="text-xs text-muted">Hours, packages &amp; discounts</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="navigateToView('staff')"
-                    class="text-left rounded-xl border border-rosewood/20 bg-[#fffdfb] px-4 py-3 hover:bg-petal transition-colors block"
-                  >
-                    <span class="font-semibold text-ink block">Staff Directory</span>
-                    <span class="text-xs text-muted">Meet our salon specialists</span>
-                  </button>
-                </div>
+            <!-- Quick Branch & Contact Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 text-sm">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Kiko Branch</p>
+                <p class="font-medium text-ink mt-0.5">6352 Sampaloc, Caloocan</p>
+                <p class="text-xs text-muted">Daily 9:00 AM – 8:00 PM</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Main &amp; Taas</p>
+                <p class="font-medium text-ink mt-0.5">Langit Rd, Caloocan</p>
+                <p class="text-xs text-muted">Daily 10:00 AM – 8:00 PM</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Direct Lines</p>
+                <p class="font-medium text-ink mt-0.5">(0921) 712 3000</p>
+                <p class="text-xs text-muted">Landline 02 8570 4104</p>
               </div>
             </div>
           </div>
 
-          <!-- Feathered Clickable Cover Slideshow (`COVER-SLIDE`) -->
+          <!-- Right Column: Feathered Clickable Cover Slideshow (`COVER-SLIDE`) -->
           <div class="lg:col-span-5">
-            <div
-              class="feathered-slideshow-wrap cursor-pointer group"
-              onclick="handleCoverSlideClick()"
-              title="Click to view this highlight"
-              role="button"
-              tabindex="0"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleCoverSlideClick();}"
-            >
-              <div class="feathered-slideshow-inner aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
-                <img
-                  id="cover-slide-img"
-                  src="https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner"
-                  alt="Featured Promo Banner"
-                  class="w-full h-full object-cover slide-fade group-hover:scale-[1.02] transition-transform duration-500"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
-                />
-                <div class="feathered-vignette-ring" aria-hidden="true"></div>
-                <span
-                  id="cover-slide-label"
-                  class="absolute top-4 right-4 z-10 font-sans text-xs sm:text-sm font-bold tracking-wide text-ink bg-white/85 px-3 py-1 rounded-full shadow-sm"
-                >
-                  Featured Promo Banner
-                </span>
-              </div>
+            <div class="cover-slide-frame cursor-pointer group" onclick="handleCoverSlideClick()">
+              <img
+                id="cover-slide-img-a"
+                src="https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner"
+                alt="Featured Promo Banner"
+                class="crossfade-layer opacity-100 absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
+              />
+              <img
+                id="cover-slide-img-b"
+                src=""
+                alt=""
+                class="crossfade-layer opacity-0 absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
+              />
+              <div class="cover-slide-feather" aria-hidden="true"></div>
             </div>
 
-            <div class="mt-4 flex items-center justify-between gap-4">
-              <div>
-                <p id="cover-slide-caption" class="text-sm text-muted">
-                  Featured Promo Banner · MK Nail Salon &amp; Beauty Lounge.
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p id="cover-slide-label" class="font-editorial text-xl font-semibold text-ink truncate">
+                  Featured Promo Banner
                 </p>
-                <p id="cover-slide-action-hint" class="text-xs font-semibold text-rosewood mt-0.5">
-                  Click image to open VIP Glam Pass &amp; Promos →
+                <p id="cover-slide-caption" class="text-xs text-muted truncate">
+                  VIP Glam Pass now ₱749 (from ₱1,500) celebrating 5 years!
                 </p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onclick="event.stopPropagation(); prevCoverSlide();"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
+                  onclick="handleCoverSlideClick()"
+                  id="cover-slide-action-hint"
+                  class="text-[11px] font-semibold text-rosewood hover:underline mt-0.5 inline-block text-left"
                 >
-                  Prev
+                  Click image for VIP Glam Pass &amp; promo details →
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="prevCoverSlide()"
+                  aria-label="Previous cover slide"
+                  class="w-9 h-9 rounded-full border border-rosewood/25 bg-[#fffdfb] text-ink hover:bg-petal transition-colors text-sm font-semibold"
+                >
+                  ←
                 </button>
                 <button
                   type="button"
-                  onclick="event.stopPropagation(); nextCoverSlide();"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
+                  onclick="nextCoverSlide()"
+                  aria-label="Next cover slide"
+                  class="w-9 h-9 rounded-full border border-rosewood/25 bg-[#fffdfb] text-ink hover:bg-petal transition-colors text-sm font-semibold"
                 >
-                  Next
+                  →
                 </button>
               </div>
             </div>
@@ -571,15 +380,15 @@
 
         </div>
 
-        <!-- Real Salon Work Gallery Strip (`Type = Gallery` in Images / Slideshow) -->
-        <div id="cover-gallery-section" class="mt-12 pt-8 editorial-rule space-y-4">
-          <div class="flex flex-wrap items-end justify-between gap-2">
+        <!-- Real Salon Work Strip on Cover Page -->
+        <div class="mt-14 pt-8 editorial-rule">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
               <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-                Real Salon Work
+                Real Salon Work &amp; Finishes
               </p>
               <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-0.5">
-                Recent Nails, Lashes &amp; Lounge Looks
+                Signature Looks Across Our Branches
               </h2>
             </div>
             <button
@@ -587,173 +396,176 @@
               onclick="navigateToView('booking')"
               class="text-xs sm:text-sm font-semibold text-rosewood hover:underline"
             >
-              Book a look like this →
+              Book a session →
             </button>
           </div>
-          <div id="cover-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+          <div id="cover-gallery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
         </div>
-
       </div>
     </section>
 
-    <!-- VIEW 2: SERVICES CATEGORY VIEW (`SVC-TABS` + `SVC-LIST`) -->
+    <!-- VIEW 2: SERVICES DIRECTORY VIEW (`SVC-TABS` + `SVC-LIST`) -->
     <section id="view-services" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="pb-5 mb-6 editorial-rule flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
+        <div class="pb-6 mb-6 editorial-rule">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <p id="services-directory-path" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              Directory · Services
+              Directory · Services / Nails
             </p>
-            <h1 id="services-category-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
-              Nails
-            </h1>
-            <p id="services-category-subtitle" class="mt-2 text-sm sm:text-base text-muted">
-              Select any service below to view details, or add multiple services to include in one booking.
-            </p>
+            <div class="flex items-center gap-2.5">
+              <span id="services-multi-count" class="text-xs font-semibold text-rosewood">
+                0 services selected
+              </span>
+              <button
+                type="button"
+                onclick="proceedWithSelectedServices()"
+                class="px-4 py-1.5 rounded-full bg-rosewood text-white text-xs font-semibold hover:bg-berry transition-colors"
+              >
+                Continue to Booking →
+              </button>
+            </div>
           </div>
 
-          <div class="flex items-center gap-3 shrink-0">
-            <span id="services-multi-count" class="text-xs font-semibold text-rosewood">0 services selected</span>
-            <button
-              type="button"
-              onclick="proceedWithSelectedServices()"
-              class="px-5 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
-            >
-              Book/Inquire now
-            </button>
-          </div>
-        </div>
+          <h1 id="services-category-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-2">
+            Nails
+          </h1>
+          <p id="services-category-subtitle" class="mt-2 text-sm sm:text-base text-muted">
+            Manicure, pedicure, footspa, gel polish, and sculpted extensions.
+          </p>
 
-        <div id="services-category-tabs" class="flex flex-wrap gap-2 pb-4 mb-4 editorial-rule"></div>
+          <!-- Category Switcher Pills (`SVC-TABS`) -->
+          <div id="services-category-tabs" class="mt-5 flex flex-wrap gap-2"></div>
 
-        <!-- Search & Active Branch Filter in `SVC-LIST` -->
-        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <input
-            id="services-search-input"
-            type="search"
-            oninput="handleServiceSearchChange(this.value)"
-            placeholder="Search service name, price, or category..."
-            class="editorial-input py-2.5 text-sm sm:max-w-sm"
-          />
-          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink cursor-pointer">
+          <!-- Search & Active Branch Filter in `SVC-LIST` -->
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <input
-              id="services-branch-filter"
-              type="checkbox"
-              onchange="handleBranchFilterChange(this.checked)"
-              class="rounded border-rosewood/30 text-rosewood focus:ring-rosewood"
+              id="services-search-input"
+              type="search"
+              oninput="handleServiceSearchChange(this.value)"
+              placeholder="Search service or price..."
+              class="editorial-input py-2 text-sm sm:max-w-xs"
             />
-            <span>Available at <span id="services-filter-branch-label" class="font-semibold text-rosewood">Kiko Branch</span></span>
-          </label>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink cursor-pointer">
+              <input
+                id="services-branch-filter"
+                type="checkbox"
+                onchange="handleBranchFilterChange(this.checked)"
+                class="rounded border-rosewood/30 text-rosewood focus:ring-rosewood"
+              />
+              <span>Available at <span id="services-filter-branch-label" class="font-semibold text-rosewood">Kiko Branch</span></span>
+            </label>
+          </div>
         </div>
 
+        <!-- Clean Text Service Rows (`SVC-LIST`) -->
         <div id="services-text-list" class="divide-y divide-rosewood/15"></div>
 
       </div>
     </section>
 
-    <!-- VIEW 3: LOCATIONS VIEW (`LOC-PILLS` + `LOC-SLIDE` + `LOC-INFO`) -->
+    <!-- VIEW 3: LOCATIONS DIRECTORY VIEW (`LOC-SLIDE` + Branch Info) -->
     <section id="view-locations" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="pb-5 mb-8 editorial-rule flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-              Directory · Locations
-            </p>
-            <h1 id="location-directory-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">
+        <div class="pb-6 mb-8 editorial-rule">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+            Directory · Locations
+          </p>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-4">
+            <h1 id="location-directory-title" class="font-editorial text-4xl sm:text-5xl font-semibold text-ink">
               Kiko Branch
             </h1>
+            <div id="location-branch-pills" class="flex flex-wrap gap-2"></div>
           </div>
-
-          <div id="location-branch-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          <div class="lg:col-span-6">
+          <!-- Left: Branch Interior Slideshow (`LOC-SLIDE`) -->
+          <div class="lg:col-span-7">
             <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[16/10]">
               <img
-                id="location-slide-img"
-                src="https://placehold.co/960x600/f7ece8/7a3548?text=Kiko+Branch+Interior+1"
-                alt="Selected Branch Slideshow"
-                class="w-full h-full object-cover slide-fade"
+                id="location-slide-img-a"
+                src="https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/LOCS/KIKO/905198326_1131437509642200_8374072868839652539_n.jpg"
+                alt="MK Nail Salon branch interior"
+                class="crossfade-layer opacity-100 absolute inset-0 w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x600/f7ece8/7a3548?text=MK+Nail+Salon+Branch';"
+              />
+              <img
+                id="location-slide-img-b"
+                src=""
+                alt=""
+                class="crossfade-layer opacity-0 absolute inset-0 w-full h-full object-cover"
                 onerror="this.onerror=null;this.src='https://placehold.co/960x600/f7ece8/7a3548?text=MK+Nail+Salon+Branch';"
               />
             </div>
-            <div class="mt-3.5 flex items-center justify-between gap-4">
-              <p id="location-slide-caption" class="text-sm text-muted">
-                Kiko Branch Interior 1
-              </p>
+
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <p id="location-slide-caption" class="text-xs sm:text-sm text-muted"></p>
               <div class="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onclick="prevLocationSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
+                  class="px-3.5 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
                 >
-                  Prev Photo
+                  Prev
                 </button>
                 <button
                   type="button"
                   onclick="nextLocationSlide()"
-                  class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
+                  class="px-3.5 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
                 >
-                  Next Photo
+                  Next
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6 space-y-5">
+          <!-- Right: Branch Details -->
+          <div class="lg:col-span-5 space-y-5">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-rosewood font-semibold">
-                Selected Branch Address
+              <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Address</p>
+              <p id="location-detail-address" class="text-base font-medium text-ink mt-1"></p>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Landmark &amp; Pin Tip</p>
+              <p id="location-detail-landmark" class="text-sm text-muted mt-1 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Operating Hours</p>
+              <p id="location-detail-hours" class="text-sm font-medium text-ink mt-1"></p>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Contact &amp; Payments</p>
+              <p class="text-sm text-ink mt-1">
+                Mobile: <span class="font-semibold">(0921) 712 3000</span> · Landline: <span class="font-semibold">02 8570 4104</span>
               </p>
-              <p id="location-detail-address" class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-1">
-                6352 Sampaloc, Caloocan, 1422 Metro Manila
-              </p>
-              <p id="location-detail-landmark" class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
-                1st Floor, Caroline Building, Kiko Palengke, Camarin, beside Lotto outlet; Waze/Grab/pin: MK Nail Salon or MK Beauty Lounge &amp; Aesthetics.
+              <p class="text-xs text-muted mt-1">
+                Accepts BancNet, VISA, Mastercard, American Express, QR Ph, and cash.
               </p>
             </div>
 
-            <div class="pt-4 editorial-rule grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Operating Hours
-                </p>
-                <p id="location-detail-hours" class="mt-1 font-semibold text-ink">
-                  Open daily 9:00 AM to 8:00 PM, Monday to Sunday
-                </p>
-              </div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
-                  Contact &amp; Walk-Ins
-                </p>
-                <p class="mt-1 font-semibold text-ink">
-                  (0921) 712 3000
-                </p>
-                <p class="text-xs text-muted mt-0.5">Walk-ins welcome · Card &amp; QR Ph accepted</p>
-              </div>
-            </div>
-
-            <div class="pt-4 editorial-rule flex flex-wrap items-center gap-3">
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="bookSelectedLocation()"
+                class="px-6 py-2.5 rounded-full bg-rosewood text-white text-sm font-semibold hover:bg-berry transition-colors"
+              >
+                Book/Inquire at This Branch
+              </button>
               <a
                 id="location-maps-link"
                 href="https://maps.google.com/?q=6352+Sampaloc+Caloocan+1422+Metro+Manila"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-5 py-2.5 rounded-full border border-rosewood/35 text-rosewood font-semibold text-sm hover:bg-petal transition-colors"
+                class="px-4 py-2.5 rounded-full border border-rosewood/25 text-xs sm:text-sm font-semibold text-rosewood hover:bg-petal transition-colors"
               >
-                Open Google Maps Pin
+                Open in Maps ↗
               </a>
-              <button
-                type="button"
-                onclick="bookSelectedLocation()"
-                class="px-6 py-2.5 rounded-full bg-rosewood text-white font-semibold text-sm hover:bg-berry transition-colors"
-              >
-                Book/Inquire This Branch
-              </button>
             </div>
           </div>
 
@@ -763,9 +575,9 @@
 
     <!-- VIEW 4: FAQ VIEW (`FAQ-LIST`) -->
     <section id="view-faq" class="page-view hidden py-10 sm:py-14">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
-        <div class="pb-5 mb-8 editorial-rule flex flex-wrap items-end justify-between gap-4">
+        <div class="pb-6 editorial-rule flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
               5 Years of Service · FAQ
@@ -812,18 +624,30 @@
         </p>
       </div>
 
-      <div class="staff-hero-slideshow">
-        <img
-          id="staff-hero-slide-img"
-          src="https://placehold.co/1600x450/f7ece8/7a3548?text=MK+Nail+Salon+%26+Beauty+Lounge+Team"
-          alt="MK Nail Salon Staff Slideshow"
-          class="w-full h-full object-cover slide-fade"
-          onerror="this.onerror=null;this.src='https://placehold.co/1600x450/f7ece8/7a3548?text=MK+Staff+Showcase';"
-        />
-        <div class="staff-hero-feather" aria-hidden="true"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="staff-hero-slideshow shadow-sm">
+          <img
+            id="staff-hero-slide-img-a"
+            src="https://placehold.co/1600x685/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY"
+            alt="MK Nail Salon Staff Slideshow"
+            class="crossfade-layer opacity-100 absolute inset-0 w-full h-full object-cover object-center"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase';"
+          />
+          <img
+            id="staff-hero-slide-img-b"
+            src=""
+            alt=""
+            class="crossfade-layer opacity-0 absolute inset-0 w-full h-full object-cover object-center"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase';"
+          />
+          <div class="staff-hero-feather" aria-hidden="true"></div>
+        </div>
+        <p id="staff-hero-caption" class="mt-2.5 text-xs sm:text-sm text-muted">
+          MK Nail Salon &amp; Beauty Lounge — 5 Years of Skilled Nail Artists &amp; Beauty Specialists
+        </p>
       </div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-20">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-rosewood/15">
           <div>
             <h1 id="staff-view-title" class="font-editorial text-4xl sm:text-5xl font-bold tracking-wide text-ink uppercase">
@@ -894,10 +718,17 @@
 
             <div class="relative rounded-2xl overflow-hidden bg-petal aspect-[16/10]">
               <img
-                id="booking-branch-slide-img"
+                id="booking-branch-slide-img-a"
                 src="https://placehold.co/800x500/f7ece8/7a3548?text=Selected+Branch"
                 alt="Booking Selected Branch Slideshow"
-                class="w-full h-full object-cover slide-fade"
+                class="crossfade-layer opacity-100 absolute inset-0 w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/f7ece8/7a3548?text=MK+Branch';"
+              />
+              <img
+                id="booking-branch-slide-img-b"
+                src=""
+                alt=""
+                class="crossfade-layer opacity-0 absolute inset-0 w-full h-full object-cover"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/f7ece8/7a3548?text=MK+Branch';"
               />
             </div>
@@ -1182,7 +1013,7 @@
             Version Log &amp; On-Screen Check
           </p>
           <h2 id="updates-modal-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
-            MK Nail Salon Updates · <span id="updates-active-version-label">v5.4</span>
+            MK Nail Salon Updates · <span id="updates-active-version-label">v5.41</span>
           </h2>
         </div>
         <button
@@ -1270,7 +1101,7 @@
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-rosewood/25 bg-[#fffdfb] text-xs font-semibold text-rosewood hover:bg-petal transition-colors"
           >
             <span>Updates</span>
-            <span id="footer-version-badge">· v5.4</span>
+            <span id="footer-version-badge">· v5.41</span>
           </button>
         </div>
       </div>
@@ -1278,23 +1109,33 @@
   </footer>
 
   <script>
-    const APP_VERSION = 'v5.4';
-    const CACHE_STORAGE_KEY = 'mk_nail_salon_sheet_cache_v5_4';
+    const APP_VERSION = 'v5.41';
+    const CACHE_STORAGE_KEY = 'mk_nail_salon_sheet_cache_v5_41';
 
     const GROUP_PAGE_POPUP_MESSAGE =
       'Message the group page of Mkbeautylounge for more details and inquiries';
 
     const VERSION_HISTORY = [
       {
+        version: 'v5.41',
+        title: 'Smooth Crossfade Slideshows, Full Horizontal STAFF-HERO & Featured Promo Popup',
+        checkId: 'v5_41_core',
+        items: [
+          'Dual-layer smooth opacity crossfade on all slideshows (eliminates image-swap blinking)',
+          'Expanded 21:9 wide horizontal STAFF-HERO container for full team/salon photos',
+          'Clicking Featured Promo Banner on COVER-SLIDE opens the Mkbeautylounge group popup modal (matching VIP Glam Pass · ₱749)',
+          'Added auto-populated Editing Guidelines reference tab in Google Apps Script',
+        ],
+      },
+      {
         version: 'v5.4',
-        title: 'Dynamic Sheet CMS, Auto-Slideshows, Clickable Cover Slide, Dual Tickets & Live Check',
+        title: 'Dynamic Sheet CMS, Auto-Slideshows, Clickable Cover Slide & Dual Tickets',
         checkId: 'v5_4_core',
         items: [
           'Automatic background sync from Google Sheets every 2 seconds + instant localStorage cache',
           'Adaptive service categories & square boxes (BOOK-BOXES) + Featured badge & sorting',
           'Dynamic Staff tab (STAFF-GRID, BOOK-FORM, & top-level Staff dropdown by service)',
           '5-second auto-advancing slideshows on Cover, Locations, Booking, & Staff with Prev/Next',
-          'Clickable COVER-SLIDE routing directly to the active branch, promo category, or custom target',
           'Service search + active branch filter, auto-estimated total & duration, Add to Calendar, & Real Salon Work strip',
           'Dual-channel MK-BOT live replies + wa.me ticket link + Mkbeautylounge popup modal',
         ],
@@ -1316,9 +1157,9 @@
         label: 'Featured Promo Banner',
         caption: 'Featured Promo Banner · VIP Glam Pass now ₱749 (from ₱1,500) celebrating 5 years!',
         imageUrl: 'https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner',
-        targetType: 'category',
-        targetValue: 'VIP Glam Pass & Promos',
-        hint: 'Click image to open VIP Glam Pass & Promos →',
+        targetType: 'popup',
+        targetValue: 'Featured Promo Banner · VIP Glam Pass · ₱749',
+        hint: 'Click image for VIP Glam Pass & promo details →',
       },
       {
         label: 'Kiko Branch Interior 1',
@@ -1699,11 +1540,11 @@
       staffSlides: [
         {
           caption: 'MK Nail Salon & Beauty Lounge — 5 Years of Skilled Nail Artists & Beauty Specialists',
-          imageUrl: 'https://placehold.co/1600x450/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY',
+          imageUrl: 'https://placehold.co/1600x685/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY',
         },
         {
           caption: 'Serving Kiko Branch, Main Branch & Main (Taas) Branch',
-          imageUrl: 'https://placehold.co/1600x450/fdf2ee/5a2333?text=MK+LOUNGE+SPECIALISTS',
+          imageUrl: 'https://placehold.co/1600x685/fdf2ee/5a2333?text=MK+LOUNGE+SPECIALISTS',
         },
       ],
 
@@ -1753,8 +1594,61 @@
       activeBotTicketId: null,
       seenReplyCount: 0,
       isSyncingSheet: false,
-      lastBookingCalendarData: null,
+      lastSheetSignature: '',
+      crossfadeSlots: {
+        cover: { active: 'a', src: '' },
+        location: { active: 'a', src: '' },
+        booking: { active: 'a', src: '' },
+        staff: { active: 'a', src: '' },
+      },
     };
+
+    /* Dual-layer smooth crossfade helper (preloads incoming image before fading opacity) */
+    function transitionDualLayerImage(key, baseId, nextUrl, altText, fallbackUrl) {
+      const resolvedUrl = toDirectRawUrl(nextUrl) || fallbackUrl;
+      const slot = state.crossfadeSlots[key];
+      const imgA = document.getElementById(`${baseId}-a`);
+      const imgB = document.getElementById(`${baseId}-b`);
+      if (!imgA || !imgB || !slot) return;
+
+      const currentEl = slot.active === 'a' ? imgA : imgB;
+      const nextEl = slot.active === 'a' ? imgB : imgA;
+
+      if (!slot.src) {
+        slot.src = resolvedUrl;
+        currentEl.src = resolvedUrl;
+        if (altText !== undefined) currentEl.alt = altText;
+        currentEl.classList.remove('opacity-0');
+        currentEl.classList.add('opacity-100');
+        nextEl.classList.remove('opacity-100');
+        nextEl.classList.add('opacity-0');
+        return;
+      }
+
+      if (slot.src === resolvedUrl) {
+        if (altText !== undefined) currentEl.alt = altText;
+        return;
+      }
+
+      const swapLayers = (finalSrc) => {
+        nextEl.src = finalSrc;
+        if (altText !== undefined) {
+          nextEl.alt = altText;
+          currentEl.alt = '';
+        }
+        nextEl.classList.remove('opacity-0');
+        nextEl.classList.add('opacity-100');
+        currentEl.classList.remove('opacity-100');
+        currentEl.classList.add('opacity-0');
+        slot.active = slot.active === 'a' ? 'b' : 'a';
+        slot.src = finalSrc;
+      };
+
+      const preloader = new Image();
+      preloader.onload = () => swapLayers(resolvedUrl);
+      preloader.onerror = () => swapLayers(fallbackUrl);
+      preloader.src = resolvedUrl;
+    }
 
     function parsePriceNumber(priceStr) {
       if (!priceStr) return 0;
@@ -2103,33 +1997,36 @@
       const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
       const slide = slides[state.coverSlideIndex % slides.length];
 
-      const imgEl = document.getElementById('cover-slide-img');
+      transitionDualLayerImage(
+        'cover',
+        'cover-slide-img',
+        slide.imageUrl,
+        slide.label,
+        'https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon'
+      );
+
       const labelEl = document.getElementById('cover-slide-label');
       const captionEl = document.getElementById('cover-slide-caption');
       const hintEl = document.getElementById('cover-slide-action-hint');
 
-      if (imgEl) {
-        imgEl.src = toDirectRawUrl(slide.imageUrl);
-        imgEl.alt = slide.label;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
-      }
-      if (labelEl) {
-        labelEl.textContent = slide.label;
-      }
-      if (captionEl) {
-        captionEl.textContent = slide.caption;
-      }
-      if (hintEl) {
-        hintEl.textContent = slide.hint || `Click image to view ${slide.label} →`;
-      }
+      if (labelEl) labelEl.textContent = slide.label;
+      if (captionEl) captionEl.textContent = slide.caption;
+      if (hintEl) hintEl.textContent = slide.hint || `Click image to view ${slide.label} →`;
     }
 
     function handleCoverSlideClick() {
       const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
       const slide = slides[state.coverSlideIndex % slides.length];
       if (!slide) return;
+
+      if (
+        slide.targetType === 'popup' ||
+        String(slide.label || '').toLowerCase().includes('featured promo') ||
+        String(slide.label || '').toLowerCase().includes('vip')
+      ) {
+        openGroupPagePopup(null, { context: slide.targetValue || 'VIP Glam Pass · ₱749' });
+        return;
+      }
 
       if (slide.targetType === 'branch' && slide.targetValue) {
         setActiveLocation(slide.targetValue, { navigateToLocations: true });
@@ -2145,9 +2042,7 @@
       }
 
       const lowerLabel = String(slide.label || '').toLowerCase();
-      if (lowerLabel.includes('promo') || lowerLabel.includes('vip')) {
-        openServiceCategory('VIP Glam Pass & Promos');
-      } else if (lowerLabel.includes('kiko')) {
+      if (lowerLabel.includes('kiko')) {
         setActiveLocation('kiko-branch', { navigateToLocations: true });
       } else if (lowerLabel.includes('taas')) {
         setActiveLocation('main-taas-branch', { navigateToLocations: true });
@@ -2632,19 +2527,16 @@
       if (!slides.length) return;
       const slide = slides[state.locationSlideIndex % slides.length];
 
-      const imgEl = document.getElementById('location-slide-img');
-      const capEl = document.getElementById('location-slide-caption');
+      transitionDualLayerImage(
+        'location',
+        'location-slide-img',
+        slide.imageUrl,
+        `${branch.name} photo`,
+        'https://placehold.co/960x600/f7ece8/7a3548?text=MK+Nail+Salon+Branch'
+      );
 
-      if (imgEl) {
-        imgEl.src = toDirectRawUrl(slide.imageUrl);
-        imgEl.alt = `${branch.name} photo`;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
-      }
-      if (capEl) {
-        capEl.textContent = slide.caption;
-      }
+      const capEl = document.getElementById('location-slide-caption');
+      if (capEl) capEl.textContent = slide.caption;
     }
 
     function nextLocationSlide() {
@@ -2762,22 +2654,28 @@
       if (!slides.length) return;
       const slide = slides[state.staffSlideIndex % slides.length];
 
-      const imgEl = document.getElementById('staff-hero-slide-img');
-      if (imgEl) {
-        imgEl.src = toDirectRawUrl(slide.imageUrl);
-        imgEl.alt = slide.caption;
-        imgEl.classList.remove('slide-fade');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('slide-fade');
+      transitionDualLayerImage(
+        'staff',
+        'staff-hero-slide-img',
+        slide.imageUrl,
+        slide.caption,
+        'https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase'
+      );
+
+      const capEl = document.getElementById('staff-hero-caption');
+      if (capEl && slide.caption) {
+        capEl.textContent = slide.caption;
       }
     }
 
     function nextStaffSlide() {
+      if (!CONFIG.staffSlides.length) return;
       state.staffSlideIndex = (state.staffSlideIndex + 1) % CONFIG.staffSlides.length;
       renderStaffSlide();
     }
 
     function prevStaffSlide() {
+      if (!CONFIG.staffSlides.length) return;
       state.staffSlideIndex =
         (state.staffSlideIndex - 1 + CONFIG.staffSlides.length) % CONFIG.staffSlides.length;
       renderStaffSlide();
@@ -2835,7 +2733,6 @@
     function renderBookingLocationSync() {
       const branch = getBranchById(state.selectedLocationId);
       const selectEl = document.getElementById('booking-branch-select');
-      const imgEl = document.getElementById('booking-branch-slide-img');
       const nameEl = document.getElementById('booking-selected-branch-name');
       const addrEl = document.getElementById('booking-selected-branch-address');
       const hoursEl = document.getElementById('booking-selected-branch-hours');
@@ -2847,10 +2744,15 @@
       if (addrEl) addrEl.textContent = branch.address;
       if (hoursEl) hoursEl.textContent = branch.hours;
 
-      if (imgEl && branch.slides && branch.slides.length) {
+      if (branch.slides && branch.slides.length) {
         const slide = branch.slides[state.locationSlideIndex % branch.slides.length];
-        imgEl.src = toDirectRawUrl(slide.imageUrl);
-        imgEl.alt = `${branch.name} slideshow`;
+        transitionDualLayerImage(
+          'booking',
+          'booking-branch-slide-img',
+          slide.imageUrl,
+          `${branch.name} slideshow`,
+          'https://placehold.co/800x500/f7ece8/7a3548?text=MK+Branch'
+        );
       }
     }
 
@@ -3069,16 +2971,17 @@
       const hasDynamicServices = CONFIG.serviceCategories.length > 0;
       const hasDynamicStaff = CONFIG.staff.length > 0;
       const hasCoverSlides = Array.isArray(CONFIG.coverSlides) && CONFIG.coverSlides.length >= 4;
+      const hasDualCrossfade = Boolean(document.getElementById('cover-slide-img-b'));
       const hasGroupPopup = Boolean(document.getElementById('group-page-popup'));
       const hasMkBot = Boolean(document.getElementById('mk-bot-panel'));
 
       return [
         { label: `Active Version: ${APP_VERSION}`, ok: true },
+        { label: 'Smooth Dual-Layer Crossfade Slideshows (No Blinking)', ok: hasDualCrossfade },
+        { label: 'Wide Horizontal STAFF-HERO Banner', ok: Boolean(document.getElementById('staff-hero-slide-img-a')) },
+        { label: 'Featured Promo Banner → Group Page Popup', ok: hasCoverSlides && hasGroupPopup },
         { label: '2-Second Auto Sheet Sync & Cache', ok: true },
-        { label: 'Dynamic Services & Square Boxes', ok: hasDynamicServices },
-        { label: 'Dynamic Staff & Dropdown', ok: hasDynamicStaff },
-        { label: '5s Auto Slideshows & Clickable Cover Slide', ok: hasCoverSlides },
-        { label: 'MK Bot Live Replies + WhatsApp Ticket & Group Popup', ok: hasGroupPopup && hasMkBot },
+        { label: 'Dynamic Services, Staff & Dual MK Bot / WhatsApp Tickets', ok: hasDynamicServices && hasDynamicStaff && hasMkBot },
       ];
     }
 
@@ -3355,6 +3258,12 @@
 
     function applySheetDatasetToConfig(dataset) {
       if (!dataset) return;
+
+      const nextSignature = JSON.stringify(dataset);
+      if (nextSignature === state.lastSheetSignature) {
+        return;
+      }
+      state.lastSheetSignature = nextSignature;
 
       if (Array.isArray(dataset.mediaItems) && dataset.mediaItems.length) {
         const validMedia = dataset.mediaItems
