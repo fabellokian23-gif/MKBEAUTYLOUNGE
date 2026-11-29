@@ -90,13 +90,13 @@
         linear-gradient(to bottom, rgba(251, 246, 244, 0.22) 0%, transparent 18%, transparent 78%, rgba(251, 246, 244, 0.85) 100%);
     }
 
-    /* Wide 21:9 Horizontal Staff Hero Container (`STAFF-HERO`) */
+    /* Expanded Wide Horizontal Staff Hero Container (`STAFF-HERO`) */
     .staff-hero-slideshow {
       position: relative;
       width: 100%;
-      aspect-ratio: 21 / 9;
-      min-height: 220px;
-      max-height: 460px;
+      aspect-ratio: 16 / 8;
+      min-height: 300px;
+      max-height: 640px;
       overflow: hidden;
       border-radius: 1.25rem;
       background: #f5eae6;
@@ -246,7 +246,7 @@
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1">
 
-    <!-- VIEW 1: EDITORIAL COVER PAGE (`COVER-SPOTLIGHT` + `COVER-SLIDE` + Salon Work Strip) -->
+    <!-- VIEW 1: EDITORIAL COVER PAGE (`COVER-SPOTLIGHT` + `COVER-SLIDE` + Cover Highlights + Salon Work Strip) -->
     <section id="view-cover" class="page-view py-10 sm:py-14 lg:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -380,8 +380,30 @@
 
         </div>
 
-        <!-- Real Salon Work Strip on Cover Page -->
+        <!-- Cover Featured Services & Prices (`Type: Cover`) -->
         <div class="mt-14 pt-8 editorial-rule">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+                Cover Highlights · Featured Rates
+              </p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-0.5">
+                Popular Services &amp; Starting Prices
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateToView('booking')"
+              class="text-xs sm:text-sm font-semibold text-rosewood hover:underline"
+            >
+              Book or add services →
+            </button>
+          </div>
+          <div id="cover-service-highlights" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Real Salon Work Strip on Cover Page -->
+        <div class="mt-12 pt-8 editorial-rule">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
               <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
@@ -628,17 +650,17 @@
         <div class="staff-hero-slideshow shadow-sm">
           <img
             id="staff-hero-slide-img-a"
-            src="https://placehold.co/1600x685/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY"
+            src="https://placehold.co/1600x800/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY"
             alt="MK Nail Salon Staff Slideshow"
             class="crossfade-layer opacity-100 absolute inset-0 w-full h-full object-cover object-center"
-            onerror="this.onerror=null;this.src='https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase';"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x800/f7ece8/7a3548?text=MK+Staff+Showcase';"
           />
           <img
             id="staff-hero-slide-img-b"
             src=""
             alt=""
             class="crossfade-layer opacity-0 absolute inset-0 w-full h-full object-cover object-center"
-            onerror="this.onerror=null;this.src='https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase';"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x800/f7ece8/7a3548?text=MK+Staff+Showcase';"
           />
           <div class="staff-hero-feather" aria-hidden="true"></div>
         </div>
@@ -1013,7 +1035,7 @@
             Version Log &amp; On-Screen Check
           </p>
           <h2 id="updates-modal-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
-            MK Nail Salon Updates · <span id="updates-active-version-label">v5.41</span>
+            MK Nail Salon Updates · <span id="updates-active-version-label">v5.42</span>
           </h2>
         </div>
         <button
@@ -1101,7 +1123,7 @@
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-rosewood/25 bg-[#fffdfb] text-xs font-semibold text-rosewood hover:bg-petal transition-colors"
           >
             <span>Updates</span>
-            <span id="footer-version-badge">· v5.41</span>
+            <span id="footer-version-badge">· v5.42</span>
           </button>
         </div>
       </div>
@@ -1109,20 +1131,31 @@
   </footer>
 
   <script>
-    const APP_VERSION = 'v5.41';
-    const CACHE_STORAGE_KEY = 'mk_nail_salon_sheet_cache_v5_41';
+    const APP_VERSION = 'v5.42';
+    const CACHE_STORAGE_KEY = 'mk_nail_salon_sheet_cache_v5_42';
 
     const GROUP_PAGE_POPUP_MESSAGE =
       'Message the group page of Mkbeautylounge for more details and inquiries';
 
     const VERSION_HISTORY = [
       {
+        version: 'v5.42',
+        title: 'Bigger STAFF-HERO, Type: Cover Highlights & Strict Branch Filtering on SVC-LIST',
+        checkId: 'v5_42_core',
+        items: [
+          'Enlarged STAFF-HERO container (aspect 16/8, up to 640px tall) for fuller staff & salon showcase photos',
+          'Wired Type: Cover rows from Images / Slideshow to the Cover page Popular Services & Starting Prices grid',
+          'Enforced strict branch matching on both SVC-LIST and BOOK-BOXES when the branch filter checkbox is active',
+          'Preserved dual-layer smooth opacity crossfade on slideshows and Featured Promo Banner group popup',
+        ],
+      },
+      {
         version: 'v5.41',
         title: 'Smooth Crossfade Slideshows, Full Horizontal STAFF-HERO & Featured Promo Popup',
         checkId: 'v5_41_core',
         items: [
           'Dual-layer smooth opacity crossfade on all slideshows (eliminates image-swap blinking)',
-          'Expanded 21:9 wide horizontal STAFF-HERO container for full team/salon photos',
+          'Expanded wide horizontal STAFF-HERO container for full team/salon photos',
           'Clicking Featured Promo Banner on COVER-SLIDE opens the Mkbeautylounge group popup modal (matching VIP Glam Pass · ₱749)',
           'Added auto-populated Editing Guidelines reference tab in Google Apps Script',
         ],
@@ -1138,16 +1171,6 @@
           '5-second auto-advancing slideshows on Cover, Locations, Booking, & Staff with Prev/Next',
           'Service search + active branch filter, auto-estimated total & duration, Add to Calendar, & Real Salon Work strip',
           'Dual-channel MK-BOT live replies + wa.me ticket link + Mkbeautylounge popup modal',
-        ],
-      },
-      {
-        version: 'v5.3',
-        title: 'Full-Width PC Service Boxes, Feathered Cover Slideshow & Group Page Popup',
-        checkId: 'v5_3_core',
-        items: [
-          'Maximized square service boxes across full desktop width (lg:col-span-12, up to 5 columns)',
-          'Feathered edge framing on Cover slideshow with Featured Promo Banner & branch interiors',
-          'Standard 12-hour AM/PM time formatting & group page popup on VIP Glam Pass and unlisted MK Bot questions',
         ],
       },
     ];
@@ -1202,6 +1225,44 @@
       sheetDataUrl: 'https://script.google.com/macros/s/AKfycbz0e9qw0hsTEBXMJv6gyJJTUg82iMjBYdNj8WxRpmjHuCRuEad5-pGtVX4ga_VsoWDDJg/exec',
 
       coverSlides: REQUIRED_COVER_SLIDES.map((s) => ({ ...s })),
+
+      coverServiceHighlights: [
+        {
+          label: 'Manicure • ₱150',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Manicure+%E2%80%A2+%E2%82%B1150',
+        },
+        {
+          label: 'Footspa w/ Massage • ₱399',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Footspa+%E2%80%A2+%E2%82%B1399',
+        },
+        {
+          label: 'Gel Manicure • ₱499',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Gel+Manicure+%E2%80%A2+%E2%82%B1499',
+        },
+        {
+          label: 'Classic / Natural Lashes • ₱599',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Classic+Lashes+%E2%80%A2+%E2%82%B1599',
+        },
+        {
+          label: 'Wispy Lashes • ₱799',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Wispy+Lashes+%E2%80%A2+%E2%82%B1799',
+        },
+        {
+          label: 'Balayage • ₱1,999',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Balayage+%E2%80%A2+%E2%82%B11%2C999',
+        },
+        {
+          label: 'Glow Facial • ₱799',
+          branch: '',
+          imageUrl: 'https://placehold.co/480x480/f7ece8/5a2333?text=Glow+Facial+%E2%80%A2+%E2%82%B1799',
+        },
+      ],
 
       galleryItems: [
         {
@@ -1540,11 +1601,11 @@
       staffSlides: [
         {
           caption: 'MK Nail Salon & Beauty Lounge — 5 Years of Skilled Nail Artists & Beauty Specialists',
-          imageUrl: 'https://placehold.co/1600x685/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY',
+          imageUrl: 'https://placehold.co/1600x800/f7ece8/7a3548?text=MK+STAFFS+%E2%80%94+5+YEARS+OF+BEAUTY',
         },
         {
           caption: 'Serving Kiko Branch, Main Branch & Main (Taas) Branch',
-          imageUrl: 'https://placehold.co/1600x685/fdf2ee/5a2333?text=MK+LOUNGE+SPECIALISTS',
+          imageUrl: 'https://placehold.co/1600x800/fdf2ee/5a2333?text=MK+LOUNGE+SPECIALISTS',
         },
       ],
 
@@ -1965,8 +2026,72 @@
           .join('');
       }
 
+      renderCoverServiceHighlights();
       renderCoverGallery();
       renderCoverSlide();
+    }
+
+    function formatCoverItemAsSelection(label) {
+      const raw = String(label || '').trim();
+      const parts = raw.split(/\s*[•·]\s*/);
+      if (parts.length >= 2) {
+        const name = parts[0].trim();
+        const price = parts.slice(1).join(' · ').trim();
+        return `${name} (${price})`;
+      }
+      return raw;
+    }
+
+    function selectCoverServiceHighlight(label) {
+      const formatted = formatCoverItemAsSelection(label);
+      bookSelectedService(formatted);
+    }
+
+    function renderCoverServiceHighlights() {
+      const gridEl = document.getElementById('cover-service-highlights');
+      if (!gridEl) return;
+      const items = Array.isArray(CONFIG.coverServiceHighlights) ? CONFIG.coverServiceHighlights : [];
+      if (!items.length) {
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      gridEl.innerHTML = items
+        .map((item) => {
+          const rawLabel = String(item.label || '').trim();
+          const parts = rawLabel.split(/\s*[•·]\s*/);
+          const titleText = parts.length >= 2 ? parts[0].trim() : rawLabel;
+          const priceText = parts.length >= 2 ? parts.slice(1).join(' · ').trim() : '';
+
+          return `
+            <button
+              type="button"
+              onclick="selectCoverServiceHighlight('${escapeHtmlAttr(rawLabel)}')"
+              class="text-left rounded-2xl border border-rosewood/15 bg-[#fffdfb] hover:border-rosewood/40 p-2.5 transition-colors group"
+            >
+              <div class="rounded-xl overflow-hidden bg-petal aspect-square mb-2.5">
+                <img
+                  src="${escapeHtmlAttr(toDirectRawUrl(item.imageUrl))}"
+                  alt="${escapeHtmlAttr(rawLabel)}"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';"
+                />
+              </div>
+              <p class="font-editorial text-lg font-semibold text-ink group-hover:text-rosewood transition-colors leading-tight">
+                ${escapeHtml(titleText)}
+              </p>
+              ${
+                priceText
+                  ? `<p class="text-xs font-semibold text-gold mt-0.5">${escapeHtml(priceText)}</p>`
+                  : ''
+              }
+              <p class="text-[11px] text-rosewood font-semibold mt-1">
+                Book / Add →
+              </p>
+            </button>
+          `;
+        })
+        .join('');
     }
 
     function renderCoverGallery() {
@@ -2128,12 +2253,35 @@
       renderBookingInlineBoxes();
     }
 
+    function serviceMatchesBranch(rawBranches, branchId) {
+      const branch = getBranchById(branchId);
+      const text = String(rawBranches || '').toLowerCase().trim();
+      if (!text) return true;
+
+      const tokens = text
+        .split(/[·,|;/]+|\band\b/i)
+        .map((t) => t.replace(/\bbranch\b/gi, '').trim())
+        .filter(Boolean);
+
+      if (!tokens.length) return true;
+
+      if (branch.id === 'main-taas-branch') {
+        return tokens.some((tok) => tok.includes('taas'));
+      }
+      if (branch.id === 'main-branch') {
+        return tokens.some((tok) => tok.includes('main') && !tok.includes('taas'));
+      }
+      if (branch.id === 'kiko-branch') {
+        return tokens.some((tok) => tok.includes('kiko') || tok.includes('camarin'));
+      }
+
+      const cleanName = branch.name.replace(/\s*branch$/i, '').toLowerCase().trim();
+      return tokens.some((tok) => tok === cleanName || tok.includes(cleanName));
+    }
+
     function serviceMatchesActiveFilters(srv, categoryName, query) {
       if (state.filterBySelectedBranch) {
-        const branch = getBranchById(state.selectedLocationId);
-        const branchText = String(srv.branches || '').toLowerCase();
-        const shortName = branch.name.replace(/\s*branch$/i, '').toLowerCase();
-        if (!branchText.includes(branch.name.toLowerCase()) && !branchText.includes(shortName)) {
+        if (!serviceMatchesBranch(srv.branches, state.selectedLocationId)) {
           return false;
         }
       }
@@ -2659,7 +2807,7 @@
         'staff-hero-slide-img',
         slide.imageUrl,
         slide.caption,
-        'https://placehold.co/1600x685/f7ece8/7a3548?text=MK+Staff+Showcase'
+        'https://placehold.co/1600x800/f7ece8/7a3548?text=MK+Staff+Showcase'
       );
 
       const capEl = document.getElementById('staff-hero-caption');
@@ -2978,9 +3126,9 @@
       return [
         { label: `Active Version: ${APP_VERSION}`, ok: true },
         { label: 'Smooth Dual-Layer Crossfade Slideshows (No Blinking)', ok: hasDualCrossfade },
-        { label: 'Wide Horizontal STAFF-HERO Banner', ok: Boolean(document.getElementById('staff-hero-slide-img-a')) },
+        { label: 'Expanded Wide Horizontal STAFF-HERO Banner', ok: Boolean(document.getElementById('staff-hero-slide-img-a')) },
+        { label: 'Type: Cover Highlights & Strict Branch Filtering', ok: Boolean(document.getElementById('cover-service-highlights')) },
         { label: 'Featured Promo Banner → Group Page Popup', ok: hasCoverSlides && hasGroupPopup },
-        { label: '2-Second Auto Sheet Sync & Cache', ok: true },
         { label: 'Dynamic Services, Staff & Dual MK Bot / WhatsApp Tickets', ok: hasDynamicServices && hasDynamicStaff && hasMkBot },
       ];
     }
@@ -3282,6 +3430,15 @@
           return matchedRow ? { ...req, imageUrl: matchedRow.imageUrl } : { ...req };
         });
 
+        const coverRows = validMedia.filter((m) => /^cover$/i.test(m.type));
+        if (coverRows.length) {
+          CONFIG.coverServiceHighlights = coverRows.map((r) => ({
+            label: r.label || 'Featured Service',
+            branch: r.branch || '',
+            imageUrl: r.imageUrl,
+          }));
+        }
+
         const staffHeroRows = validMedia.filter((m) =>
           /staff/i.test(m.type) || /staff/i.test(m.label)
         );
@@ -3303,7 +3460,7 @@
 
         CONFIG.branches.forEach((b) => {
           const branchRows = validMedia.filter((m) => {
-            if (/gallery|work|staff/i.test(m.type)) return false;
+            if (/^cover$/i.test(m.type) || /gallery|work|staff/i.test(m.type)) return false;
             const matched = matchBranchFromSheet(m.branch);
             return matched && matched.id === b.id;
           });
@@ -3316,6 +3473,7 @@
         });
 
         renderCoverSlide();
+        renderCoverServiceHighlights();
         renderCoverGallery();
         renderLocationsView();
         renderBookingLocationSync();
@@ -3330,7 +3488,7 @@
           const catName = String(row.Category || row.category || 'Nails').trim();
           const price = String(row.Price || row.price || '').trim();
           const branches = String(
-            row.Branches || row.Branch || 'Kiko Branch · Main Branch · Main (Taas) Branch'
+            row.Branches ?? row.Branch ?? row.branches ?? row.branch ?? ''
           ).trim();
           const imgUrl = toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || '');
           const featured = parseFeaturedFlag(row);
@@ -3351,8 +3509,8 @@
             price: price || 'Inquire for rate',
             durationMins,
             featured,
-            branches,
-            description: `${name} available at ${branches}.`,
+            branches: branches || 'Kiko Branch · Main Branch · Main (Taas) Branch',
+            description: `${name} available at ${branches || 'all branches'}.`,
             imageUrl: imgUrl,
           });
         });
@@ -3510,3 +3668,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code.strip())
+
+print("Saved index.html successfully. Length:", len(html_code.strip()))
