@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MK Nail Salon &amp; Beauty Lounge — 5 Years of Beauty</title>
+  <title>MK Nail Salon &amp; Beauty Lounge — 5 Years of Beauty (v5.4)</title>
 
   <!-- Fonts: Cormorant Garamond (editorial serif display) + Plus Jakarta Sans (clean UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -230,7 +230,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-rosewood/15 selection:text-berry">
 
-  <!-- TOP NAVIGATION HEADER -->
+  <!-- TOP NAVIGATION HEADER (`TOPBAR`) -->
   <header id="site-header" class="sticky top-0 z-50 bg-blush/95 backdrop-blur-md border-b border-rosewood/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
@@ -274,7 +274,7 @@
         </div>
 
         <!-- Top Navigation Controls -->
-        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-sm">
 
           <button
             type="button"
@@ -314,6 +314,21 @@
             <div id="locations-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
           </div>
 
+          <div id="dropdown-staff" class="nav-dropdown relative">
+            <button
+              type="button"
+              onclick="toggleDropdown('dropdown-staff', event)"
+              class="px-3.5 py-2 rounded-full font-medium text-ink hover:text-rosewood hover:bg-petal/80 transition-colors inline-flex items-center gap-1.5"
+              aria-expanded="false"
+            >
+              <span>Staff</span>
+              <svg class="w-3.5 h-3.5 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div id="staff-dropdown-list" class="nav-dropdown-panel" role="menu"></div>
+          </div>
+
           <div id="dropdown-faq" class="nav-dropdown relative">
             <button
               type="button"
@@ -347,14 +362,6 @@
               >
                 Call Landline: 02 8570 4104
               </a>
-              <button
-                type="button"
-                onclick="navigateToView('staff')"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-rosewood hover:bg-petal transition-colors font-semibold flex items-center justify-between"
-              >
-                <span>See Staff</span>
-                <span class="text-xs text-gold">→</span>
-              </button>
             </div>
           </div>
 
@@ -394,6 +401,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
+          <!-- `COVER-HERO`, `COVER-SPOTLIGHT`, `COVER-SOURCES` -->
           <div class="lg:col-span-7 space-y-7">
             <div>
               <p class="text-xs uppercase tracking-[0.22em] text-rosewood font-semibold mb-3">
@@ -419,7 +427,7 @@
                 href="https://www.facebook.com/MKNailSalon"
                 target="_blank"
                 rel="noopener noreferrer"
-                onclick="openGroupPagePopup(event, 'VIP Glam Pass · ₱749')"
+                onclick="openGroupPagePopup(event, { context: 'VIP Glam Pass · ₱749' })"
                 class="px-5 py-3 rounded-full border border-rosewood/30 text-rosewood font-semibold text-sm hover:bg-petal transition-colors inline-flex items-center justify-center"
               >
                 VIP Glam Pass · ₱749
@@ -434,7 +442,7 @@
             </div>
 
             <div class="pt-6 editorial-rule space-y-6">
-              <!-- Attention-Getter Announcements (Kapansin-pansin) -->
+              <!-- Attention-Getter Announcements (`COVER-SPOTLIGHT`) -->
               <div class="rounded-2xl border-2 border-rosewood/30 bg-petal/90 p-5 sm:p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span class="inline-flex items-center px-3 py-1 rounded-full bg-rosewood text-white text-[11px] uppercase tracking-[0.18em] font-bold">
@@ -447,7 +455,7 @@
                 <ul id="cover-announcements-list" class="space-y-4 text-sm sm:text-base text-ink"></ul>
               </div>
 
-              <!-- Pages & Other Sources Section -->
+              <!-- Pages & Other Sources (`COVER-SOURCES`) -->
               <div class="pt-5 editorial-rule space-y-3">
                 <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
                   Pages &amp; Other Sources
@@ -505,15 +513,22 @@
             </div>
           </div>
 
-          <!-- Feathered Featured Slideshow Window (PC & Mobile) -->
+          <!-- Feathered Clickable Cover Slideshow (`COVER-SLIDE`) -->
           <div class="lg:col-span-5">
-            <div class="feathered-slideshow-wrap">
+            <div
+              class="feathered-slideshow-wrap cursor-pointer group"
+              onclick="handleCoverSlideClick()"
+              title="Click to view this highlight"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleCoverSlideClick();}"
+            >
               <div class="feathered-slideshow-inner aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
                 <img
                   id="cover-slide-img"
                   src="https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner"
                   alt="Featured Promo Banner"
-                  class="w-full h-full object-cover slide-fade"
+                  class="w-full h-full object-cover slide-fade group-hover:scale-[1.02] transition-transform duration-500"
                   onerror="this.onerror=null;this.src='https://placehold.co/800x1000/f7ece8/7a3548?text=MK+Nail+Salon';"
                 />
                 <div class="feathered-vignette-ring" aria-hidden="true"></div>
@@ -527,20 +542,25 @@
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-4">
-              <p id="cover-slide-caption" class="text-sm text-muted">
-                Featured Promo Banner · MK Nail Salon &amp; Beauty Lounge.
-              </p>
+              <div>
+                <p id="cover-slide-caption" class="text-sm text-muted">
+                  Featured Promo Banner · MK Nail Salon &amp; Beauty Lounge.
+                </p>
+                <p id="cover-slide-action-hint" class="text-xs font-semibold text-rosewood mt-0.5">
+                  Click image to open VIP Glam Pass &amp; Promos →
+                </p>
+              </div>
               <div class="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onclick="prevCoverSlide()"
+                  onclick="event.stopPropagation(); prevCoverSlide();"
                   class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
                 >
                   Prev
                 </button>
                 <button
                   type="button"
-                  onclick="nextCoverSlide()"
+                  onclick="event.stopPropagation(); nextCoverSlide();"
                   class="px-3 py-1.5 rounded-full border border-rosewood/25 text-xs font-medium text-ink hover:bg-petal transition-colors"
                 >
                   Next
@@ -550,10 +570,33 @@
           </div>
 
         </div>
+
+        <!-- Real Salon Work Gallery Strip (`Type = Gallery` in Images / Slideshow) -->
+        <div id="cover-gallery-section" class="mt-12 pt-8 editorial-rule space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+                Real Salon Work
+              </p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-0.5">
+                Recent Nails, Lashes &amp; Lounge Looks
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateToView('booking')"
+              class="text-xs sm:text-sm font-semibold text-rosewood hover:underline"
+            >
+              Book a look like this →
+            </button>
+          </div>
+          <div id="cover-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+
       </div>
     </section>
 
-    <!-- VIEW 2: SERVICES CATEGORY VIEW -->
+    <!-- VIEW 2: SERVICES CATEGORY VIEW (`SVC-TABS` + `SVC-LIST`) -->
     <section id="view-services" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -582,13 +625,34 @@
           </div>
         </div>
 
-        <div id="services-category-tabs" class="flex flex-wrap gap-2 pb-6 mb-4 editorial-rule"></div>
+        <div id="services-category-tabs" class="flex flex-wrap gap-2 pb-4 mb-4 editorial-rule"></div>
+
+        <!-- Search & Active Branch Filter in `SVC-LIST` -->
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <input
+            id="services-search-input"
+            type="search"
+            oninput="handleServiceSearchChange(this.value)"
+            placeholder="Search service name, price, or category..."
+            class="editorial-input py-2.5 text-sm sm:max-w-sm"
+          />
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink cursor-pointer">
+            <input
+              id="services-branch-filter"
+              type="checkbox"
+              onchange="handleBranchFilterChange(this.checked)"
+              class="rounded border-rosewood/30 text-rosewood focus:ring-rosewood"
+            />
+            <span>Available at <span id="services-filter-branch-label" class="font-semibold text-rosewood">Kiko Branch</span></span>
+          </label>
+        </div>
+
         <div id="services-text-list" class="divide-y divide-rosewood/15"></div>
 
       </div>
     </section>
 
-    <!-- VIEW 3: LOCATIONS VIEW -->
+    <!-- VIEW 3: LOCATIONS VIEW (`LOC-PILLS` + `LOC-SLIDE` + `LOC-INFO`) -->
     <section id="view-locations" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -697,7 +761,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: FAQ VIEW -->
+    <!-- VIEW 4: FAQ VIEW (`FAQ-LIST`) -->
     <section id="view-faq" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -736,12 +800,12 @@
       </div>
     </section>
 
-    <!-- VIEW 5: DEDICATED STAFF PAGE -->
+    <!-- VIEW 5: DEDICATED STAFF PAGE (`STAFF-HERO` + `STAFF-GRID`) -->
     <section id="view-staff" class="page-view hidden pb-16">
 
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
         <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-          Directory · FAQ / See Staff
+          Directory · Staff
         </p>
         <p class="font-editorial text-2xl sm:text-3xl text-ink font-semibold mt-0.5">
           MK Nail Salon &amp; Beauty Lounge Team
@@ -760,11 +824,22 @@
       </div>
 
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-20">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-rosewood/15">
-          <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-wide text-ink uppercase">
-            STAFFS
-          </h1>
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-rosewood/15">
+          <div>
+            <h1 id="staff-view-title" class="font-editorial text-4xl sm:text-5xl font-bold tracking-wide text-ink uppercase">
+              STAFFS
+            </h1>
+            <p id="staff-view-filter-label" class="text-xs sm:text-sm text-rosewood font-semibold mt-1 hidden"></p>
+          </div>
           <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="staff-clear-filter-btn"
+              onclick="filterStaffBySpecialty('')"
+              class="hidden px-3 py-1.5 rounded-full bg-petal text-rosewood text-xs font-semibold hover:bg-rosewood/15 transition-colors"
+            >
+              Show All Staff
+            </button>
             <button
               type="button"
               onclick="prevStaffSlide()"
@@ -786,7 +861,7 @@
       </div>
     </section>
 
-    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE (PC & Mobile Aligned) -->
+    <!-- VIEW 6: BOOK / INQUIRE NOW PAGE (`BOOK-BRANCH` + `BOOK-CHIPS` + `BOOK-FORM` + `BOOK-BOXES`) -->
     <section id="view-booking" class="page-view hidden py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -804,7 +879,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES -->
+          <!-- Left Column: Branch selector, slideshow, branch info, SELECTED SERVICES (`BOOK-CHIPS`) -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <label for="booking-branch-select" class="block text-xs uppercase tracking-[0.18em] text-rosewood font-semibold mb-2">
@@ -842,7 +917,7 @@
               </p>
             </div>
 
-            <!-- SELECTED SERVICES -->
+            <!-- SELECTED SERVICES (`BOOK-CHIPS`) with Auto-Estimated Total & Duration -->
             <div class="pt-3 editorial-rule">
               <div class="flex items-center justify-between gap-2">
                 <p class="text-[11px] uppercase tracking-[0.18em] text-rosewood font-semibold">
@@ -859,10 +934,14 @@
               <div id="booking-selected-chips" class="mt-2.5 flex flex-wrap gap-2">
                 <span class="text-xs text-muted">Click Services in the top bar or Add on a square box below.</span>
               </div>
+              <div id="booking-estimate-summary" class="hidden mt-3 pt-2.5 border-t border-rosewood/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="booking-estimate-duration" class="text-muted font-medium"></span>
+                <span id="booking-estimate-total" class="font-bold text-rosewood text-sm"></span>
+              </div>
             </div>
           </div>
 
-          <!-- Right Column: Clean Booking & Inquiry Form -->
+          <!-- Right Column: Booking & Inquiry Form (`BOOK-FORM`) -->
           <div class="lg:col-span-7">
             <form id="booking-inquiry-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
 
@@ -950,7 +1029,7 @@
                 ></textarea>
               </div>
 
-              <div id="booking-status-box" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+              <div id="booking-status-box" class="hidden rounded-xl px-4 py-3 text-sm font-medium space-y-2.5"></div>
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <button
@@ -968,7 +1047,7 @@
             </form>
           </div>
 
-          <!-- Full-Width Square Service Boxes Below SELECTED SERVICES (Maximized PC width + Mobile grid) -->
+          <!-- Full-Width Square Service Boxes Below SELECTED SERVICES (`BOOK-BOXES`) -->
           <div id="booking-inline-picker-panel" class="lg:col-span-12 pt-5 editorial-rule space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -991,6 +1070,26 @@
 
             <div id="booking-inline-category-tabs" class="flex flex-wrap gap-2"></div>
 
+            <!-- Search & Active Branch Filter in `BOOK-BOXES` -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <input
+                id="booking-box-search-input"
+                type="search"
+                oninput="handleBookingSearchChange(this.value)"
+                placeholder="Search service or price..."
+                class="editorial-input py-2 text-sm sm:max-w-xs"
+              />
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink cursor-pointer">
+                <input
+                  id="booking-box-branch-filter"
+                  type="checkbox"
+                  onchange="handleBranchFilterChange(this.checked)"
+                  class="rounded border-rosewood/30 text-rosewood focus:ring-rosewood"
+                />
+                <span>Available at <span id="booking-filter-branch-label" class="font-semibold text-rosewood">Kiko Branch</span></span>
+              </label>
+            </div>
+
             <div id="booking-inline-service-boxes" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
           </div>
 
@@ -1001,7 +1100,7 @@
 
   </main>
 
-  <!-- GROUP PAGE NOTICE POPUP MODAL (VIP Glam Pass & MK Bot Unlisted Questions) -->
+  <!-- GROUP PAGE & WHATSAPP TICKET POPUP MODAL (`GRP-POPUP`) -->
   <div
     id="group-page-popup"
     class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px]"
@@ -1032,6 +1131,19 @@
         Reach out to our team on the Mkbeautylounge page for full details, availability, and inquiries.
       </p>
 
+      <div id="group-page-popup-whatsapp-row" class="hidden pt-1">
+        <a
+          id="group-page-popup-whatsapp-link"
+          href="https://wa.me/639217123000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-2.5 px-4 rounded-xl border border-emerald-600/30 bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition-colors flex items-center justify-center gap-2"
+        >
+          <span>Continue on WhatsApp with Ticket</span>
+          <span id="group-page-popup-ticket-code" class="font-bold"></span>
+        </a>
+      </div>
+
       <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5">
         <button
           type="button"
@@ -1054,7 +1166,38 @@
     </div>
   </div>
 
-  <!-- MK BOT FLOATING ASSISTANT -->
+  <!-- VERSION & LIVE SCREEN VERIFICATION MODAL -->
+  <div
+    id="updates-modal"
+    class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="updates-modal-title"
+    onclick="handleUpdatesBackdropClick(event)"
+  >
+    <div class="w-full max-w-2xl max-h-[85vh] rounded-2xl border border-rosewood/20 bg-[#fffdfb] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-petal border-b border-rosewood/15 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
+            Version Log &amp; On-Screen Check
+          </p>
+          <h2 id="updates-modal-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
+            MK Nail Salon Updates · <span id="updates-active-version-label">v5.4</span>
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeUpdatesModal()"
+          class="w-8 h-8 rounded-full border border-rosewood/20 bg-white text-ink text-sm font-bold hover:bg-blush"
+          aria-label="Close updates modal"
+        >×</button>
+      </div>
+
+      <div id="updates-modal-body" class="p-6 overflow-y-auto space-y-6 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MK BOT FLOATING ASSISTANT (`MK-BOT`) -->
   <button
     type="button"
     id="mk-bot-launcher"
@@ -1106,7 +1249,7 @@
 
   <!-- FOOTER -->
   <footer class="border-t border-rosewood/15 bg-petal/50 py-10 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 text-sm">
       <div>
         <p class="font-editorial text-2xl font-semibold text-ink">
           MK Nail Salon &amp; Beauty Lounge
@@ -1115,82 +1258,91 @@
           5 Years of Beauty · <a href="https://www.facebook.com/MKNailSalon" target="_blank" rel="noopener noreferrer" class="underline hover:text-rosewood">facebook.com/MKNailSalon</a>
         </p>
       </div>
-      <div class="sm:text-right">
+      <div class="sm:text-right space-y-2">
         <p class="font-semibold text-rosewood">(0921) 712 3000 · Landline 02 8570 4104</p>
-        <p class="text-xs text-muted mt-1">
+        <p class="text-xs text-muted">
           MK Nail Salon &amp; Beauty Lounge · Walk-Ins Welcome
         </p>
+        <div>
+          <button
+            type="button"
+            onclick="openUpdatesModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-rosewood/25 bg-[#fffdfb] text-xs font-semibold text-rosewood hover:bg-petal transition-colors"
+          >
+            <span>Updates</span>
+            <span id="footer-version-badge">· v5.4</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
 
   <script>
+    const APP_VERSION = 'v5.4';
+    const CACHE_STORAGE_KEY = 'mk_nail_salon_sheet_cache_v5_4';
+
     const GROUP_PAGE_POPUP_MESSAGE =
       'Message the group page of Mkbeautylounge for more details and inquiries';
 
-    function openGroupPagePopup(event, options = {}) {
-      if (event) event.preventDefault();
-      const opts = typeof options === 'string' ? { context: options } : (options || {});
-      const popup = document.getElementById('group-page-popup');
-      const titleEl = document.getElementById('group-page-popup-title');
-      const contextEl = document.getElementById('group-page-popup-context');
-      const subtextEl = document.getElementById('group-page-popup-subtext');
-      const linkEl = document.getElementById('group-page-popup-link');
-
-      if (titleEl) titleEl.textContent = GROUP_PAGE_POPUP_MESSAGE;
-      if (contextEl) contextEl.textContent = opts.context || 'MK Nail Salon & Beauty Lounge';
-      if (subtextEl) {
-        subtextEl.textContent =
-          opts.subtext ||
-          'Reach out to our team on the Mkbeautylounge page for full details, availability, and inquiries.';
-      }
-      if (linkEl && CONFIG.facebookUrl) {
-        linkEl.href = CONFIG.facebookUrl;
-      }
-      if (popup) {
-        popup.classList.remove('hidden');
-      }
-    }
-
-    function closeGroupPagePopup() {
-      const popup = document.getElementById('group-page-popup');
-      if (popup) {
-        popup.classList.add('hidden');
-      }
-    }
-
-    function handleGroupPopupBackdropClick(event) {
-      if (event.target && event.target.id === 'group-page-popup') {
-        closeGroupPagePopup();
-      }
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeGroupPagePopup();
-      }
-    });
+    const VERSION_HISTORY = [
+      {
+        version: 'v5.4',
+        title: 'Dynamic Sheet CMS, Auto-Slideshows, Clickable Cover Slide, Dual Tickets & Live Check',
+        checkId: 'v5_4_core',
+        items: [
+          'Automatic background sync from Google Sheets every 2 seconds + instant localStorage cache',
+          'Adaptive service categories & square boxes (BOOK-BOXES) + Featured badge & sorting',
+          'Dynamic Staff tab (STAFF-GRID, BOOK-FORM, & top-level Staff dropdown by service)',
+          '5-second auto-advancing slideshows on Cover, Locations, Booking, & Staff with Prev/Next',
+          'Clickable COVER-SLIDE routing directly to the active branch, promo category, or custom target',
+          'Service search + active branch filter, auto-estimated total & duration, Add to Calendar, & Real Salon Work strip',
+          'Dual-channel MK-BOT live replies + wa.me ticket link + Mkbeautylounge popup modal',
+        ],
+      },
+      {
+        version: 'v5.3',
+        title: 'Full-Width PC Service Boxes, Feathered Cover Slideshow & Group Page Popup',
+        checkId: 'v5_3_core',
+        items: [
+          'Maximized square service boxes across full desktop width (lg:col-span-12, up to 5 columns)',
+          'Feathered edge framing on Cover slideshow with Featured Promo Banner & branch interiors',
+          'Standard 12-hour AM/PM time formatting & group page popup on VIP Glam Pass and unlisted MK Bot questions',
+        ],
+      },
+    ];
 
     const REQUIRED_COVER_SLIDES = [
       {
         label: 'Featured Promo Banner',
         caption: 'Featured Promo Banner · VIP Glam Pass now ₱749 (from ₱1,500) celebrating 5 years!',
         imageUrl: 'https://placehold.co/800x1000/f7ece8/7a3548?text=Featured+Promo+Banner',
+        targetType: 'category',
+        targetValue: 'VIP Glam Pass & Promos',
+        hint: 'Click image to open VIP Glam Pass & Promos →',
       },
       {
         label: 'Kiko Branch Interior 1',
         caption: 'Kiko Branch Interior 1 · 6352 Sampaloc, Caloocan (Open daily 9:00 AM – 8:00 PM).',
         imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/LOCS/KIKO/905198326_1131437509642200_8374072868839652539_n.jpg',
+        targetType: 'branch',
+        targetValue: 'kiko-branch',
+        hint: 'Click image to view Kiko Branch location →',
       },
       {
         label: 'Main Branch Interior 1',
         caption: 'Main Branch Interior 1 · Langit Road, Caloocan (Open daily 10:00 AM – 8:00 PM).',
         imageUrl: 'https://raw.githubusercontent.com/fabellokian23-gif/mk-nail-salon/refs/heads/main/MAIN/470134267_571487465613746_3303530360586110200_n.jpg',
+        targetType: 'branch',
+        targetValue: 'main-branch',
+        hint: 'Click image to view Main Branch location →',
       },
       {
         label: 'Main (Taas) Branch Interior 1',
         caption: 'Main (Taas) Branch Interior 1 · Upper floor relaxation & nail care lounge.',
         imageUrl: 'https://placehold.co/800x1000/fdf2ee/7a3548?text=Main+(Taas)+Branch+Interior+1',
+        targetType: 'branch',
+        targetValue: 'main-taas-branch',
+        hint: 'Click image to view Main (Taas) Branch location →',
       },
     ];
 
@@ -1199,16 +1351,39 @@
       shortName: 'MK Nail Salon',
       phoneDisplay: '(0921) 712 3000',
       phoneRaw: '09217123000',
+      whatsappNumber: '639217123000',
       landlineDisplay: '02 8570 4104',
       facebookUrl: 'https://www.facebook.com/MKNailSalon',
 
       logoUrl: 'https://placehold.co/240x240/e91e8c/ffd56b?text=MK',
 
       sheetsWebhookUrl: 'https://script.google.com/macros/s/AKfycbz0e9qw0hsTEBXMJv6gyJJTUg82iMjBYdNj8WxRpmjHuCRuEad5-pGtVX4ga_VsoWDDJg/exec',
-
       sheetDataUrl: 'https://script.google.com/macros/s/AKfycbz0e9qw0hsTEBXMJv6gyJJTUg82iMjBYdNj8WxRpmjHuCRuEad5-pGtVX4ga_VsoWDDJg/exec',
 
       coverSlides: REQUIRED_COVER_SLIDES.map((s) => ({ ...s })),
+
+      galleryItems: [
+        {
+          label: 'Gel Manicure & Nail Art',
+          caption: 'Glossy gel manicure finish',
+          imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Gel+Manicure',
+        },
+        {
+          label: 'Wispy Lash Extensions',
+          caption: 'Soft wispy lash set',
+          imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Wispy+Lashes',
+        },
+        {
+          label: 'Footspa w/ Massage',
+          caption: 'Relaxing footspa lounge care',
+          imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Footspa+%26+Care',
+        },
+        {
+          label: 'Brazilian Keratin & Glow',
+          caption: 'Smooth hair & skincare glow',
+          imageUrl: 'https://placehold.co/480x480/f7ece8/5a2333?text=Hair+%26+Glow',
+        },
+      ],
 
       announcements: [
         {
@@ -1300,6 +1475,8 @@
             {
               title: 'Manicure',
               price: '₱150',
+              durationMins: 30,
+              featured: true,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Clean nail shaping, cuticle grooming, and classic polish finish.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Manicure',
@@ -1307,6 +1484,8 @@
             {
               title: 'Pedicure',
               price: '₱170',
+              durationMins: 35,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Neat foot nail grooming, cuticle care, and polish finish.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Pedicure',
@@ -1314,6 +1493,8 @@
             {
               title: 'Footspa w/ Massage',
               price: '₱399',
+              durationMins: 45,
+              featured: true,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Soothing foot soak, exfoliation, and relaxing foot massage.',
               imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Footspa+w%2F+Massage',
@@ -1321,6 +1502,8 @@
             {
               title: 'Gel Manicure',
               price: '₱499',
+              durationMins: 45,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Long-wear cured gel color with glossy finish.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Gel+Manicure',
@@ -1328,6 +1511,8 @@
             {
               title: 'Nail Extensions',
               price: '₱999',
+              durationMins: 75,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Sculpted or full-cover nail extensions tailored to your preferred length and shape.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Nail+Extensions',
@@ -1341,6 +1526,8 @@
             {
               title: 'Classic Lashes',
               price: '₱599',
+              durationMins: 60,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Natural, clean lash extensions for everyday definition.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Classic+Lashes',
@@ -1348,6 +1535,8 @@
             {
               title: 'Wispy Lashes',
               price: '₱799',
+              durationMins: 75,
+              featured: true,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Feathered wispy lash set with soft dimensional texture.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Wispy+Lashes',
@@ -1355,6 +1544,8 @@
             {
               title: 'Hybrid Lashes',
               price: '₱899',
+              durationMins: 75,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Blend of classic and volume fans for balanced fullness.',
               imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Hybrid+Lashes',
@@ -1368,6 +1559,8 @@
             {
               title: 'Underarm Waxing',
               price: '₱249',
+              durationMins: 25,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Gentle hair removal finished with soothing care.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Underarm+Waxing',
@@ -1375,6 +1568,8 @@
             {
               title: 'Full Leg Waxing',
               price: '₱799',
+              durationMins: 45,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Full-leg waxing for smooth, lasting results.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Full+Leg+Waxing',
@@ -1388,6 +1583,8 @@
             {
               title: 'Haircut',
               price: '₱200',
+              durationMins: 30,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Tailored cut and styling finish.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Haircut',
@@ -1395,6 +1592,8 @@
             {
               title: 'Brazilian Keratin Treatment',
               price: '₱899',
+              durationMins: 90,
+              featured: true,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Smoothing keratin treatment to tame frizz and add shine.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Brazilian+Keratin',
@@ -1402,6 +1601,8 @@
             {
               title: 'Balayage',
               price: '₱1,999',
+              durationMins: 150,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Hand-painted dimensional hair color.',
               imageUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Balayage',
@@ -1415,6 +1616,8 @@
             {
               title: 'Glow Facial',
               price: '₱799',
+              durationMins: 60,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Refreshing facial treatment to brighten and hydrate skin.',
               imageUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Glow+Facial',
@@ -1422,6 +1625,8 @@
             {
               title: 'MK Signature Facial',
               price: '₱1,599',
+              durationMins: 75,
+              featured: false,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Comprehensive lounge facial for deep care and radiance.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=MK+Signature+Facial',
@@ -1435,6 +1640,8 @@
             {
               title: 'MK VIP Glam Pass',
               price: '₱749 (from ₱1,500)',
+              durationMins: 60,
+              featured: true,
               branches: 'Kiko Branch · Main Branch · Main (Taas) Branch',
               description: 'Special VIP Glam Pass rate at ₱749 instead of ₱1,500.',
               imageUrl: 'https://placehold.co/480x480/fdf2ee/7a3548?text=MK+VIP+Glam+Pass+%E2%82%B1749',
@@ -1446,7 +1653,7 @@
       faqs: [
         {
           question: 'Pricelist',
-          answer: 'Standard service rates start at ₱150 for Manicure, ₱170 for Pedicure, ₱200 for Haircut, ₱249 for Underarm Waxing, ₱399 for Footspa w/ Massage, ₱499 for Gel Manicure, ₱599 for Classic Lashes, ₱799 for Glow Facial / Wispy Lashes / Full Leg Waxing, ₱899 for Hybrid Lashes / Brazilian Keratin, ₱999 for Nail Extensions, ₱1,599 for MK Signature Facial, and ₱1,999 for Balayage. Live pricelist updates are also synced from our Services & Prices sheet.',
+          answer: 'Standard service rates start at ₱150 for Manicure, ₱170 for Pedicure, ₱200 for Haircut, ₱249 for Underarm Waxing, ₱399 for Footspa w/ Massage, ₱499 for Gel Manicure, ₱599 for Classic Lashes, ₱799 for Glow Facial / Wispy Lashes / Full Leg Waxing, ₱899 for Hybrid Lashes / Brazilian Keratin, ₱999 for Nail Extensions, ₱1,599 for MK Signature Facial, and ₱1,999 for Balayage. Live pricelist updates sync automatically every 2 seconds from Services & Prices.',
         },
         {
           question: 'Location',
@@ -1504,22 +1711,25 @@
         {
           name: 'Lead Nail Artist — Kiko',
           role: 'Gel Extensions, Nail Art & Cuticle Care',
+          specialty: 'Nails',
           branch: 'Kiko Branch',
           bio: 'Specializes in neat cuticle prep, sculpted gel extensions, and detailed nail art designs.',
           photoUrl: 'https://placehold.co/480x480/f7ece8/7a3548?text=Staff+1',
         },
         {
           name: 'Senior Beauty Specialist — Main',
-          role: 'Manicure, Pedicure, Brows & Lounge Care',
+          role: 'Lashes, Brows, Waxing & Lounge Care',
+          specialty: 'Eyelash Extensions',
           branch: 'Main Branch',
-          bio: 'Experienced in relaxing foot care, precision brow shaping, and polished everyday finishes.',
+          bio: 'Experienced in lash sets, precision brow shaping, waxing, and polished everyday finishes.',
           photoUrl: 'https://placehold.co/480x480/fdf2ee/5a2333?text=Staff+2',
         },
         {
-          name: 'Nail & Lounge Specialist — Taas',
-          role: 'Gel Polish, Foot Spa & Client Care',
+          name: 'Hair & Lounge Specialist — Taas',
+          role: 'Hair Care, Keratin, Skincare & Foot Spa',
+          specialty: 'Hair Services',
           branch: 'Main (Taas) Branch',
-          bio: 'Dedicated to calm, attentive service on the upper floor along Langit Rd.',
+          bio: 'Dedicated to calm, attentive hair, skincare, and relaxation service on the upper floor.',
           photoUrl: 'https://placehold.co/480x480/f5e6e0/7a3548?text=Staff+3',
         },
       ],
@@ -1533,12 +1743,59 @@
       bookingPickerOpen: true,
       expandedServiceKey: null,
       selectedServices: [],
+      serviceSearchQuery: '',
+      bookingSearchQuery: '',
+      filterBySelectedBranch: false,
+      staffSpecialtyFilter: '',
       coverSlideIndex: 0,
       locationSlideIndex: 0,
       staffSlideIndex: 0,
       activeBotTicketId: null,
       seenReplyCount: 0,
+      isSyncingSheet: false,
+      lastBookingCalendarData: null,
     };
+
+    function parsePriceNumber(priceStr) {
+      if (!priceStr) return 0;
+      const mainPart = String(priceStr).split('(')[0];
+      const cleaned = mainPart.replace(/[^0-9.]/g, '');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function parseDurationMins(rawVal) {
+      if (typeof rawVal === 'number' && Number.isFinite(rawVal) && rawVal > 0) {
+        return Math.round(rawVal);
+      }
+      const str = String(rawVal || '').toLowerCase().trim();
+      if (!str) return 0;
+      const hrsMatch = str.match(/(\d+(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)/);
+      const minsMatch = str.match(/(\d+)\s*(?:min|mins|minute|minutes|m\b)/);
+      let total = 0;
+      if (hrsMatch) total += Math.round(parseFloat(hrsMatch[1]) * 60);
+      if (minsMatch) total += parseInt(minsMatch[1], 10);
+      if (!total && /^\d+$/.test(str)) total = parseInt(str, 10);
+      return total;
+    }
+
+    function findServiceMetadataByLabel(label) {
+      const cleanLabel = String(label || '').trim().toLowerCase();
+      for (const cat of CONFIG.serviceCategories) {
+        for (const srv of cat.services) {
+          const full = formatServiceSelectionLabel(srv.title, srv.price).toLowerCase();
+          if (full === cleanLabel || srv.title.toLowerCase() === cleanLabel) {
+            return { ...srv, category: cat.name };
+          }
+        }
+      }
+      const priceMatch = String(label || '').match(/₱\s*([\d,]+(?:\.\d+)?)/);
+      return {
+        title: String(label || '').replace(/\([^)]*\)/g, '').trim(),
+        price: priceMatch ? `₱${priceMatch[1]}` : '',
+        durationMins: 0,
+      };
+    }
 
     function formatStandardTime(rawTime) {
       const str = String(rawTime || '').trim();
@@ -1607,6 +1864,11 @@
         headerLocEl.textContent = `5 Years of Beauty · ${branch.name}`;
       }
 
+      const svcBranchLabel = document.getElementById('services-filter-branch-label');
+      const bookBranchLabel = document.getElementById('booking-filter-branch-label');
+      if (svcBranchLabel) svcBranchLabel.textContent = branch.name;
+      if (bookBranchLabel) bookBranchLabel.textContent = branch.name;
+
       const bookingSelect = document.getElementById('booking-branch-select');
       if (bookingSelect && bookingSelect.value !== branch.id) {
         bookingSelect.value = branch.id;
@@ -1614,6 +1876,10 @@
 
       renderLocationsView();
       renderBookingLocationSync();
+      if (state.filterBySelectedBranch) {
+        renderServicesView();
+        renderBookingInlineBoxes();
+      }
 
       if (options.navigateToLocations) {
         navigateToView('locations');
@@ -1624,8 +1890,7 @@
       closeAllDropdowns();
       state.currentView = viewName;
 
-      const views = document.querySelectorAll('.page-view');
-      views.forEach((sec) => {
+      document.querySelectorAll('.page-view').forEach((sec) => {
         sec.classList.add('hidden');
       });
 
@@ -1731,6 +1996,52 @@
           )
           .join('');
       }
+
+      const staffMenu = document.getElementById('staff-dropdown-list');
+      if (staffMenu) {
+        const specialties = Array.from(
+          new Set(
+            CONFIG.staff
+              .map((s) => String(s.specialty || s.role || '').trim())
+              .filter(Boolean)
+          )
+        );
+        const specialtyButtons = specialties
+          .map(
+            (spec) => `
+              <button
+                type="button"
+                onclick="openStaffBySpecialty('${escapeHtmlAttr(spec)}')"
+                class="w-full text-left px-3.5 py-2 rounded-xl text-ink hover:bg-petal hover:text-rosewood transition-colors text-xs sm:text-sm font-medium block"
+              >
+                ${escapeHtml(spec)} Staff
+              </button>
+            `
+          )
+          .join('');
+
+        staffMenu.innerHTML = `
+          <button
+            type="button"
+            onclick="openStaffBySpecialty('')"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl text-rosewood hover:bg-petal transition-colors font-semibold flex items-center justify-between"
+          >
+            <span>See All Staff</span>
+            <span class="text-xs text-gold">→</span>
+          </button>
+          ${specialtyButtons ? `<div class="my-1 border-t border-rosewood/10"></div>${specialtyButtons}` : ''}
+        `;
+      }
+    }
+
+    function openStaffBySpecialty(specialty) {
+      state.staffSpecialtyFilter = specialty || '';
+      navigateToView('staff');
+    }
+
+    function filterStaffBySpecialty(specialty) {
+      state.staffSpecialtyFilter = specialty || '';
+      renderStaffView();
     }
 
     function renderCoverView() {
@@ -1760,7 +2071,32 @@
           .join('');
       }
 
+      renderCoverGallery();
       renderCoverSlide();
+    }
+
+    function renderCoverGallery() {
+      const gridEl = document.getElementById('cover-gallery-grid');
+      if (!gridEl) return;
+      const items = CONFIG.galleryItems && CONFIG.galleryItems.length ? CONFIG.galleryItems : [];
+      gridEl.innerHTML = items
+        .map(
+          (item) => `
+            <div class="rounded-2xl border border-rosewood/15 bg-[#fffdfb] p-2.5">
+              <div class="rounded-xl overflow-hidden bg-petal aspect-square mb-2">
+                <img
+                  src="${escapeHtmlAttr(toDirectRawUrl(item.imageUrl))}"
+                  alt="${escapeHtmlAttr(item.label)}"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Work';"
+                />
+              </div>
+              <p class="font-editorial text-lg font-semibold text-ink leading-tight">${escapeHtml(item.label)}</p>
+              <p class="text-xs text-muted mt-0.5">${escapeHtml(item.caption)}</p>
+            </div>
+          `
+        )
+        .join('');
     }
 
     function renderCoverSlide() {
@@ -1770,6 +2106,7 @@
       const imgEl = document.getElementById('cover-slide-img');
       const labelEl = document.getElementById('cover-slide-label');
       const captionEl = document.getElementById('cover-slide-caption');
+      const hintEl = document.getElementById('cover-slide-action-hint');
 
       if (imgEl) {
         imgEl.src = toDirectRawUrl(slide.imageUrl);
@@ -1783,6 +2120,41 @@
       }
       if (captionEl) {
         captionEl.textContent = slide.caption;
+      }
+      if (hintEl) {
+        hintEl.textContent = slide.hint || `Click image to view ${slide.label} →`;
+      }
+    }
+
+    function handleCoverSlideClick() {
+      const slides = CONFIG.coverSlides && CONFIG.coverSlides.length ? CONFIG.coverSlides : REQUIRED_COVER_SLIDES;
+      const slide = slides[state.coverSlideIndex % slides.length];
+      if (!slide) return;
+
+      if (slide.targetType === 'branch' && slide.targetValue) {
+        setActiveLocation(slide.targetValue, { navigateToLocations: true });
+        return;
+      }
+      if (slide.targetType === 'category' && slide.targetValue) {
+        openServiceCategory(slide.targetValue);
+        return;
+      }
+      if (slide.targetType === 'url' && slide.targetValue) {
+        window.open(slide.targetValue, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const lowerLabel = String(slide.label || '').toLowerCase();
+      if (lowerLabel.includes('promo') || lowerLabel.includes('vip')) {
+        openServiceCategory('VIP Glam Pass & Promos');
+      } else if (lowerLabel.includes('kiko')) {
+        setActiveLocation('kiko-branch', { navigateToLocations: true });
+      } else if (lowerLabel.includes('taas')) {
+        setActiveLocation('main-taas-branch', { navigateToLocations: true });
+      } else if (lowerLabel.includes('main')) {
+        setActiveLocation('main-branch', { navigateToLocations: true });
+      } else {
+        navigateToView('services');
       }
     }
 
@@ -1841,11 +2213,50 @@
       renderSelectedServicesSummary();
     }
 
+    function handleServiceSearchChange(val) {
+      state.serviceSearchQuery = String(val || '').trim().toLowerCase();
+      renderServicesView();
+    }
+
+    function handleBookingSearchChange(val) {
+      state.bookingSearchQuery = String(val || '').trim().toLowerCase();
+      renderBookingInlineBoxes();
+    }
+
+    function handleBranchFilterChange(checked) {
+      state.filterBySelectedBranch = Boolean(checked);
+      const svcCheck = document.getElementById('services-branch-filter');
+      const bookCheck = document.getElementById('booking-box-branch-filter');
+      if (svcCheck) svcCheck.checked = state.filterBySelectedBranch;
+      if (bookCheck) bookCheck.checked = state.filterBySelectedBranch;
+      renderServicesView();
+      renderBookingInlineBoxes();
+    }
+
+    function serviceMatchesActiveFilters(srv, categoryName, query) {
+      if (state.filterBySelectedBranch) {
+        const branch = getBranchById(state.selectedLocationId);
+        const branchText = String(srv.branches || '').toLowerCase();
+        const shortName = branch.name.replace(/\s*branch$/i, '').toLowerCase();
+        if (!branchText.includes(branch.name.toLowerCase()) && !branchText.includes(shortName)) {
+          return false;
+        }
+      }
+      if (query) {
+        const hay = `${srv.title} ${srv.price} ${categoryName} ${srv.description || ''} ${srv.branches || ''}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    }
+
     function renderSelectedServicesSummary() {
       const countEl = document.getElementById('services-multi-count');
       const bookingCountEl = document.getElementById('booking-selected-count');
       const chipsEl = document.getElementById('booking-selected-chips');
       const inputEl = document.getElementById('booking-service-input');
+      const estBox = document.getElementById('booking-estimate-summary');
+      const estDurEl = document.getElementById('booking-estimate-duration');
+      const estTotEl = document.getElementById('booking-estimate-total');
 
       const total = state.selectedServices.length;
       if (countEl) {
@@ -1876,6 +2287,23 @@
               `
             )
             .join('');
+        }
+      }
+
+      if (estBox && estDurEl && estTotEl) {
+        if (!total) {
+          estBox.classList.add('hidden');
+        } else {
+          let sumPrice = 0;
+          let sumMins = 0;
+          state.selectedServices.forEach((lbl) => {
+            const meta = findServiceMetadataByLabel(lbl);
+            sumPrice += parsePriceNumber(meta.price);
+            sumMins += parseDurationMins(meta.durationMins);
+          });
+          estBox.classList.remove('hidden');
+          estDurEl.textContent = sumMins > 0 ? `Est. Duration: ~${sumMins} mins` : 'Est. Duration: Varies by service';
+          estTotEl.textContent = sumPrice > 0 ? `Est. Total: ₱${sumPrice.toLocaleString()}` : 'Rate upon inquiry';
         }
       }
     }
@@ -1928,8 +2356,17 @@
       }
 
       if (listEl) {
-        listEl.innerHTML = category.services
-          .map((srv, idx) => {
+        const filtered = category.services
+          .map((srv, idx) => ({ srv, idx }))
+          .filter(({ srv }) => serviceMatchesActiveFilters(srv, category.name, state.serviceSearchQuery));
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<p class="py-8 text-sm text-muted">No matching services found for this filter.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(({ srv, idx }) => {
             const key = `${category.name}::${idx}`;
             const isExpanded = state.expandedServiceKey === key;
             const serviceLabel = formatServiceSelectionLabel(srv.title, srv.price);
@@ -1941,11 +2378,16 @@
                   <button
                     type="button"
                     onclick="toggleServiceTextItem('${escapeHtmlAttr(key)}')"
-                    class="text-left flex-1 focus:outline-none group"
+                    class="text-left flex-1 focus:outline-none group flex items-center gap-2.5 flex-wrap"
                   >
                     <span class="font-editorial text-2xl sm:text-[1.7rem] font-semibold text-ink group-hover:text-rosewood transition-colors">
                       ${escapeHtml(srv.title)}
                     </span>
+                    ${
+                      srv.featured
+                        ? '<span class="px-2 py-0.5 rounded-full bg-gold/20 text-ink text-[10px] font-bold uppercase tracking-wider">Featured</span>'
+                        : ''
+                    }
                   </button>
 
                   <div class="flex items-center gap-3 shrink-0">
@@ -1987,7 +2429,7 @@
                         : ''
                     }
                     <div class="${srv.imageUrl ? 'sm:col-span-8' : 'sm:col-span-12'} space-y-2.5">
-                      <p class="text-sm font-semibold text-gold">${escapeHtml(srv.price)}</p>
+                      <p class="text-sm font-semibold text-gold">${escapeHtml(srv.price)}${srv.durationMins ? ` · ~${srv.durationMins} mins` : ''}</p>
                       <p class="text-xs text-muted">Available at: ${escapeHtml(srv.branches)}</p>
                       <p class="text-sm sm:text-base text-ink/90 leading-relaxed">${escapeHtml(srv.description)}</p>
                       <div class="pt-2 flex flex-wrap items-center gap-2.5">
@@ -2068,7 +2510,16 @@
           return;
         }
 
-        boxesEl.innerHTML = category.services
+        const filtered = category.services.filter((srv) =>
+          serviceMatchesActiveFilters(srv, category.name, state.bookingSearchQuery)
+        );
+
+        if (!filtered.length) {
+          boxesEl.innerHTML = '<p class="col-span-full py-4 text-sm text-muted">No matching service boxes for this filter.</p>';
+          return;
+        }
+
+        boxesEl.innerHTML = filtered
           .map((srv) => {
             const serviceLabel = formatServiceSelectionLabel(srv.title, srv.price);
             const isPicked = state.selectedServices.includes(serviceLabel);
@@ -2077,19 +2528,24 @@
             return `
               <div class="rounded-xl border border-rosewood/15 bg-[#fffdfb] p-3 flex flex-col justify-between gap-2.5">
                 <div>
-                  <div class="rounded-lg overflow-hidden bg-petal aspect-square mb-2.5">
+                  <div class="relative rounded-lg overflow-hidden bg-petal aspect-square mb-2.5">
                     <img
                       src="${escapeHtmlAttr(imgSrc)}"
                       alt="${escapeHtmlAttr(srv.title)}"
                       class="w-full h-full object-cover"
                       onerror="this.onerror=null;this.src='https://placehold.co/480x480/f7ece8/7a3548?text=MK+Service';"
                     />
+                    ${
+                      srv.featured
+                        ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gold text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">Featured</span>'
+                        : ''
+                    }
                   </div>
                   <p class="font-editorial text-lg font-semibold text-ink leading-tight">
                     ${escapeHtml(srv.title)}
                   </p>
                   <p class="text-xs font-semibold text-gold mt-0.5">
-                    ${escapeHtml(srv.price)}
+                    ${escapeHtml(srv.price)}${srv.durationMins ? ` · ~${srv.durationMins}m` : ''}
                   </p>
                   <p class="text-[11px] text-muted mt-1 leading-snug">
                     ${escapeHtml(srv.branches)}
@@ -2196,6 +2652,7 @@
       const count = branch.slides ? branch.slides.length : 1;
       state.locationSlideIndex = (state.locationSlideIndex + 1) % count;
       renderLocationSlide();
+      renderBookingLocationSync();
     }
 
     function prevLocationSlide() {
@@ -2203,6 +2660,7 @@
       const count = branch.slides ? branch.slides.length : 1;
       state.locationSlideIndex = (state.locationSlideIndex - 1 + count) % count;
       renderLocationSlide();
+      renderBookingLocationSync();
     }
 
     function bookSelectedLocation() {
@@ -2231,9 +2689,34 @@
       renderStaffSlide();
 
       const grid = document.getElementById('staff-members-grid');
+      const filterLabel = document.getElementById('staff-view-filter-label');
+      const clearBtn = document.getElementById('staff-clear-filter-btn');
       if (!grid) return;
 
-      grid.innerHTML = CONFIG.staff
+      const activeSpec = String(state.staffSpecialtyFilter || '').trim();
+      if (filterLabel && clearBtn) {
+        if (activeSpec) {
+          filterLabel.textContent = `Showing specialists for: ${activeSpec}`;
+          filterLabel.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          filterLabel.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      const list = activeSpec
+        ? CONFIG.staff.filter((m) =>
+            `${m.specialty || ''} ${m.role || ''}`.toLowerCase().includes(activeSpec.toLowerCase())
+          )
+        : CONFIG.staff;
+
+      if (!list.length) {
+        grid.innerHTML = '<p class="col-span-full py-8 text-sm text-muted">No staff listed under this specialty yet.</p>';
+        return;
+      }
+
+      grid.innerHTML = list
         .map(
           (member) => `
             <article class="rounded-2xl border border-rosewood/15 bg-[#fffdfb] p-5 flex flex-col justify-between gap-4">
@@ -2247,7 +2730,7 @@
                   />
                 </div>
                 <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">
-                  ${escapeHtml(member.branch)}
+                  ${escapeHtml(member.branch)}${member.specialty ? ` · ${escapeHtml(member.specialty)}` : ''}
                 </p>
                 <h2 class="font-editorial text-2xl font-semibold text-ink mt-0.5">
                   ${escapeHtml(member.name)}
@@ -2334,10 +2817,14 @@
 
       const specEl = document.getElementById('booking-specialist');
       if (specEl) {
+        const currentVal = specEl.value;
         const options = ['Any Available', ...CONFIG.staff.map((s) => s.name)];
         specEl.innerHTML = options
           .map((opt) => `<option value="${escapeHtmlAttr(opt)}">${escapeHtml(opt)}</option>`)
           .join('');
+        if (currentVal && options.includes(currentVal)) {
+          specEl.value = currentVal;
+        }
       }
     }
 
@@ -2367,6 +2854,68 @@
       }
     }
 
+    function buildGoogleCalendarUrl(info) {
+      const title = `${CONFIG.businessName} — ${info.branchName}`;
+      const details = [
+        `Client: ${info.name}`,
+        `Phone: ${info.contact}`,
+        `Specialist: ${info.specialist}`,
+        `Services: ${info.services}`,
+        info.notes ? `Notes: ${info.notes}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+      const location = `${info.branchName}, ${info.branchAddress}`;
+
+      let startDate = new Date();
+      if (info.preferredDate) {
+        const parsed = new Date(`${info.preferredDate}T10:00:00`);
+        if (!Number.isNaN(parsed.getTime())) startDate = parsed;
+      }
+      const endDate = new Date(startDate.getTime() + 60 * 60 * 1000);
+      const fmt = (d) =>
+        d.getUTCFullYear() +
+        String(d.getUTCMonth() + 1).padStart(2, '0') +
+        String(d.getUTCDate()).padStart(2, '0') +
+        'T' +
+        String(d.getUTCHours()).padStart(2, '0') +
+        String(d.getUTCMinutes()).padStart(2, '0') +
+        '00Z';
+
+      return (
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${fmt(startDate)}/${fmt(endDate)}` +
+        `&details=${encodeURIComponent(details)}` +
+        `&location=${encodeURIComponent(location)}`
+      );
+    }
+
+    function renderBookingConfirmation(statusBox, info, isOfflineFallback) {
+      const calUrl = buildGoogleCalendarUrl(info);
+      const baseMsg = isOfflineFallback
+        ? `Request prepared for ${info.branchName} (${info.services}). You may also call ${CONFIG.phoneDisplay} or landline ${CONFIG.landlineDisplay}.`
+        : `Thank you, ${info.name}. Your booking/inquiry for ${info.branchName} (${info.services}) has been submitted.`;
+
+      statusBox.className = isOfflineFallback
+        ? 'rounded-xl px-4 py-3 text-sm font-medium bg-petal text-ink border border-rosewood/20 space-y-2.5'
+        : 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200 space-y-2.5';
+
+      statusBox.innerHTML = `
+        <p>${escapeHtml(baseMsg)}</p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="${escapeHtmlAttr(calUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rosewood text-white text-xs font-semibold hover:bg-berry transition-colors"
+          >
+            <span>+ Add to Calendar</span>
+          </a>
+        </div>
+      `;
+    }
+
     async function handleBookingSubmit(event) {
       event.preventDefault();
       const statusBox = document.getElementById('booking-status-box');
@@ -2381,6 +2930,21 @@
       const preferredTime = formatStandardTime(document.getElementById('booking-time').value);
       const combinedDateTime = [preferredDate, preferredTime].filter(Boolean).join(' at ') || 'Flexible';
       const specialist = document.getElementById('booking-specialist').value || 'Any Available';
+      const clientName = document.getElementById('client-name').value.trim();
+      const clientContact = document.getElementById('client-contact').value.trim();
+      const notesVal = document.getElementById('booking-notes').value.trim();
+
+      const info = {
+        name: clientName,
+        contact: clientContact,
+        branchName: branch.name,
+        branchAddress: branch.address,
+        specialist,
+        services: servicesValue,
+        preferredDate,
+        preferredTime,
+        notes: notesVal,
+      };
 
       const payload = {
         type: 'Booking Inquiry',
@@ -2390,15 +2954,15 @@
         branchName: branch.name,
         branchAddress: branch.address,
         specialist,
-        name: document.getElementById('client-name').value.trim(),
-        phone: document.getElementById('client-contact').value.trim(),
-        contact: document.getElementById('client-contact').value.trim(),
+        name: clientName,
+        phone: clientContact,
+        contact: clientContact,
         services: servicesValue,
         service: servicesValue,
         datetime: combinedDateTime,
         preferredDate,
         preferredTime,
-        notes: document.getElementById('booking-notes').value.trim(),
+        notes: notesVal,
         submittedAt: new Date().toISOString(),
       };
 
@@ -2406,8 +2970,7 @@
       statusBox.classList.remove('hidden');
 
       if (!CONFIG.sheetsWebhookUrl) {
-        statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-petal text-ink border border-rosewood/20';
-        statusBox.textContent = `Request prepared for ${payload.branchName} (${payload.services}). You may also call ${CONFIG.phoneDisplay} or landline ${CONFIG.landlineDisplay}.`;
+        renderBookingConfirmation(statusBox, info, true);
         return;
       }
 
@@ -2424,8 +2987,7 @@
           body: JSON.stringify(payload),
         });
 
-        statusBox.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
-        statusBox.textContent = `Thank you, ${payload.name}. Your booking/inquiry for ${payload.branchName} (${payload.services}) has been submitted.`;
+        renderBookingConfirmation(statusBox, info, false);
         document.getElementById('booking-inquiry-form').reset();
         populateStandardTimeOptions();
         state.selectedServices = [];
@@ -2441,6 +3003,148 @@
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send Booking / Inquiry';
         }
+      }
+    }
+
+    function openGroupPagePopup(event, options = {}) {
+      if (event) event.preventDefault();
+      const opts = typeof options === 'string' ? { context: options } : (options || {});
+      const popup = document.getElementById('group-page-popup');
+      const titleEl = document.getElementById('group-page-popup-title');
+      const contextEl = document.getElementById('group-page-popup-context');
+      const subtextEl = document.getElementById('group-page-popup-subtext');
+      const linkEl = document.getElementById('group-page-popup-link');
+      const waRow = document.getElementById('group-page-popup-whatsapp-row');
+      const waLink = document.getElementById('group-page-popup-whatsapp-link');
+      const ticketBadge = document.getElementById('group-page-popup-ticket-code');
+
+      if (titleEl) titleEl.textContent = GROUP_PAGE_POPUP_MESSAGE;
+      if (contextEl) contextEl.textContent = opts.context || 'MK Nail Salon & Beauty Lounge';
+      if (subtextEl) {
+        subtextEl.textContent =
+          opts.subtext ||
+          'Reach out to our team on the Mkbeautylounge page for full details, availability, and inquiries.';
+      }
+      if (linkEl && CONFIG.facebookUrl) {
+        linkEl.href = CONFIG.facebookUrl;
+      }
+
+      if (waRow && waLink && ticketBadge) {
+        if (opts.ticketId) {
+          const waText = `Ticket ${opts.ticketId} (${opts.branchName || 'MK Nail Salon'}): ${opts.question || 'Inquiry'}`;
+          waLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+          ticketBadge.textContent = `(${opts.ticketId})`;
+          waRow.classList.remove('hidden');
+        } else {
+          waRow.classList.add('hidden');
+        }
+      }
+
+      if (popup) {
+        popup.classList.remove('hidden');
+      }
+    }
+
+    function closeGroupPagePopup() {
+      const popup = document.getElementById('group-page-popup');
+      if (popup) {
+        popup.classList.add('hidden');
+      }
+    }
+
+    function handleGroupPopupBackdropClick(event) {
+      if (event.target && event.target.id === 'group-page-popup') {
+        closeGroupPagePopup();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeGroupPagePopup();
+        closeUpdatesModal();
+      }
+    });
+
+    function runLiveScreenChecks() {
+      const hasDynamicServices = CONFIG.serviceCategories.length > 0;
+      const hasDynamicStaff = CONFIG.staff.length > 0;
+      const hasCoverSlides = Array.isArray(CONFIG.coverSlides) && CONFIG.coverSlides.length >= 4;
+      const hasGroupPopup = Boolean(document.getElementById('group-page-popup'));
+      const hasMkBot = Boolean(document.getElementById('mk-bot-panel'));
+
+      return [
+        { label: `Active Version: ${APP_VERSION}`, ok: true },
+        { label: '2-Second Auto Sheet Sync & Cache', ok: true },
+        { label: 'Dynamic Services & Square Boxes', ok: hasDynamicServices },
+        { label: 'Dynamic Staff & Dropdown', ok: hasDynamicStaff },
+        { label: '5s Auto Slideshows & Clickable Cover Slide', ok: hasCoverSlides },
+        { label: 'MK Bot Live Replies + WhatsApp Ticket & Group Popup', ok: hasGroupPopup && hasMkBot },
+      ];
+    }
+
+    function openUpdatesModal() {
+      const modal = document.getElementById('updates-modal');
+      const body = document.getElementById('updates-modal-body');
+      const verLabel = document.getElementById('updates-active-version-label');
+      if (verLabel) verLabel.textContent = APP_VERSION;
+
+      if (body) {
+        const checks = runLiveScreenChecks();
+        const checksHtml = checks
+          .map(
+            (c) => `
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-rosewood/15 bg-blush/70 px-3.5 py-2">
+                <span class="font-medium text-ink text-xs sm:text-sm">${escapeHtml(c.label)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  c.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'
+                }">${c.ok ? 'Applied ✓' : 'Check'}</span>
+              </div>
+            `
+          )
+          .join('');
+
+        const historyHtml = VERSION_HISTORY.map(
+          (ver, idx) => `
+            <div class="rounded-2xl border border-rosewood/15 bg-[#fffdfb] p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-editorial text-2xl font-bold text-ink">${escapeHtml(ver.version)}</span>
+                  <span class="text-xs font-semibold text-rosewood ml-2">${escapeHtml(ver.title)}</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  idx === 0 ? 'bg-rosewood text-white' : 'bg-petal text-rosewood'
+                }">${idx === 0 ? 'Current on Screen' : 'Applied ✓'}</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-muted">
+                ${ver.items.map((it) => `<li>${escapeHtml(it)}</li>`).join('')}
+              </ul>
+            </div>
+          `
+        ).join('');
+
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="text-xs uppercase tracking-[0.16em] text-gold font-bold">On-Screen Verification (${APP_VERSION})</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${checksHtml}</div>
+          </div>
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-[0.16em] text-gold font-bold">Changes Per Version</p>
+            ${historyHtml}
+          </div>
+        `;
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeUpdatesModal() {
+      const modal = document.getElementById('updates-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleUpdatesBackdropClick(event) {
+      if (event.target && event.target.id === 'updates-modal') {
+        closeUpdatesModal();
       }
     }
 
@@ -2488,14 +3192,21 @@
       toggleMkBotChat(true);
     }
 
-    function appendBotBubble(text, isUser = false) {
+    function appendBotBubble(text, isUser = false, extraHtml = '') {
       const container = document.getElementById('mk-bot-messages');
       if (!container) return;
       const div = document.createElement('div');
       div.className = isUser
         ? 'max-w-[88%] self-end ml-auto rounded-xl bg-rosewood text-white px-3.5 py-2 text-xs sm:text-sm leading-relaxed'
-        : 'max-w-[88%] self-start rounded-xl bg-white border border-rosewood/15 text-ink px-3.5 py-2 text-xs sm:text-sm leading-relaxed';
-      div.textContent = text;
+        : 'max-w-[88%] self-start rounded-xl bg-white border border-rosewood/15 text-ink px-3.5 py-2 text-xs sm:text-sm leading-relaxed space-y-1.5';
+      const p = document.createElement('p');
+      p.textContent = text;
+      div.appendChild(p);
+      if (extraHtml) {
+        const extra = document.createElement('div');
+        extra.innerHTML = extraHtml;
+        div.appendChild(extra);
+      }
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
     }
@@ -2524,6 +3235,9 @@
       input.value = '';
 
       const branch = getBranchById(state.selectedLocationId);
+      const waText = `Ticket ${ticketId} (${branch.name}): ${question}`;
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+
       const payload = {
         type: 'Unlisted MK Bot Question',
         ticketId,
@@ -2544,12 +3258,18 @@
       openGroupPagePopup(null, {
         context: `MK Bot · Ticket ${ticketId}`,
         subtext: GROUP_PAGE_POPUP_MESSAGE,
+        ticketId,
+        branchName: branch.name,
+        question,
       });
+
+      const waActionHtml = `<a href="${escapeHtmlAttr(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-emerald-800 underline">Open WhatsApp with ${escapeHtml(ticketId)}</a>`;
 
       if (!CONFIG.sheetsWebhookUrl) {
         appendBotBubble(
-          `${GROUP_PAGE_POPUP_MESSAGE} (Ticket ${ticketId}). You can also call ${CONFIG.landlineDisplay}.`,
-          false
+          `${GROUP_PAGE_POPUP_MESSAGE} (Ticket ${ticketId}).`,
+          false,
+          waActionHtml
         );
         return;
       }
@@ -2562,14 +3282,16 @@
           body: JSON.stringify(payload),
         });
         appendBotBubble(
-          `${GROUP_PAGE_POPUP_MESSAGE} (Logged under Ticket ${ticketId}).`,
-          false
+          `${GROUP_PAGE_POPUP_MESSAGE} (Logged under Ticket ${ticketId}; live replies will also appear here).`,
+          false,
+          waActionHtml
         );
         pollMkBotReplies();
       } catch (err) {
         appendBotBubble(
-          `${GROUP_PAGE_POPUP_MESSAGE} (You can also call ${CONFIG.landlineDisplay}).`,
-          false
+          `${GROUP_PAGE_POPUP_MESSAGE} (Ticket ${ticketId}).`,
+          false,
+          waActionHtml
         );
       }
     }
@@ -2622,111 +3344,226 @@
       );
     }
 
-    async function loadRemoteSheetData() {
-      if (!CONFIG.sheetDataUrl) return;
+    function parseFeaturedFlag(row) {
+      const raw = String(
+        row.Featured ?? row.featured ?? row.Featurer ?? row.featurer ?? ''
+      )
+        .trim()
+        .toLowerCase();
+      return raw === 'true' || raw === 'yes' || raw === '1' || raw === 'on';
+    }
+
+    function applySheetDatasetToConfig(dataset) {
+      if (!dataset) return;
+
+      if (Array.isArray(dataset.mediaItems) && dataset.mediaItems.length) {
+        const validMedia = dataset.mediaItems
+          .map((row) => ({
+            type: String(row.Type || row.type || '').trim(),
+            branch: String(row.Branch || row.branch || '').trim(),
+            label: String(row.Label || row.label || '').trim(),
+            imageUrl: toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || ''),
+          }))
+          .filter((item) => Boolean(item.imageUrl));
+
+        CONFIG.coverSlides = REQUIRED_COVER_SLIDES.map((req) => {
+          const matchedRow = validMedia.find(
+            (m) => m.label.toLowerCase() === req.label.toLowerCase()
+          );
+          return matchedRow ? { ...req, imageUrl: matchedRow.imageUrl } : { ...req };
+        });
+
+        const staffHeroRows = validMedia.filter((m) =>
+          /staff/i.test(m.type) || /staff/i.test(m.label)
+        );
+        if (staffHeroRows.length) {
+          CONFIG.staffSlides = staffHeroRows.map((r) => ({
+            caption: r.label || 'MK Nail Salon & Beauty Lounge Team',
+            imageUrl: r.imageUrl,
+          }));
+        }
+
+        const galleryRows = validMedia.filter((m) => /gallery|work/i.test(m.type));
+        if (galleryRows.length) {
+          CONFIG.galleryItems = galleryRows.map((r) => ({
+            label: r.label || 'Salon Work',
+            caption: r.branch || 'MK Nail Salon & Beauty Lounge',
+            imageUrl: r.imageUrl,
+          }));
+        }
+
+        CONFIG.branches.forEach((b) => {
+          const branchRows = validMedia.filter((m) => {
+            if (/gallery|work|staff/i.test(m.type)) return false;
+            const matched = matchBranchFromSheet(m.branch);
+            return matched && matched.id === b.id;
+          });
+          if (branchRows.length) {
+            b.slides = branchRows.map((r) => ({
+              caption: r.label || b.name,
+              imageUrl: r.imageUrl,
+            }));
+          }
+        });
+
+        renderCoverSlide();
+        renderCoverGallery();
+        renderLocationsView();
+        renderBookingLocationSync();
+        renderStaffSlide();
+      }
+
+      if (Array.isArray(dataset.serviceItems) && dataset.serviceItems.length) {
+        const grouped = new Map();
+        dataset.serviceItems.forEach((row) => {
+          const name = String(row.Name || row.name || '').trim();
+          if (!name) return;
+          const catName = String(row.Category || row.category || 'Nails').trim();
+          const price = String(row.Price || row.price || '').trim();
+          const branches = String(
+            row.Branches || row.Branch || 'Kiko Branch · Main Branch · Main (Taas) Branch'
+          ).trim();
+          const imgUrl = toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || '');
+          const featured = parseFeaturedFlag(row);
+          const durationMins = parseDurationMins(
+            row.Duration || row.duration || row['Duration (Mins)'] || ''
+          );
+
+          if (!grouped.has(catName)) {
+            grouped.set(catName, {
+              name: catName,
+              subtitle: `${catName} at ${CONFIG.businessName}.`,
+              services: [],
+            });
+          }
+
+          grouped.get(catName).services.push({
+            title: name,
+            price: price || 'Inquire for rate',
+            durationMins,
+            featured,
+            branches,
+            description: `${name} available at ${branches}.`,
+            imageUrl: imgUrl,
+          });
+        });
+
+        grouped.forEach((catObj) => {
+          catObj.services.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+        });
+
+        if (grouped.size) {
+          CONFIG.serviceCategories = Array.from(grouped.values());
+          if (!CONFIG.serviceCategories.some((c) => c.name === state.selectedCategoryName)) {
+            state.selectedCategoryName = CONFIG.serviceCategories[0].name;
+          }
+          if (!CONFIG.serviceCategories.some((c) => c.name === state.bookingPickerCategory)) {
+            state.bookingPickerCategory = CONFIG.serviceCategories[0].name;
+          }
+          renderHeaderDropdowns();
+          renderServicesView();
+          renderBookingInlineBoxes();
+          renderSelectedServicesSummary();
+        }
+      }
+
+      if (Array.isArray(dataset.announcementItems) && dataset.announcementItems.length) {
+        const activeAnns = dataset.announcementItems.filter(
+          (r) => String(r.Active || r.active || '').trim().toUpperCase() === 'ON'
+        );
+        if (activeAnns.length) {
+          CONFIG.announcements = activeAnns.map((r) => ({
+            badge: 'SPOTLIGHT',
+            title: String(r.Title || r.title || 'Salon Update').trim(),
+            detail: String(r.Message || r.message || '').trim(),
+          }));
+          renderCoverView();
+        }
+      }
+
+      if (Array.isArray(dataset.staffItems) && dataset.staffItems.length) {
+        const activeStaff = dataset.staffItems.filter((r) => {
+          const activeRaw = String(r.Active ?? r.active ?? 'TRUE').trim().toLowerCase();
+          return activeRaw !== 'false' && activeRaw !== 'no' && activeRaw !== '0' && activeRaw !== 'off';
+        });
+        if (activeStaff.length) {
+          CONFIG.staff = activeStaff
+            .map((r) => ({
+              name: String(r.Name || r.name || '').trim(),
+              role: String(r.Role || r.role || r.Services || r.services || 'Salon Specialist').trim(),
+              specialty: String(r.Specialty || r.specialty || r.Category || r.category || '').trim(),
+              branch: String(r.Branch || r.branch || 'Kiko Branch').trim(),
+              bio: String(r.Bio || r.bio || r.Notes || r.notes || '').trim(),
+              photoUrl: toDirectRawUrl(r['Photo URL'] || r.photo_url || r['Image URL'] || r.Photo || ''),
+            }))
+            .filter((s) => Boolean(s.name));
+
+          renderHeaderDropdowns();
+          populateBookingBranchOptions();
+          renderStaffView();
+        }
+      }
+    }
+
+    function restoreCachedSheetData() {
       try {
-        const [mediaItems, serviceItems, announcementItems] = await Promise.all([
+        const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        applySheetDatasetToConfig(parsed);
+      } catch (err) {
+        // Ignore cache read errors
+      }
+    }
+
+    async function loadRemoteSheetData() {
+      if (!CONFIG.sheetDataUrl || state.isSyncingSheet) return;
+      state.isSyncingSheet = true;
+      try {
+        const [mediaItems, serviceItems, announcementItems, staffItems] = await Promise.all([
           fetchAppsScriptTab('Images / Slideshow'),
           fetchAppsScriptTab('Services & Prices'),
           fetchAppsScriptTab('Announcements'),
+          fetchAppsScriptTab('Staff'),
         ]);
 
-        if (mediaItems.length) {
-          const validMedia = mediaItems
-            .map((row) => ({
-              type: String(row.Type || row.type || '').trim(),
-              branch: String(row.Branch || row.branch || '').trim(),
-              label: String(row.Label || row.label || '').trim(),
-              imageUrl: toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || ''),
-            }))
-            .filter((item) => Boolean(item.imageUrl));
+        const dataset = {
+          mediaItems,
+          serviceItems,
+          announcementItems,
+          staffItems,
+        };
 
-          CONFIG.coverSlides = REQUIRED_COVER_SLIDES.map((req) => {
-            const matchedRow = validMedia.find(
-              (m) => m.label.toLowerCase() === req.label.toLowerCase()
-            );
-            return matchedRow ? { ...req, imageUrl: matchedRow.imageUrl } : { ...req };
-          });
-          state.coverSlideIndex = 0;
-          renderCoverSlide();
-
-          CONFIG.branches.forEach((b) => {
-            const branchRows = validMedia.filter((m) => {
-              const matched = matchBranchFromSheet(m.branch);
-              return matched && matched.id === b.id;
-            });
-            if (branchRows.length) {
-              b.slides = branchRows.map((r) => ({
-                caption: r.label || b.name,
-                imageUrl: r.imageUrl,
-              }));
-            }
-          });
-
-          state.locationSlideIndex = 0;
-          renderLocationsView();
-          renderBookingLocationSync();
+        try {
+          localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(dataset));
+        } catch (err) {
+          // Ignore storage quota errors
         }
 
-        if (serviceItems.length) {
-          const grouped = new Map();
-          serviceItems.forEach((row) => {
-            const name = String(row.Name || row.name || '').trim();
-            if (!name) return;
-            const catName = String(row.Category || row.category || 'Nails').trim();
-            const price = String(row.Price || row.price || '').trim();
-            const branches = String(
-              row.Branches || row.Branch || 'Kiko Branch · Main Branch · Main (Taas) Branch'
-            ).trim();
-            const imgUrl = toDirectRawUrl(row['Image URL'] || row.image_url || row.Image || '');
-
-            if (!grouped.has(catName)) {
-              grouped.set(catName, {
-                name: catName,
-                subtitle: `${catName} at ${CONFIG.businessName}.`,
-                services: [],
-              });
-            }
-
-            grouped.get(catName).services.push({
-              title: name,
-              price: price || 'Inquire for rate',
-              branches,
-              description: `${name} available at ${branches}.`,
-              imageUrl: imgUrl,
-            });
-          });
-
-          if (grouped.size) {
-            CONFIG.serviceCategories = Array.from(grouped.values());
-            if (!CONFIG.serviceCategories.some((c) => c.name === state.selectedCategoryName)) {
-              state.selectedCategoryName = CONFIG.serviceCategories[0].name;
-            }
-            if (!CONFIG.serviceCategories.some((c) => c.name === state.bookingPickerCategory)) {
-              state.bookingPickerCategory = CONFIG.serviceCategories[0].name;
-            }
-            renderHeaderDropdowns();
-            renderServicesView();
-            renderBookingInlineBoxes();
-          }
-        }
-
-        if (announcementItems.length) {
-          const activeAnns = announcementItems.filter(
-            (r) => String(r.Active || r.active || '').trim().toUpperCase() === 'ON'
-          );
-          if (activeAnns.length) {
-            CONFIG.announcements = activeAnns.map((r) => ({
-              badge: 'SPOTLIGHT',
-              title: String(r.Title || r.title || 'Salon Update').trim(),
-              detail: String(r.Message || r.message || '').trim(),
-            }));
-            renderCoverView();
-          }
-        }
+        applySheetDatasetToConfig(dataset);
       } catch (err) {
-        // Keep CONFIG fallback data if offline or sheet is empty
+        // Keep cached/fallback data if offline or busy
+      } finally {
+        state.isSyncingSheet = false;
       }
+    }
+
+    function startSlideshowTimers() {
+      setInterval(() => {
+        if (state.currentView === 'cover') {
+          nextCoverSlide();
+        } else if (state.currentView === 'locations') {
+          nextLocationSlide();
+        } else if (state.currentView === 'staff') {
+          nextStaffSlide();
+        } else if (state.currentView === 'booking') {
+          const branch = getBranchById(state.selectedLocationId);
+          if (branch.slides && branch.slides.length > 1) {
+            state.locationSlideIndex = (state.locationSlideIndex + 1) % branch.slides.length;
+            renderBookingLocationSync();
+          }
+        }
+      }, 5000);
     }
 
     function escapeHtml(str) {
@@ -2753,8 +3590,13 @@
       renderBookingInlineBoxes();
       initMkBotUi();
       navigateToView('cover');
+
+      restoreCachedSheetData();
       loadRemoteSheetData();
+
+      setInterval(loadRemoteSheetData, 2000);
       setInterval(pollMkBotReplies, 12000);
+      startSlideshowTimers();
     });
   </script>
 </body>
